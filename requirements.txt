@@ -1,0 +1,16 @@
+fastapi==0.142.2
+uvicorn[standard]==0.54.0
+sqlalchemy==2.1.2
+pydantic==2.13.5
+python-dotenv==1.2.4
+argon2-cffi==25.1.0
+PyJWT==2.15.1
+email-validator==2.3.0
+python-multipart==0.0.32
+httpx==0.28.1
+groq==1.7.0
+
+# Driver PostgreSQL (Neon y otros Postgres gestionados).
+# El proyecto usa URLs "postgresql://", que SQLAlchemy resuelve con psycopg2.
+# NO instalar además "psycopg" (driver v3): duplicaría el driver y sólo añade ruido.
+psycopg2-binary==2.9.13

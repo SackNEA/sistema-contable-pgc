@@ -1,0 +1,39 @@
+# Variables de entorno y secretos
+.env
+.env.*
+!.env.example
+
+# Base de datos SQLite local y temporales
+*.db
+*.db-shm
+*.db-wal
+*.sqlite*
+
+# Logs
+*.log
+
+# Editores y herramientas
+.vscode/
+.ruff_cache/
+
+# Herramientas de agentes (nunca deben subirse al repositorio)
+.opencode/
+.claude/
+
+# Caché de Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Entornos virtuales
+.venv/
+venv/
+ENV/
+
+# Pruebas y cobertura
+.pytest_cache/
+.coverage
+htmlcov/
+
+fragmento.txt
+mapa_proyecto.md

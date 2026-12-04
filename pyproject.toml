@@ -1,0 +1,69 @@
+# Configuración de herramientas de calidad para Classic Apunte.
+#
+# Se usa desde:
+# - "ruff check" (lint) en el CI de GitHub Actions.
+# - "bandit -r ..." (auditoría de seguridad) en el CI.
+#
+# El proyecto usa "pytest.ini" para la configuración de pytest, así que aquí
+# se centralizan ruff y bandit.
+#
+# bandit se invoca como "bandit -c pyproject.toml -r .": desde la versión 1.9
+# bandit lee la sección [tool.bandit] de un fichero .toml (antes sólo aceptaba
+# YAML). Con "exclude_dirs" se excluyen los tests y los datos del análisis.
+
+[tool.ruff]
+line-length = 110
+target-version = "py313"
+extend-exclude = [
+    ".git",
+    ".pytest_cache",
+    "__pycache__",
+    "frontend",
+    "data",
+    "mapa_proyecto.md",
+]
+
+[tool.ruff.lint]
+# Conjuntos por defecto de ruff (E4/E7/E9 + F). No se activa "I" (isort):
+# el proyecto mantiene un estilo de imports propio (uno por línea) y activarlo
+# generaría un diff masivo sin valor funcional.
+select = ["E4", "E7", "E9", "F"]
+ignore = [
+    # El código heredado mantiene algunos imports en orden histórico.
+    "E402",
+    # E741: "l" como nombre de línea contable es el nombre histórico del
+    # proyecto (línea de Debe/Haber). Renombrar las ~50 apariciones no aporta
+    # valor funcional, así que se acepta el nombre ambiguo.
+    "E741",
+]
+
+[tool.ruff.lint.per-file-ignores]
+# F821: las relaciones ORM de SQLAlchemy 2.0 referencian las clases con
+# anotaciones entre comillas ("Mapped['UsuarioDB']") que se resuelven en tiempo
+# de mapeo, no en tiempo de import.
+"app/models/*" = ["F821"]
+# F401: "main.py" es la fachada de compatibilidad pública (uvicorn main:app).
+# Reexporta símbolos que se usan desde fuera del módulo (main.app, main.ph,
+# main.get_usuario_actual...), así que ruff no debe considerarlos "no usados".
+# NUNCA ejecutar "ruff check --fix" sin esta regla: borraría la fachada.
+"main.py" = ["F401"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app", "main"]
+
+[tool.bandit]
+# Directorios sin código de producción auditable:
+# - tests/: assert y contraseñas de ejemplo (ya excluidas del análisis).
+# - frontend/ y data/: no contienen Python.
+exclude_dirs = [
+    ".git",
+    ".pytest_cache",
+    ".ruff_cache",
+    "__pycache__",
+    "frontend",
+    "data",
+    "tests",
+]
+# B101: uso de assert (habitual en los tests).
+# B404/B603: uso de subprocess (controlado en scripts de mantenimiento).
+skips = ["B101", "B404", "B603"]

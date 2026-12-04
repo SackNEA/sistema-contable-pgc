@@ -1,0 +1,5057 @@
+{
+  "paths": {
+    "/alumnos/grupos/{grupo_id}/ejercicios": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "grupo_id",
+            "required": true
+          }
+        ],
+        "requestBody": null,
+        "responses": {
+          "200": {
+            "schema": {}
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      }
+    },
+    "/alumnos/grupos/{grupo_id}/salir": {
+      "post": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "grupo_id",
+            "required": true
+          }
+        ],
+        "requestBody": null,
+        "responses": {
+          "200": {
+            "schema": {}
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      }
+    },
+    "/alumnos/mis-grupos": {
+      "get": {
+        "parameters": [],
+        "requestBody": null,
+        "responses": {
+          "200": {
+            "schema": {}
+          }
+        }
+      }
+    },
+    "/alumnos/unirse-grupo": {
+      "post": {
+        "parameters": [],
+        "requestBody": {
+          "$ref": "#/components/schemas/GrupoUnirseIn"
+        },
+        "responses": {
+          "200": {
+            "schema": {}
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      }
+    },
+    "/asiento/{hoja_id}": {
+      "post": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "hoja_id",
+            "required": true
+          },
+          {
+            "in": "header",
+            "name": "X-Empresa-Id",
+            "required": false
+          }
+        ],
+        "requestBody": {
+          "$ref": "#/components/schemas/Asiento"
+        },
+        "responses": {
+          "200": {
+            "schema": {}
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      }
+    },
+    "/asientos-recurrentes": {
+      "get": {
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Empresa-Id",
+            "required": false
+          }
+        ],
+        "requestBody": null,
+        "responses": {
+          "200": {
+            "schema": {
+              "items": {
+                "$ref": "#/components/schemas/AsientoRecurrenteOut"
+              },
+              "title": "Response Listar Asientos Recurrentes Asientos Recurrentes Get",
+              "type": "array"
+            }
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      },
+      "post": {
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Empresa-Id",
+            "required": false
+          }
+        ],
+        "requestBody": {
+          "$ref": "#/components/schemas/AsientoRecurrenteCrearIn"
+        },
+        "responses": {
+          "201": {
+            "schema": {
+              "$ref": "#/components/schemas/AsientoRecurrenteOut"
+            }
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      }
+    },
+    "/auth/2fa/activar": {
+      "post": {
+        "parameters": [],
+        "requestBody": {
+          "$ref": "#/components/schemas/TotpActivarIn"
+        },
+        "responses": {
+          "200": {
+            "schema": {}
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      }
+    },
+    "/auth/2fa/configurar": {
+      "get": {
+        "parameters": [],
+        "requestBody": null,
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/components/schemas/TotpConfigurarOut"
+            }
+          }
+        }
+      }
+    },
+    "/auth/2fa/desactivar": {
+      "post": {
+        "parameters": [],
+        "requestBody": {
+          "$ref": "#/components/schemas/TotpDesactivarIn"
+        },
+        "responses": {
+          "200": {
+            "schema": {}
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      }
+    },
+    "/auth/exportar-datos": {
+      "get": {
+        "parameters": [],
+        "requestBody": null,
+        "responses": {
+          "200": {
+            "schema": {}
+          }
+        }
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "parameters": [],
+        "requestBody": null,
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/components/schemas/TokenOut"
+            }
+          }
+        }
+      }
+    },
+    "/auth/logout": {
+      "post": {
+        "parameters": [],
+        "requestBody": null,
+        "responses": {
+          "200": {
+            "schema": {}
+          }
+        }
+      }
+    },
+    "/auth/me": {
+      "delete": {
+        "parameters": [],
+        "requestBody": {
+          "$ref": "#/components/schemas/UsuarioEliminarIn"
+        },
+        "responses": {
+          "200": {
+            "schema": {}
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      },
+      "get": {
+        "parameters": [],
+        "requestBody": null,
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/components/schemas/UsuarioOut"
+            }
+          }
+        }
+      }
+    },
+    "/auth/recuperar-password": {
+      "post": {
+        "parameters": [],
+        "requestBody": {
+          "$ref": "#/components/schemas/PasswordRecuperarIn"
+        },
+        "responses": {
+          "200": {
+            "schema": {}
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      }
+    },
+    "/auth/registro": {
+      "post": {
+        "parameters": [],
+        "requestBody": {
+          "$ref": "#/components/schemas/UsuarioRegistroIn"
+        },
+        "responses": {
+          "201": {
+            "schema": {
+              "$ref": "#/components/schemas/UsuarioOut"
+            }
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      }
+    },
+    "/auth/restablecer-password": {
+      "post": {
+        "parameters": [],
+        "requestBody": {
+          "$ref": "#/components/schemas/PasswordRestablecerIn"
+        },
+        "responses": {
+          "200": {
+            "schema": {}
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      }
+    },
+    "/ejercicios": {
+      "get": {
+        "parameters": [
+          {
+            "in": "query",
+            "name": "tema",
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "nivel",
+            "required": false
+          }
+        ],
+        "requestBody": null,
+        "responses": {
+          "200": {
+            "schema": {}
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      }
+    },
+    "/ejercicios/{ejercicio_id}": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ejercicio_id",
+            "required": true
+          }
+        ],
+        "requestBody": null,
+        "responses": {
+          "200": {
+            "schema": {}
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      }
+    },
+    "/ejercicios/{ejercicio_id}/corregir": {
+      "post": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ejercicio_id",
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "$ref": "#/components/schemas/AsientoCorreccionIn"
+        },
+        "responses": {
+          "200": {
+            "schema": {}
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      }
+    },
+    "/empresas": {
+      "get": {
+        "parameters": [],
+        "requestBody": null,
+        "responses": {
+          "200": {
+            "schema": {
+              "items": {
+                "$ref": "#/components/schemas/EmpresaOut"
+              },
+              "title": "Response Listar Mis Empresas Empresas Get",
+              "type": "array"
+            }
+          }
+        }
+      },
+      "post": {
+        "parameters": [],
+        "requestBody": {
+          "$ref": "#/components/schemas/EmpresaCrearIn"
+        },
+        "responses": {
+          "201": {
+            "schema": {
+              "$ref": "#/components/schemas/EmpresaOut"
+            }
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      }
+    },
+    "/empresas/activa": {
+      "get": {
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Empresa-Id",
+            "required": false
+          }
+        ],
+        "requestBody": null,
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/components/schemas/EmpresaOut"
+            }
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      }
+    },
+    "/empresas/{id}": {
+      "put": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "$ref": "#/components/schemas/EmpresaActualizarIn"
+        },
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/components/schemas/EmpresaOut"
+            }
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      }
+    },
+    "/empresas/{id}/actividad": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true
+          },
+          {
+            "in": "query",
+            "name": "desde",
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "hasta",
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "limite",
+            "required": false
+          }
+        ],
+        "requestBody": null,
+        "responses": {
+          "200": {
+            "schema": {
+              "items": {
+                "$ref": "#/components/schemas/RegistroActividadOut"
+              },
+              "title": "Response Listar Actividad Empresa Empresas  Id  Actividad Get",
+              "type": "array"
+            }
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      }
+    },
+    "/empresas/{id}/actividad/exportar": {
+      "post": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "$ref": "#/components/schemas/AuditoriaExportarIn"
+        },
+        "responses": {
+          "201": {
+            "schema": {}
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      }
+    },
+    "/empresas/{id}/backup": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "requestBody": null,
+        "responses": {
+          "200": {
+            "schema": {}
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      }
+    },
+    "/empresas/{id}/miembros": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "requestBody": null,
+        "responses": {
+          "200": {
+            "schema": {
+              "items": {
+                "$ref": "#/components/schemas/MiembroOut"
+              },
+              "title": "Response Listar Miembros Empresa Empresas  Id  Miembros Get",
+              "type": "array"
+            }
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      },
+      "post": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "$ref": "#/components/schemas/MiembroCrearIn"
+        },
+        "responses": {
+          "201": {
+            "schema": {
+              "$ref": "#/components/schemas/MiembroOut"
+            }
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      }
+    },
+    "/empresas/{id}/miembros/{usuario_id}": {
+      "delete": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true
+          },
+          {
+            "in": "path",
+            "name": "usuario_id",
+            "required": true
+          }
+        ],
+        "requestBody": null,
+        "responses": {
+          "200": {
+            "schema": {}
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      },
+      "put": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true
+          },
+          {
+            "in": "path",
+            "name": "usuario_id",
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "$ref": "#/components/schemas/MiembroActualizarIn"
+        },
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/components/schemas/MiembroOut"
+            }
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      }
+    },
+    "/empresas/{id}/premium": {
+      "put": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "requestBody": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/EmpresaPremiumIn"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Datos"
+        },
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/components/schemas/EmpresaOut"
+            }
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      }
+    },
+    "/estado": {
+      "get": {
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Empresa-Id",
+            "required": false
+          }
+        ],
+        "requestBody": null,
+        "responses": {
+          "200": {
+            "schema": {}
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "parameters": [],
+        "requestBody": null,
+        "responses": {
+          "200": {
+            "schema": {}
+          }
+        }
+      }
+    },
+    "/hoja/{hoja_id}": {
+      "delete": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "hoja_id",
+            "required": true
+          },
+          {
+            "in": "header",
+            "name": "X-Empresa-Id",
+            "required": false
+          }
+        ],
+        "requestBody": null,
+        "responses": {
+          "200": {
+            "schema": {}
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      },
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "hoja_id",
+            "required": true
+          },
+          {
+            "in": "header",
+            "name": "X-Empresa-Id",
+            "required": false
+          }
+        ],
+        "requestBody": null,
+        "responses": {
+          "200": {
+            "schema": {}
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      },
+      "put": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "hoja_id",
+            "required": true
+          },
+          {
+            "in": "header",
+            "name": "X-Empresa-Id",
+            "required": false
+          }
+        ],
+        "requestBody": {
+          "$ref": "#/components/schemas/HojaDiario"
+        },
+        "responses": {
+          "200": {
+            "schema": {}
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      }
+    },
+    "/hoja/{hoja_id}/ajustes-cierre/deterioro": {
+      "post": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "hoja_id",
+            "required": true
+          },
+          {
+            "in": "header",
+            "name": "X-Empresa-Id",
+            "required": false
+          }
+        ],
+        "requestBody": {
+          "$ref": "#/components/schemas/AjusteDeterioroIn"
+        },
+        "responses": {
+          "200": {
+            "schema": {}
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      }
+    },
+    "/hoja/{hoja_id}/ajustes-cierre/existencias": {
+      "post": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "hoja_id",
+            "required": true
+          },
+          {
+            "in": "header",
+            "name": "X-Empresa-Id",
+            "required": false
+          }
+        ],
+        "requestBody": {
+          "$ref": "#/components/schemas/AjusteExistenciasIn"
+        },
+        "responses": {
+          "200": {
+            "schema": {}
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      }
+    },
+    "/hoja/{hoja_id}/ajustes-cierre/periodificacion": {
+      "post": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "hoja_id",
+            "required": true
+          },
+          {
+            "in": "header",
+            "name": "X-Empresa-Id",
+            "required": false
+          }
+        ],
+        "requestBody": {
+          "$ref": "#/components/schemas/AjustePeriodificacionIn"
+        },
+        "responses": {
+          "200": {
+            "schema": {}
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      }
+    },
+    "/hoja/{hoja_id}/asientos-recurrentes/{plantilla_id}/generar": {
+      "post": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "hoja_id",
+            "required": true
+          },
+          {
+            "in": "path",
+            "name": "plantilla_id",
+            "required": true
+          },
+          {
+            "in": "query",
+            "name": "fecha",
+            "required": true
+          },
+          {
+            "in": "query",
+            "name": "concepto_personalizado",
+            "required": false
+          },
+          {
+            "in": "header",
+            "name": "X-Empresa-Id",
+            "required": false
+          }
+        ],
+        "requestBody": null,
+        "responses": {
+          "200": {
+            "schema": {}
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      }
+    },
+    "/hoja/{hoja_id}/conciliacion/analizar": {
+      "post": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "hoja_id",
+            "required": true
+          },
+          {
+            "in": "header",
+            "name": "X-Empresa-Id",
+            "required": false
+          }
+        ],
+        "requestBody": {
+          "$ref": "#/components/schemas/ConciliacionPeticionIn"
+        },
+        "responses": {
+          "200": {
+            "schema": {}
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      }
+    },
+    "/hoja/{hoja_id}/cuentas-anuales-abreviadas": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "hoja_id",
+            "required": true
+          },
+          {
+            "in": "header",
+            "name": "X-Empresa-Id",
+            "required": false
+          }
+        ],
+        "requestBody": null,
+        "responses": {
+          "200": {
+            "schema": {}
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      }
+    },
+    "/hoja/{hoja_id}/facturas": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "hoja_id",
+            "required": true
+          },
+          {
+            "in": "query",
+            "name": "tipo",
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "desde",
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "hasta",
+            "required": false
+          },
+          {
+            "in": "header",
+            "name": "X-Empresa-Id",
+            "required": false
+          }
+        ],
+        "requestBody": null,
+        "responses": {
+          "200": {
+            "schema": {
+              "items": {
+                "$ref": "#/components/schemas/FacturaOut"
+              },
+              "title": "Response Listar Facturas Hoja  Hoja Id  Facturas Get",
+              "type": "array"
+            }
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      },
+      "post": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "hoja_id",
+            "required": true
+          },
+          {
+            "in": "header",
+            "name": "X-Empresa-Id",
+            "required": false
+          }
+        ],
+        "requestBody": {
+          "$ref": "#/components/schemas/FacturaCrearIn"
+        },
+        "responses": {
+          "201": {
+            "schema": {
+              "$ref": "#/components/schemas/FacturaRespuestaOut"
+            }
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      }
+    },
+    "/hoja/{hoja_id}/facturas/borrador": {
+      "post": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "hoja_id",
+            "required": true
+          },
+          {
+            "in": "header",
+            "name": "X-Empresa-Id",
+            "required": false
+          }
+        ],
+        "requestBody": {
+          "$ref": "#/components/schemas/FacturaBorradorIn"
+        },
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/components/schemas/FacturaBorradorRespuestaOut"
+            }
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      }
+    },
+    "/hoja/{hoja_id}/facturas/verificar-cadena": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "hoja_id",
+            "required": true
+          },
+          {
+            "in": "header",
+            "name": "X-Empresa-Id",
+            "required": false
+          }
+        ],
+        "requestBody": null,
+        "responses": {
+          "200": {
+            "schema": {}
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      }
+    },
+    "/hoja/{hoja_id}/fiscal/modelos-trimestrales": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "hoja_id",
+            "required": true
+          },
+          {
+            "in": "query",
+            "name": "trimestre",
+            "required": true
+          },
+          {
+            "in": "query",
+            "name": "anio",
+            "required": false
+          },
+          {
+            "in": "header",
+            "name": "X-Empresa-Id",
+            "required": false
+          }
+        ],
+        "requestBody": null,
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/components/schemas/ModelosFiscalesTrimestralesOut"
+            }
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      }
+    },
+    "/hoja/{hoja_id}/impuesto-sociedades/estimacion": {
+      "post": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "hoja_id",
+            "required": true
+          },
+          {
+            "in": "header",
+            "name": "X-Empresa-Id",
+            "required": false
+          }
+        ],
+        "requestBody": {
+          "$ref": "#/components/schemas/ImpuestoSociedadesPeticionIn"
+        },
+        "responses": {
+          "200": {
+            "schema": {}
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      }
+    },
+    "/hoja/{hoja_id}/inmovilizado/asiento-borrador": {
+      "post": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "hoja_id",
+            "required": true
+          },
+          {
+            "in": "query",
+            "name": "anio",
+            "required": true
+          },
+          {
+            "in": "header",
+            "name": "X-Empresa-Id",
+            "required": false
+          }
+        ],
+        "requestBody": null,
+        "responses": {
+          "200": {
+            "schema": {}
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      }
+    },
+    "/hoja/{hoja_id}/iva/libro": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "hoja_id",
+            "required": true
+          },
+          {
+            "in": "query",
+            "name": "libro",
+            "required": true
+          },
+          {
+            "in": "query",
+            "name": "desde",
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "hasta",
+            "required": false
+          },
+          {
+            "in": "header",
+            "name": "X-Empresa-Id",
+            "required": false
+          }
+        ],
+        "requestBody": null,
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/components/schemas/LibroIvaRespuestaOut"
+            }
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      }
+    },
+    "/hoja/{hoja_id}/iva/resumen": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "hoja_id",
+            "required": true
+          },
+          {
+            "in": "query",
+            "name": "anio",
+            "required": true
+          },
+          {
+            "in": "header",
+            "name": "X-Empresa-Id",
+            "required": false
+          }
+        ],
+        "requestBody": null,
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/components/schemas/ResumenIvaRespuestaOut"
+            }
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      }
+    },
+    "/hoja/{hoja_id}/nominas/asiento-borrador": {
+      "post": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "hoja_id",
+            "required": true
+          },
+          {
+            "in": "header",
+            "name": "X-Empresa-Id",
+            "required": false
+          }
+        ],
+        "requestBody": {
+          "$ref": "#/components/schemas/NominaCalculoIn"
+        },
+        "responses": {
+          "200": {
+            "schema": {}
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      }
+    },
+    "/hoja/{hoja_id}/presupuestos/comparativa": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "hoja_id",
+            "required": true
+          },
+          {
+            "in": "query",
+            "name": "anio",
+            "required": false
+          },
+          {
+            "in": "header",
+            "name": "X-Empresa-Id",
+            "required": false
+          }
+        ],
+        "requestBody": null,
+        "responses": {
+          "200": {
+            "schema": {}
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      }
+    },
+    "/ia/proponer-asiento": {
+      "post": {
+        "parameters": [],
+        "requestBody": {
+          "$ref": "#/components/schemas/PropuestaAsientoIAIn"
+        },
+        "responses": {
+          "200": {
+            "schema": {}
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      }
+    },
+    "/inmovilizado": {
+      "get": {
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Empresa-Id",
+            "required": false
+          }
+        ],
+        "requestBody": null,
+        "responses": {
+          "200": {
+            "schema": {
+              "items": {
+                "$ref": "#/components/schemas/ActivoInmovilizadoOut"
+              },
+              "title": "Response Listar Activos Inmovilizado Inmovilizado Get",
+              "type": "array"
+            }
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      },
+      "post": {
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Empresa-Id",
+            "required": false
+          }
+        ],
+        "requestBody": {
+          "$ref": "#/components/schemas/ActivoInmovilizadoCrearIn"
+        },
+        "responses": {
+          "201": {
+            "schema": {
+              "$ref": "#/components/schemas/ActivoInmovilizadoOut"
+            }
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      }
+    },
+    "/inmovilizado/{activo_id}/cuadro": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "activo_id",
+            "required": true
+          }
+        ],
+        "requestBody": null,
+        "responses": {
+          "200": {
+            "schema": {}
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      }
+    },
+    "/pgc/glosario": {
+      "get": {
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "required": false
+          }
+        ],
+        "requestBody": null,
+        "responses": {
+          "200": {
+            "schema": {}
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      }
+    },
+    "/presupuestos": {
+      "get": {
+        "parameters": [
+          {
+            "in": "query",
+            "name": "anio",
+            "required": false
+          },
+          {
+            "in": "header",
+            "name": "X-Empresa-Id",
+            "required": false
+          }
+        ],
+        "requestBody": null,
+        "responses": {
+          "200": {
+            "schema": {
+              "items": {
+                "$ref": "#/components/schemas/PresupuestoPartidaOut"
+              },
+              "title": "Response Listar Partidas Presupuesto Presupuestos Get",
+              "type": "array"
+            }
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      },
+      "post": {
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Empresa-Id",
+            "required": false
+          }
+        ],
+        "requestBody": {
+          "$ref": "#/components/schemas/PresupuestoPartidaCrearIn"
+        },
+        "responses": {
+          "201": {
+            "schema": {
+              "$ref": "#/components/schemas/PresupuestoPartidaOut"
+            }
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      }
+    },
+    "/profesor/ejercicios": {
+      "post": {
+        "parameters": [],
+        "requestBody": {
+          "$ref": "#/components/schemas/EjercicioCrearProfesorIn"
+        },
+        "responses": {
+          "201": {
+            "schema": {}
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      }
+    },
+    "/profesor/grupos": {
+      "get": {
+        "parameters": [],
+        "requestBody": null,
+        "responses": {
+          "200": {
+            "schema": {
+              "items": {
+                "$ref": "#/components/schemas/GrupoClaseOut"
+              },
+              "title": "Response Profesor Listar Mis Grupos Profesor Grupos Get",
+              "type": "array"
+            }
+          }
+        }
+      },
+      "post": {
+        "parameters": [],
+        "requestBody": {
+          "$ref": "#/components/schemas/GrupoClaseCrearIn"
+        },
+        "responses": {
+          "201": {
+            "schema": {
+              "$ref": "#/components/schemas/GrupoClaseOut"
+            }
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      }
+    },
+    "/profesor/grupos/{grupo_id}": {
+      "delete": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "grupo_id",
+            "required": true
+          }
+        ],
+        "requestBody": null,
+        "responses": {
+          "200": {
+            "schema": {}
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      },
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "grupo_id",
+            "required": true
+          }
+        ],
+        "requestBody": null,
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/components/schemas/GrupoDetalleOut"
+            }
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      }
+    },
+    "/profesor/grupos/{grupo_id}/ejercicios/{ejercicio_id}": {
+      "delete": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "grupo_id",
+            "required": true
+          },
+          {
+            "in": "path",
+            "name": "ejercicio_id",
+            "required": true
+          }
+        ],
+        "requestBody": null,
+        "responses": {
+          "200": {
+            "schema": {}
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      },
+      "post": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "grupo_id",
+            "required": true
+          },
+          {
+            "in": "path",
+            "name": "ejercicio_id",
+            "required": true
+          },
+          {
+            "in": "query",
+            "name": "fecha_limite",
+            "required": false
+          }
+        ],
+        "requestBody": null,
+        "responses": {
+          "200": {
+            "schema": {}
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      }
+    },
+    "/profesor/grupos/{grupo_id}/exportar-notas": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "grupo_id",
+            "required": true
+          }
+        ],
+        "requestBody": null,
+        "responses": {
+          "200": {
+            "schema": {}
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      }
+    },
+    "/profesor/grupos/{grupo_id}/progreso": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "grupo_id",
+            "required": true
+          }
+        ],
+        "requestBody": null,
+        "responses": {
+          "200": {
+            "schema": {
+              "items": {
+                "$ref": "#/components/schemas/ProgresoAlumnoOut"
+              },
+              "title": "Response Profesor Progreso Grupo Profesor Grupos  Grupo Id  Progreso Get",
+              "type": "array"
+            }
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      }
+    },
+    "/subcuentas": {
+      "get": {
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Empresa-Id",
+            "required": false
+          }
+        ],
+        "requestBody": null,
+        "responses": {
+          "200": {
+            "schema": {
+              "items": {
+                "$ref": "#/components/schemas/SubcuentaOut"
+              },
+              "title": "Response Listar Subcuentas Personalizadas Subcuentas Get",
+              "type": "array"
+            }
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      },
+      "post": {
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Empresa-Id",
+            "required": false
+          }
+        ],
+        "requestBody": {
+          "$ref": "#/components/schemas/SubcuentaCrearIn"
+        },
+        "responses": {
+          "201": {
+            "schema": {
+              "$ref": "#/components/schemas/SubcuentaOut"
+            }
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      }
+    },
+    "/terceros": {
+      "get": {
+        "parameters": [
+          {
+            "in": "query",
+            "name": "tipo",
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "incluir_baja",
+            "required": false
+          },
+          {
+            "in": "header",
+            "name": "X-Empresa-Id",
+            "required": false
+          }
+        ],
+        "requestBody": null,
+        "responses": {
+          "200": {
+            "schema": {
+              "items": {
+                "$ref": "#/components/schemas/TerceroOut"
+              },
+              "title": "Response Listar Terceros Terceros Get",
+              "type": "array"
+            }
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      },
+      "post": {
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Empresa-Id",
+            "required": false
+          }
+        ],
+        "requestBody": {
+          "$ref": "#/components/schemas/TerceroCrearIn"
+        },
+        "responses": {
+          "201": {
+            "schema": {
+              "$ref": "#/components/schemas/TerceroRespuestaOut"
+            }
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      }
+    },
+    "/terceros/siguiente-subcuenta": {
+      "get": {
+        "parameters": [
+          {
+            "in": "query",
+            "name": "tipo",
+            "required": true
+          }
+        ],
+        "requestBody": null,
+        "responses": {
+          "200": {
+            "schema": {}
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      }
+    },
+    "/terceros/{tercero_id}": {
+      "delete": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "tercero_id",
+            "required": true
+          },
+          {
+            "in": "header",
+            "name": "X-Empresa-Id",
+            "required": false
+          }
+        ],
+        "requestBody": null,
+        "responses": {
+          "200": {
+            "schema": {}
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      },
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "tercero_id",
+            "required": true
+          },
+          {
+            "in": "header",
+            "name": "X-Empresa-Id",
+            "required": false
+          }
+        ],
+        "requestBody": null,
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/components/schemas/TerceroOut"
+            }
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      },
+      "put": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "tercero_id",
+            "required": true
+          },
+          {
+            "in": "header",
+            "name": "X-Empresa-Id",
+            "required": false
+          }
+        ],
+        "requestBody": {
+          "$ref": "#/components/schemas/TerceroActualizarIn"
+        },
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/components/schemas/TerceroRespuestaOut"
+            }
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      }
+    }
+  },
+  "schemas": {
+    "ActivoInmovilizadoCrearIn": {
+      "properties": {
+        "cuentaActivo": {
+          "default": "217",
+          "description": "Cuenta del PGC grupo 2 (ej. 213, 216, 217, 218)",
+          "maxLength": 12,
+          "title": "Cuentaactivo",
+          "type": "string"
+        },
+        "fechaAdquisicion": {
+          "description": "Fecha de compra YYYY-MM-DD",
+          "maxLength": 10,
+          "title": "Fechaadquisicion",
+          "type": "string"
+        },
+        "nombre": {
+          "description": "Nombre del bien (ej. Portátil Lenovo, Furgoneta)",
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Nombre",
+          "type": "string"
+        },
+        "precioAdquisicion": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0.0,
+              "type": "number"
+            },
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,12}|(?=[\\d.]{1,15}0*$)\\d{0,12}\\.\\d{0,2}0*$)",
+              "type": "string"
+            }
+          ],
+          "description": "Precio de compra sin IVA",
+          "title": "Precioadquisicion"
+        },
+        "valorResidual": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,12}|(?=[\\d.]{1,15}0*$)\\d{0,12}\\.\\d{0,2}0*$)",
+              "type": "string"
+            }
+          ],
+          "default": "0.00",
+          "description": "Valor estimado al final de su vida útil",
+          "title": "Valorresidual"
+        },
+        "vidaUtilAnios": {
+          "default": 4,
+          "description": "Años estimados de uso",
+          "maximum": 100.0,
+          "minimum": 1.0,
+          "title": "Vidautilanios",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "nombre",
+        "fechaAdquisicion",
+        "precioAdquisicion"
+      ],
+      "title": "ActivoInmovilizadoCrearIn",
+      "type": "object"
+    },
+    "ActivoInmovilizadoOut": {
+      "properties": {
+        "activo": {
+          "title": "Activo",
+          "type": "boolean"
+        },
+        "creadoEn": {
+          "title": "Creadoen",
+          "type": "string"
+        },
+        "cuentaActivo": {
+          "title": "Cuentaactivo",
+          "type": "string"
+        },
+        "cuentaAmortizacion": {
+          "title": "Cuentaamortizacion",
+          "type": "string"
+        },
+        "cuentaGasto": {
+          "title": "Cuentagasto",
+          "type": "string"
+        },
+        "cuotaAnualEstimada": {
+          "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+          "title": "Cuotaanualestimada",
+          "type": "string"
+        },
+        "fechaAdquisicion": {
+          "title": "Fechaadquisicion",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "integer"
+        },
+        "nombre": {
+          "title": "Nombre",
+          "type": "string"
+        },
+        "precioAdquisicion": {
+          "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+          "title": "Precioadquisicion",
+          "type": "string"
+        },
+        "valorResidual": {
+          "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+          "title": "Valorresidual",
+          "type": "string"
+        },
+        "vidaUtilAnios": {
+          "title": "Vidautilanios",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "nombre",
+        "cuentaActivo",
+        "cuentaAmortizacion",
+        "cuentaGasto",
+        "fechaAdquisicion",
+        "precioAdquisicion",
+        "valorResidual",
+        "vidaUtilAnios",
+        "cuotaAnualEstimada",
+        "activo",
+        "creadoEn"
+      ],
+      "title": "ActivoInmovilizadoOut",
+      "type": "object"
+    },
+    "AjusteDeterioroIn": {
+      "properties": {
+        "clienteSubcuenta": {
+          "anyOf": [
+            {
+              "maxLength": 12,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": "430",
+          "description": "Subcuenta del cliente deudor",
+          "title": "Clientesubcuenta"
+        },
+        "concepto": {
+          "anyOf": [
+            {
+              "maxLength": 150,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": "",
+          "title": "Concepto"
+        },
+        "cuentaCorrectora": {
+          "default": "490",
+          "description": "Cuenta 490 (Deterioro de valor de créditos)",
+          "maxLength": 12,
+          "title": "Cuentacorrectora",
+          "type": "string"
+        },
+        "cuentaGastoDeterioro": {
+          "default": "694",
+          "description": "Cuenta 694 (Pérdidas por deterioro de créditos)",
+          "maxLength": 12,
+          "title": "Cuentagastodeterioro",
+          "type": "string"
+        },
+        "fecha": {
+          "default": "2026-12-31",
+          "maxLength": 10,
+          "title": "Fecha",
+          "type": "string"
+        },
+        "importe": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0.0,
+              "type": "number"
+            },
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,12}|(?=[\\d.]{1,15}0*$)\\d{0,12}\\.\\d{0,2}0*$)",
+              "type": "string"
+            }
+          ],
+          "description": "Importe estimado de insolvencia",
+          "title": "Importe"
+        }
+      },
+      "required": [
+        "importe"
+      ],
+      "title": "AjusteDeterioroIn",
+      "type": "object"
+    },
+    "AjusteExistenciasIn": {
+      "properties": {
+        "cuentaExistencias": {
+          "default": "300",
+          "description": "Cuenta del subgrupo 30 (Mercaderías)",
+          "maxLength": 12,
+          "title": "Cuentaexistencias",
+          "type": "string"
+        },
+        "cuentaVariacion": {
+          "default": "610",
+          "description": "Cuenta de variación de existencias (610)",
+          "maxLength": 12,
+          "title": "Cuentavariacion",
+          "type": "string"
+        },
+        "existenciasFinales": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,12}|(?=[\\d.]{1,15}0*$)\\d{0,12}\\.\\d{0,2}0*$)",
+              "type": "string"
+            }
+          ],
+          "description": "Valor del stock recontado a 31 de diciembre",
+          "title": "Existenciasfinales"
+        },
+        "existenciasIniciales": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,12}|(?=[\\d.]{1,15}0*$)\\d{0,12}\\.\\d{0,2}0*$)",
+              "type": "string"
+            }
+          ],
+          "description": "Valor del stock a 1 de enero",
+          "title": "Existenciasiniciales"
+        },
+        "fecha": {
+          "default": "2026-12-31",
+          "maxLength": 10,
+          "title": "Fecha",
+          "type": "string"
+        }
+      },
+      "required": [
+        "existenciasIniciales",
+        "existenciasFinales"
+      ],
+      "title": "AjusteExistenciasIn",
+      "type": "object"
+    },
+    "AjustePeriodificacionIn": {
+      "properties": {
+        "cuentaGasto": {
+          "default": "625",
+          "description": "Cuenta original de gasto del PGC (ej. 625 Seguros, 621 Arrendamientos)",
+          "maxLength": 12,
+          "title": "Cuentagasto",
+          "type": "string"
+        },
+        "cuentaPeriodificacion": {
+          "default": "480",
+          "description": "Cuenta 480 (Gastos anticipados)",
+          "maxLength": 12,
+          "title": "Cuentaperiodificacion",
+          "type": "string"
+        },
+        "fecha": {
+          "default": "2026-12-31",
+          "maxLength": 10,
+          "title": "Fecha",
+          "type": "string"
+        },
+        "importeGastoTotal": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0.0,
+              "type": "number"
+            },
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,12}|(?=[\\d.]{1,15}0*$)\\d{0,12}\\.\\d{0,2}0*$)",
+              "type": "string"
+            }
+          ],
+          "description": "Importe total pagado",
+          "title": "Importegastototal"
+        },
+        "mesesSiguienteAnio": {
+          "description": "Meses que corresponden al año siguiente",
+          "maximum": 60.0,
+          "minimum": 1.0,
+          "title": "Mesessiguienteanio",
+          "type": "integer"
+        },
+        "mesesTotales": {
+          "default": 12,
+          "description": "Meses que cubre el contrato o póliza",
+          "maximum": 60.0,
+          "minimum": 1.0,
+          "title": "Mesestotales",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "importeGastoTotal",
+        "mesesSiguienteAnio"
+      ],
+      "title": "AjustePeriodificacionIn",
+      "type": "object"
+    },
+    "AlumnoGrupoOut": {
+      "properties": {
+        "aciertosTotal": {
+          "default": 0,
+          "title": "Aciertostotal",
+          "type": "integer"
+        },
+        "alumnoId": {
+          "title": "Alumnoid",
+          "type": "integer"
+        },
+        "email": {
+          "title": "Email",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "integer"
+        },
+        "inscritoEn": {
+          "title": "Inscritoen",
+          "type": "string"
+        },
+        "intentosTotal": {
+          "default": 0,
+          "title": "Intentostotal",
+          "type": "integer"
+        },
+        "nombre": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Nombre"
+        }
+      },
+      "required": [
+        "id",
+        "alumnoId",
+        "email",
+        "inscritoEn"
+      ],
+      "title": "AlumnoGrupoOut",
+      "type": "object"
+    },
+    "Asiento": {
+      "properties": {
+        "anulaA": {
+          "anyOf": [
+            {
+              "minimum": 1.0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Número correlativo del asiento al que anula este contra-asiento",
+          "examples": [
+            1
+          ],
+          "title": "Anulaa"
+        },
+        "concepto": {
+          "default": "",
+          "description": "Descripción o concepto comercial de la operación",
+          "examples": [
+            "Compra de mercaderías a crédito"
+          ],
+          "maxLength": 255,
+          "title": "Concepto",
+          "type": "string"
+        },
+        "fecha": {
+          "description": "Fecha del apunte contable en formato YYYY-MM-DD",
+          "examples": [
+            "2026-01-15"
+          ],
+          "maxLength": 10,
+          "title": "Fecha",
+          "type": "string"
+        },
+        "id": {
+          "description": "Identificador correlativo del asiento dentro de la hoja",
+          "examples": [
+            1
+          ],
+          "minimum": 1.0,
+          "title": "Id",
+          "type": "integer"
+        },
+        "lineasDebe": {
+          "description": "Partidas contables imputadas al Debe",
+          "items": {
+            "$ref": "#/components/schemas/LineaAsiento"
+          },
+          "maxItems": 200,
+          "title": "Lineasdebe",
+          "type": "array"
+        },
+        "lineasHaber": {
+          "description": "Partidas contables imputadas al Haber",
+          "items": {
+            "$ref": "#/components/schemas/LineaAsiento"
+          },
+          "maxItems": 200,
+          "title": "Lineashaber",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "fecha"
+      ],
+      "title": "Asiento",
+      "type": "object"
+    },
+    "AsientoBorradorOut": {
+      "properties": {
+        "concepto": {
+          "title": "Concepto",
+          "type": "string"
+        },
+        "fecha": {
+          "title": "Fecha",
+          "type": "string"
+        },
+        "lineasDebe": {
+          "items": {
+            "$ref": "#/components/schemas/LineaBorradorOut"
+          },
+          "title": "Lineasdebe",
+          "type": "array"
+        },
+        "lineasHaber": {
+          "items": {
+            "$ref": "#/components/schemas/LineaBorradorOut"
+          },
+          "title": "Lineashaber",
+          "type": "array"
+        }
+      },
+      "required": [
+        "fecha",
+        "concepto",
+        "lineasDebe",
+        "lineasHaber"
+      ],
+      "title": "AsientoBorradorOut",
+      "type": "object"
+    },
+    "AsientoCorreccionIn": {
+      "properties": {
+        "lineasDebe": {
+          "description": "Partidas propuestas por el alumno en el Debe",
+          "items": {
+            "$ref": "#/components/schemas/LineaAsiento"
+          },
+          "maxItems": 200,
+          "title": "Lineasdebe",
+          "type": "array"
+        },
+        "lineasHaber": {
+          "description": "Partidas propuestas por el alumno en el Haber",
+          "items": {
+            "$ref": "#/components/schemas/LineaAsiento"
+          },
+          "maxItems": 200,
+          "title": "Lineashaber",
+          "type": "array"
+        }
+      },
+      "title": "AsientoCorreccionIn",
+      "type": "object"
+    },
+    "AsientoRecurrenteCrearIn": {
+      "properties": {
+        "conceptoDefecto": {
+          "anyOf": [
+            {
+              "maxLength": 150,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": "",
+          "title": "Conceptodefecto"
+        },
+        "lineasDebe": {
+          "items": {
+            "$ref": "#/components/schemas/LineaRecurrenteIn"
+          },
+          "minItems": 1,
+          "title": "Lineasdebe",
+          "type": "array"
+        },
+        "lineasHaber": {
+          "items": {
+            "$ref": "#/components/schemas/LineaRecurrenteIn"
+          },
+          "minItems": 1,
+          "title": "Lineashaber",
+          "type": "array"
+        },
+        "nombre": {
+          "description": "Nombre de la plantilla (ej. Alquiler mensual oficina)",
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Nombre",
+          "type": "string"
+        },
+        "periodicidad": {
+          "default": "mensual",
+          "description": "mensual, trimestral o anual",
+          "title": "Periodicidad",
+          "type": "string"
+        }
+      },
+      "required": [
+        "nombre",
+        "lineasDebe",
+        "lineasHaber"
+      ],
+      "title": "AsientoRecurrenteCrearIn",
+      "type": "object"
+    },
+    "AsientoRecurrenteOut": {
+      "properties": {
+        "activo": {
+          "title": "Activo",
+          "type": "boolean"
+        },
+        "conceptoDefecto": {
+          "title": "Conceptodefecto",
+          "type": "string"
+        },
+        "creadoEn": {
+          "title": "Creadoen",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "integer"
+        },
+        "lineasDebe": {
+          "items": {},
+          "title": "Lineasdebe",
+          "type": "array"
+        },
+        "lineasHaber": {
+          "items": {},
+          "title": "Lineashaber",
+          "type": "array"
+        },
+        "nombre": {
+          "title": "Nombre",
+          "type": "string"
+        },
+        "periodicidad": {
+          "title": "Periodicidad",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "nombre",
+        "periodicidad",
+        "conceptoDefecto",
+        "lineasDebe",
+        "lineasHaber",
+        "activo",
+        "creadoEn"
+      ],
+      "title": "AsientoRecurrenteOut",
+      "type": "object"
+    },
+    "AuditoriaExportarIn": {
+      "properties": {
+        "detalle": {
+          "anyOf": [
+            {
+              "maxLength": 255,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": "",
+          "description": "Detalle del informe exportado",
+          "title": "Detalle"
+        },
+        "tipo": {
+          "description": "Tipo de exportación (ej. diario_excel, iva_csv)",
+          "maxLength": 50,
+          "minLength": 1,
+          "title": "Tipo",
+          "type": "string"
+        }
+      },
+      "required": [
+        "tipo"
+      ],
+      "title": "AuditoriaExportarIn",
+      "type": "object"
+    },
+    "ConciliacionPeticionIn": {
+      "properties": {
+        "cuentaBancaria": {
+          "default": "572",
+          "description": "Subcuenta contable de banco a conciliar (ej. 572, 5720001)",
+          "maxLength": 12,
+          "title": "Cuentabancaria",
+          "type": "string"
+        },
+        "movimientos": {
+          "description": "Lista de movimientos del extracto bancario",
+          "items": {
+            "$ref": "#/components/schemas/MovimientoBancoIn"
+          },
+          "minItems": 1,
+          "title": "Movimientos",
+          "type": "array"
+        },
+        "toleranciaDias": {
+          "default": 4,
+          "description": "Margen de días de diferencia aceptable entre banco y contabilidad",
+          "maximum": 30.0,
+          "minimum": 0.0,
+          "title": "Toleranciadias",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "movimientos"
+      ],
+      "title": "ConciliacionPeticionIn",
+      "type": "object"
+    },
+    "EjercicioCrearProfesorIn": {
+      "properties": {
+        "enunciado": {
+          "description": "Enunciado comercial",
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Enunciado",
+          "type": "string"
+        },
+        "es_borrador": {
+          "default": false,
+          "description": "Indica si el ejercicio es un borrador",
+          "title": "Es Borrador",
+          "type": "boolean"
+        },
+        "explicacion": {
+          "description": "Justificación pedagógica tras acertar",
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Explicacion",
+          "type": "string"
+        },
+        "nivel": {
+          "default": 1,
+          "description": "Dificultad (1 a 5)",
+          "maximum": 5.0,
+          "minimum": 1.0,
+          "title": "Nivel",
+          "type": "integer"
+        },
+        "pista": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": "",
+          "title": "Pista"
+        },
+        "soluciones": {
+          "description": "Variantes de asiento correctas",
+          "items": {
+            "$ref": "#/components/schemas/SolucionVarianteIn"
+          },
+          "minItems": 1,
+          "title": "Soluciones",
+          "type": "array"
+        },
+        "tema": {
+          "description": "Categoría temática del PGC",
+          "maxLength": 50,
+          "minLength": 1,
+          "title": "Tema",
+          "type": "string"
+        },
+        "titulo": {
+          "description": "Título del ejercicio",
+          "maxLength": 150,
+          "minLength": 1,
+          "title": "Titulo",
+          "type": "string"
+        }
+      },
+      "required": [
+        "tema",
+        "titulo",
+        "enunciado",
+        "explicacion",
+        "soluciones"
+      ],
+      "title": "EjercicioCrearProfesorIn",
+      "type": "object"
+    },
+    "EmpresaActualizarIn": {
+      "properties": {
+        "nombre": {
+          "description": "Nuevo nombre de la empresa",
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Nombre",
+          "type": "string"
+        }
+      },
+      "required": [
+        "nombre"
+      ],
+      "title": "EmpresaActualizarIn",
+      "type": "object"
+    },
+    "EmpresaCrearIn": {
+      "properties": {
+        "nombre": {
+          "description": "Nombre de la empresa",
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Nombre",
+          "type": "string"
+        }
+      },
+      "required": [
+        "nombre"
+      ],
+      "title": "EmpresaCrearIn",
+      "type": "object"
+    },
+    "EmpresaOut": {
+      "properties": {
+        "creadaEn": {
+          "title": "Creadaen",
+          "type": "string"
+        },
+        "esPremium": {
+          "default": false,
+          "title": "Espremium",
+          "type": "boolean"
+        },
+        "id": {
+          "title": "Id",
+          "type": "integer"
+        },
+        "nombre": {
+          "title": "Nombre",
+          "type": "string"
+        },
+        "rol": {
+          "title": "Rol",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "nombre",
+        "rol",
+        "creadaEn"
+      ],
+      "title": "EmpresaOut",
+      "type": "object"
+    },
+    "EmpresaPremiumIn": {
+      "properties": {
+        "esPremium": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Valor booleano o None para alternar",
+          "title": "Espremium"
+        }
+      },
+      "title": "EmpresaPremiumIn",
+      "type": "object"
+    },
+    "FacturaBorradorIn": {
+      "properties": {
+        "baseImponible": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0.0,
+              "type": "number"
+            },
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,12}|(?=[\\d.]{1,15}0*$)\\d{0,12}\\.\\d{0,2}0*$)",
+              "type": "string"
+            }
+          ],
+          "description": "Base imponible positiva en euros",
+          "title": "Baseimponible"
+        },
+        "concepto": {
+          "anyOf": [
+            {
+              "maxLength": 150,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Descripción comercial opcional",
+          "title": "Concepto"
+        },
+        "cuentaContrapartida": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Subcuenta PGC de ingresos (7xx) o gastos/inmovilizado (6xx/2xx)",
+          "title": "Cuentacontrapartida"
+        },
+        "fecha": {
+          "description": "Fecha de devengo en formato YYYY-MM-DD",
+          "maxLength": 10,
+          "title": "Fecha",
+          "type": "string"
+        },
+        "numeroFactura": {
+          "description": "Número identificativo de la factura",
+          "maxLength": 40,
+          "minLength": 1,
+          "title": "Numerofactura",
+          "type": "string"
+        },
+        "terceroId": {
+          "description": "ID del cliente o proveedor en la tabla tercero",
+          "minimum": 1.0,
+          "title": "Terceroid",
+          "type": "integer"
+        },
+        "tipo": {
+          "description": "Tipo de factura: 'emitida' o 'recibida'",
+          "title": "Tipo",
+          "type": "string"
+        },
+        "tipoIva": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+              "type": "string"
+            }
+          ],
+          "description": "Tipo de IVA aplicable: 0, 4, 10 o 21 %",
+          "title": "Tipoiva"
+        }
+      },
+      "required": [
+        "tipo",
+        "terceroId",
+        "numeroFactura",
+        "fecha",
+        "baseImponible",
+        "tipoIva"
+      ],
+      "title": "FacturaBorradorIn",
+      "type": "object"
+    },
+    "FacturaBorradorRespuestaOut": {
+      "properties": {
+        "asiento": {
+          "$ref": "#/components/schemas/AsientoBorradorOut"
+        },
+        "baseImponible": {
+          "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+          "title": "Baseimponible",
+          "type": "string"
+        },
+        "cuotaIva": {
+          "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+          "title": "Cuotaiva",
+          "type": "string"
+        },
+        "tipoIva": {
+          "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+          "title": "Tipoiva",
+          "type": "string"
+        },
+        "total": {
+          "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+          "title": "Total",
+          "type": "string"
+        }
+      },
+      "required": [
+        "baseImponible",
+        "tipoIva",
+        "cuotaIva",
+        "total",
+        "asiento"
+      ],
+      "title": "FacturaBorradorRespuestaOut",
+      "type": "object"
+    },
+    "FacturaCrearIn": {
+      "properties": {
+        "asientoNum": {
+          "description": "Número de asiento correlativo asignado a la factura en el diario",
+          "minimum": 1.0,
+          "title": "Asientonum",
+          "type": "integer"
+        },
+        "baseImponible": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0.0,
+              "type": "number"
+            },
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,12}|(?=[\\d.]{1,15}0*$)\\d{0,12}\\.\\d{0,2}0*$)",
+              "type": "string"
+            }
+          ],
+          "description": "Base imponible positiva en euros",
+          "title": "Baseimponible"
+        },
+        "concepto": {
+          "anyOf": [
+            {
+              "maxLength": 150,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Descripción comercial opcional",
+          "title": "Concepto"
+        },
+        "cuentaContrapartida": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Subcuenta PGC de ingresos (7xx) o gastos/inmovilizado (6xx/2xx)",
+          "title": "Cuentacontrapartida"
+        },
+        "fecha": {
+          "description": "Fecha de devengo en formato YYYY-MM-DD",
+          "maxLength": 10,
+          "title": "Fecha",
+          "type": "string"
+        },
+        "numeroFactura": {
+          "description": "Número identificativo de la factura",
+          "maxLength": 40,
+          "minLength": 1,
+          "title": "Numerofactura",
+          "type": "string"
+        },
+        "terceroId": {
+          "description": "ID del cliente o proveedor en la tabla tercero",
+          "minimum": 1.0,
+          "title": "Terceroid",
+          "type": "integer"
+        },
+        "tipo": {
+          "description": "Tipo de factura: 'emitida' o 'recibida'",
+          "title": "Tipo",
+          "type": "string"
+        },
+        "tipoIva": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+              "type": "string"
+            }
+          ],
+          "description": "Tipo de IVA aplicable: 0, 4, 10 o 21 %",
+          "title": "Tipoiva"
+        }
+      },
+      "required": [
+        "tipo",
+        "terceroId",
+        "numeroFactura",
+        "fecha",
+        "baseImponible",
+        "tipoIva",
+        "asientoNum"
+      ],
+      "title": "FacturaCrearIn",
+      "type": "object"
+    },
+    "FacturaLibroOut": {
+      "properties": {
+        "anulada": {
+          "title": "Anulada",
+          "type": "boolean"
+        },
+        "asientoNum": {
+          "title": "Asientonum",
+          "type": "integer"
+        },
+        "baseImponible": {
+          "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+          "title": "Baseimponible",
+          "type": "string"
+        },
+        "concepto": {
+          "title": "Concepto",
+          "type": "string"
+        },
+        "cuotaIva": {
+          "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+          "title": "Cuotaiva",
+          "type": "string"
+        },
+        "fecha": {
+          "title": "Fecha",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "integer"
+        },
+        "numeroFactura": {
+          "title": "Numerofactura",
+          "type": "string"
+        },
+        "terceroId": {
+          "title": "Terceroid",
+          "type": "integer"
+        },
+        "terceroNif": {
+          "title": "Terceronif",
+          "type": "string"
+        },
+        "terceroNombre": {
+          "title": "Terceronombre",
+          "type": "string"
+        },
+        "terceroSubcuenta": {
+          "title": "Tercerosubcuenta",
+          "type": "string"
+        },
+        "tipo": {
+          "title": "Tipo",
+          "type": "string"
+        },
+        "tipoIva": {
+          "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+          "title": "Tipoiva",
+          "type": "string"
+        },
+        "total": {
+          "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+          "title": "Total",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "tipo",
+        "terceroId",
+        "terceroNombre",
+        "terceroNif",
+        "terceroSubcuenta",
+        "numeroFactura",
+        "fecha",
+        "concepto",
+        "baseImponible",
+        "tipoIva",
+        "cuotaIva",
+        "total",
+        "asientoNum",
+        "anulada"
+      ],
+      "title": "FacturaLibroOut",
+      "type": "object"
+    },
+    "FacturaOut": {
+      "properties": {
+        "anulada": {
+          "title": "Anulada",
+          "type": "boolean"
+        },
+        "asientoNum": {
+          "title": "Asientonum",
+          "type": "integer"
+        },
+        "baseImponible": {
+          "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+          "title": "Baseimponible",
+          "type": "string"
+        },
+        "concepto": {
+          "title": "Concepto",
+          "type": "string"
+        },
+        "creadoEn": {
+          "title": "Creadoen",
+          "type": "string"
+        },
+        "cuentaContrapartida": {
+          "title": "Cuentacontrapartida",
+          "type": "string"
+        },
+        "cuotaIva": {
+          "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+          "title": "Cuotaiva",
+          "type": "string"
+        },
+        "fecha": {
+          "title": "Fecha",
+          "type": "string"
+        },
+        "hashAnterior": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Hashanterior"
+        },
+        "hashRegistro": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Hashregistro"
+        },
+        "id": {
+          "title": "Id",
+          "type": "integer"
+        },
+        "numeroFactura": {
+          "title": "Numerofactura",
+          "type": "string"
+        },
+        "terceroId": {
+          "title": "Terceroid",
+          "type": "integer"
+        },
+        "terceroNombre": {
+          "title": "Terceronombre",
+          "type": "string"
+        },
+        "terceroSubcuenta": {
+          "title": "Tercerosubcuenta",
+          "type": "string"
+        },
+        "tipo": {
+          "title": "Tipo",
+          "type": "string"
+        },
+        "tipoIva": {
+          "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+          "title": "Tipoiva",
+          "type": "string"
+        },
+        "total": {
+          "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+          "title": "Total",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "tipo",
+        "terceroId",
+        "terceroNombre",
+        "terceroSubcuenta",
+        "numeroFactura",
+        "fecha",
+        "concepto",
+        "baseImponible",
+        "tipoIva",
+        "cuotaIva",
+        "total",
+        "cuentaContrapartida",
+        "asientoNum",
+        "anulada",
+        "creadoEn"
+      ],
+      "title": "FacturaOut",
+      "type": "object"
+    },
+    "FacturaRespuestaOut": {
+      "properties": {
+        "aviso": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Aviso"
+        },
+        "factura": {
+          "$ref": "#/components/schemas/FacturaOut"
+        }
+      },
+      "required": [
+        "factura"
+      ],
+      "title": "FacturaRespuestaOut",
+      "type": "object"
+    },
+    "GrupoClaseCrearIn": {
+      "properties": {
+        "nombre": {
+          "description": "Nombre descriptivo del grupo o clase",
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Nombre",
+          "type": "string"
+        }
+      },
+      "required": [
+        "nombre"
+      ],
+      "title": "GrupoClaseCrearIn",
+      "type": "object"
+    },
+    "GrupoClaseOut": {
+      "properties": {
+        "codigoAcceso": {
+          "title": "Codigoacceso",
+          "type": "string"
+        },
+        "creadoEn": {
+          "title": "Creadoen",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "integer"
+        },
+        "nombre": {
+          "title": "Nombre",
+          "type": "string"
+        },
+        "numAlumnos": {
+          "default": 0,
+          "title": "Numalumnos",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "nombre",
+        "codigoAcceso",
+        "creadoEn"
+      ],
+      "title": "GrupoClaseOut",
+      "type": "object"
+    },
+    "GrupoDetalleOut": {
+      "properties": {
+        "alumnos": {
+          "items": {
+            "$ref": "#/components/schemas/AlumnoGrupoOut"
+          },
+          "title": "Alumnos",
+          "type": "array"
+        },
+        "codigoAcceso": {
+          "title": "Codigoacceso",
+          "type": "string"
+        },
+        "creadoEn": {
+          "title": "Creadoen",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "integer"
+        },
+        "nombre": {
+          "title": "Nombre",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "nombre",
+        "codigoAcceso",
+        "creadoEn",
+        "alumnos"
+      ],
+      "title": "GrupoDetalleOut",
+      "type": "object"
+    },
+    "GrupoUnirseIn": {
+      "properties": {
+        "codigoAcceso": {
+          "description": "Código de acceso proporcionado por el profesor",
+          "maxLength": 10,
+          "minLength": 4,
+          "title": "Codigoacceso",
+          "type": "string"
+        }
+      },
+      "required": [
+        "codigoAcceso"
+      ],
+      "title": "GrupoUnirseIn",
+      "type": "object"
+    },
+    "HTTPValidationError": {
+      "properties": {
+        "detail": {
+          "items": {
+            "$ref": "#/components/schemas/ValidationError"
+          },
+          "title": "Detail",
+          "type": "array"
+        }
+      },
+      "title": "HTTPValidationError",
+      "type": "object"
+    },
+    "HojaDiario": {
+      "properties": {
+        "asientos": {
+          "description": "Colección ordenada de asientos contables contenidos en la hoja",
+          "items": {
+            "$ref": "#/components/schemas/Asiento"
+          },
+          "maxItems": 5000,
+          "title": "Asientos",
+          "type": "array"
+        },
+        "id": {
+          "description": "Identificador numérico de la hoja contable asignado por el cliente",
+          "examples": [
+            1
+          ],
+          "minimum": 1.0,
+          "title": "Id",
+          "type": "integer"
+        },
+        "nombre": {
+          "description": "Nombre identificativo de la hoja o ejercicio",
+          "examples": [
+            "Diario Principal 2026"
+          ],
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Nombre",
+          "type": "string"
+        },
+        "ultimoNumAsiento": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Último número de asiento emitido para mantener la numeración correlativa",
+          "examples": [
+            5
+          ],
+          "title": "Ultimonumasiento"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "maximum": 2147483646.0,
+              "minimum": 0.0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Última versión conocida para control de concurrencia optimista",
+          "examples": [
+            1
+          ],
+          "title": "Version"
+        }
+      },
+      "required": [
+        "id",
+        "nombre"
+      ],
+      "title": "HojaDiario",
+      "type": "object"
+    },
+    "ImpuestoSociedadesPeticionIn": {
+      "properties": {
+        "fecha": {
+          "default": "2026-12-31",
+          "maxLength": 10,
+          "title": "Fecha",
+          "type": "string"
+        },
+        "pagosFraccionados473": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,12}|(?=[\\d.]{1,15}0*$)\\d{0,12}\\.\\d{0,2}0*$)",
+              "type": "string"
+            }
+          ],
+          "default": "0.00",
+          "description": "Pagos a cuenta ya adelantados (Mod. 202 / Retenciones)",
+          "title": "Pagosfraccionados473"
+        },
+        "tipoImpositivo": {
+          "anyOf": [
+            {
+              "maximum": 50.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,3}|(?=[\\d.]{1,6}0*$)\\d{0,3}\\.\\d{0,2}0*$)",
+              "type": "string"
+            }
+          ],
+          "default": "25.0",
+          "description": "Tipo del IS (25% general, 15% nuevas empresas, 23% pymes)",
+          "title": "Tipoimpositivo"
+        }
+      },
+      "title": "ImpuestoSociedadesPeticionIn",
+      "type": "object"
+    },
+    "IntentoResumenOut": {
+      "properties": {
+        "correcto": {
+          "title": "Correcto",
+          "type": "boolean"
+        },
+        "ejercicioId": {
+          "title": "Ejercicioid",
+          "type": "integer"
+        },
+        "erroresCount": {
+          "title": "Errorescount",
+          "type": "integer"
+        },
+        "fecha": {
+          "title": "Fecha",
+          "type": "string"
+        },
+        "titulo": {
+          "title": "Titulo",
+          "type": "string"
+        }
+      },
+      "required": [
+        "ejercicioId",
+        "titulo",
+        "correcto",
+        "erroresCount",
+        "fecha"
+      ],
+      "title": "IntentoResumenOut",
+      "type": "object"
+    },
+    "LibroIvaRespuestaOut": {
+      "properties": {
+        "desde": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Desde"
+        },
+        "facturas": {
+          "items": {
+            "$ref": "#/components/schemas/FacturaLibroOut"
+          },
+          "title": "Facturas",
+          "type": "array"
+        },
+        "hasta": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Hasta"
+        },
+        "libro": {
+          "title": "Libro",
+          "type": "string"
+        },
+        "numAnuladas": {
+          "title": "Numanuladas",
+          "type": "integer"
+        },
+        "totales": {
+          "$ref": "#/components/schemas/TotalesGeneralesLibroOut"
+        },
+        "totalesPorTipo": {
+          "items": {
+            "$ref": "#/components/schemas/TotalesTipoLibroOut"
+          },
+          "title": "Totalesportipo",
+          "type": "array"
+        }
+      },
+      "required": [
+        "libro",
+        "facturas",
+        "totalesPorTipo",
+        "totales",
+        "numAnuladas"
+      ],
+      "title": "LibroIvaRespuestaOut",
+      "type": "object"
+    },
+    "LineaAsiento": {
+      "properties": {
+        "cuenta": {
+          "default": "",
+          "description": "Código de la cuenta contable según el PGC (ej. '572', '600', '400')",
+          "examples": [
+            "600",
+            "472",
+            "400"
+          ],
+          "maxLength": 12,
+          "title": "Cuenta",
+          "type": "string"
+        },
+        "monto": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,12}|(?=[\\d.]{1,15}0*$)\\d{0,12}\\.\\d{0,2}0*$)",
+              "type": "string"
+            }
+          ],
+          "default": "0",
+          "description": "Importe monetario positivo o cero en euros, redondeado a 2 decimales",
+          "examples": [
+            "8000.00",
+            "1680.00"
+          ],
+          "title": "Monto"
+        }
+      },
+      "title": "LineaAsiento",
+      "type": "object"
+    },
+    "LineaBorradorOut": {
+      "properties": {
+        "cuenta": {
+          "title": "Cuenta",
+          "type": "string"
+        },
+        "monto": {
+          "title": "Monto",
+          "type": "number"
+        }
+      },
+      "required": [
+        "cuenta",
+        "monto"
+      ],
+      "title": "LineaBorradorOut",
+      "type": "object"
+    },
+    "LineaRecurrenteIn": {
+      "properties": {
+        "cuenta": {
+          "maxLength": 12,
+          "minLength": 3,
+          "title": "Cuenta",
+          "type": "string"
+        },
+        "monto": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0.0,
+              "type": "number"
+            },
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,12}|(?=[\\d.]{1,15}0*$)\\d{0,12}\\.\\d{0,2}0*$)",
+              "type": "string"
+            }
+          ],
+          "title": "Monto"
+        }
+      },
+      "required": [
+        "cuenta",
+        "monto"
+      ],
+      "title": "LineaRecurrenteIn",
+      "type": "object"
+    },
+    "LineaSolucionIn": {
+      "properties": {
+        "cuenta": {
+          "default": "",
+          "description": "Código de la cuenta contable de la solución",
+          "examples": [
+            "600"
+          ],
+          "maxLength": 12,
+          "title": "Cuenta",
+          "type": "string"
+        },
+        "monto": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,12}|(?=[\\d.]{1,15}0*$)\\d{0,12}\\.\\d{0,2}0*$)",
+              "type": "string"
+            }
+          ],
+          "description": "Importe exacto esperado para la partida",
+          "examples": [
+            "8000.00"
+          ],
+          "title": "Monto"
+        }
+      },
+      "required": [
+        "monto"
+      ],
+      "title": "LineaSolucionIn",
+      "type": "object"
+    },
+    "MiembroActualizarIn": {
+      "properties": {
+        "rol": {
+          "description": "Nuevo rol en la empresa: admin, contable, lector",
+          "title": "Rol",
+          "type": "string"
+        }
+      },
+      "required": [
+        "rol"
+      ],
+      "title": "MiembroActualizarIn",
+      "type": "object"
+    },
+    "MiembroCrearIn": {
+      "properties": {
+        "email": {
+          "description": "Correo electrónico del usuario a añadir",
+          "format": "email",
+          "title": "Email",
+          "type": "string"
+        },
+        "rol": {
+          "default": "lector",
+          "description": "Rol en la empresa: admin, contable, lector",
+          "title": "Rol",
+          "type": "string"
+        }
+      },
+      "required": [
+        "email"
+      ],
+      "title": "MiembroCrearIn",
+      "type": "object"
+    },
+    "MiembroOut": {
+      "properties": {
+        "creadaEn": {
+          "title": "Creadaen",
+          "type": "string"
+        },
+        "email": {
+          "title": "Email",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "integer"
+        },
+        "nombre": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Nombre"
+        },
+        "rol": {
+          "title": "Rol",
+          "type": "string"
+        },
+        "usuarioId": {
+          "title": "Usuarioid",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "usuarioId",
+        "email",
+        "rol",
+        "creadaEn"
+      ],
+      "title": "MiembroOut",
+      "type": "object"
+    },
+    "Modelo111LiquidacionOut": {
+      "properties": {
+        "anio": {
+          "title": "Anio",
+          "type": "integer"
+        },
+        "desde": {
+          "title": "Desde",
+          "type": "string"
+        },
+        "hasta": {
+          "title": "Hasta",
+          "type": "string"
+        },
+        "rendimientosProfesionales": {
+          "$ref": "#/components/schemas/RendimientosProfesionales111Out"
+        },
+        "rendimientosTrabajo": {
+          "$ref": "#/components/schemas/RendimientosTrabajo111Out"
+        },
+        "totalAIngresarCasilla30": {
+          "title": "Totalaingresarcasilla30",
+          "type": "number"
+        },
+        "trimestre": {
+          "title": "Trimestre",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "trimestre",
+        "anio",
+        "desde",
+        "hasta",
+        "rendimientosTrabajo",
+        "rendimientosProfesionales",
+        "totalAIngresarCasilla30"
+      ],
+      "title": "Modelo111LiquidacionOut",
+      "type": "object"
+    },
+    "Modelo115LiquidacionOut": {
+      "properties": {
+        "anio": {
+          "title": "Anio",
+          "type": "integer"
+        },
+        "baseRetencionesCasilla02": {
+          "title": "Baseretencionescasilla02",
+          "type": "number"
+        },
+        "desde": {
+          "title": "Desde",
+          "type": "string"
+        },
+        "hasta": {
+          "title": "Hasta",
+          "type": "string"
+        },
+        "numPerceptoresCasilla01": {
+          "title": "Numperceptorescasilla01",
+          "type": "integer"
+        },
+        "retencionesPracticadasCasilla03": {
+          "title": "Retencionespracticadascasilla03",
+          "type": "number"
+        },
+        "totalAIngresarCasilla05": {
+          "title": "Totalaingresarcasilla05",
+          "type": "number"
+        },
+        "trimestre": {
+          "title": "Trimestre",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "trimestre",
+        "anio",
+        "desde",
+        "hasta",
+        "numPerceptoresCasilla01",
+        "baseRetencionesCasilla02",
+        "retencionesPracticadasCasilla03",
+        "totalAIngresarCasilla05"
+      ],
+      "title": "Modelo115LiquidacionOut",
+      "type": "object"
+    },
+    "ModelosFiscalesTrimestralesOut": {
+      "properties": {
+        "modelo111": {
+          "$ref": "#/components/schemas/Modelo111LiquidacionOut"
+        },
+        "modelo115": {
+          "$ref": "#/components/schemas/Modelo115LiquidacionOut"
+        }
+      },
+      "required": [
+        "modelo111",
+        "modelo115"
+      ],
+      "title": "ModelosFiscalesTrimestralesOut",
+      "type": "object"
+    },
+    "MovimientoBancoIn": {
+      "properties": {
+        "concepto": {
+          "description": "Concepto del extracto bancario",
+          "maxLength": 150,
+          "minLength": 1,
+          "title": "Concepto",
+          "type": "string"
+        },
+        "fecha": {
+          "description": "Fecha de la operación bancaria YYYY-MM-DD",
+          "maxLength": 10,
+          "title": "Fecha",
+          "type": "string"
+        },
+        "importe": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,12}|(?=[\\d.]{1,15}0*$)\\d{0,12}\\.\\d{0,2}0*$)",
+              "type": "string"
+            }
+          ],
+          "description": "Importe (positivo = ingreso, negativo = cargo)",
+          "title": "Importe"
+        }
+      },
+      "required": [
+        "fecha",
+        "concepto",
+        "importe"
+      ],
+      "title": "MovimientoBancoIn",
+      "type": "object"
+    },
+    "NominaCalculoIn": {
+      "properties": {
+        "concepto": {
+          "anyOf": [
+            {
+              "maxLength": 150,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": "",
+          "description": "Concepto del apunte",
+          "title": "Concepto"
+        },
+        "cuentaPago": {
+          "default": "572",
+          "description": "Cuenta de pago: 572 (Bancos) o 465 (Pendiente de pago)",
+          "maxLength": 12,
+          "title": "Cuentapago",
+          "type": "string"
+        },
+        "fecha": {
+          "description": "Fecha de la nómina YYYY-MM-DD",
+          "maxLength": 10,
+          "title": "Fecha",
+          "type": "string"
+        },
+        "porcentajeIrpf": {
+          "anyOf": [
+            {
+              "maximum": 100.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,3}|(?=[\\d.]{1,6}0*$)\\d{0,3}\\.\\d{0,2}0*$)",
+              "type": "string"
+            }
+          ],
+          "description": "Retención IRPF (ej. 15.0)",
+          "title": "Porcentajeirpf"
+        },
+        "ssEmpresaPorcentaje": {
+          "anyOf": [
+            {
+              "maximum": 100.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,3}|(?=[\\d.]{1,6}0*$)\\d{0,3}\\.\\d{0,2}0*$)",
+              "type": "string"
+            }
+          ],
+          "default": "30.00",
+          "description": "Cotización patronal SS",
+          "title": "Ssempresaporcentaje"
+        },
+        "ssTrabajadorPorcentaje": {
+          "anyOf": [
+            {
+              "maximum": 100.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,3}|(?=[\\d.]{1,6}0*$)\\d{0,3}\\.\\d{0,2}0*$)",
+              "type": "string"
+            }
+          ],
+          "default": "6.35",
+          "description": "Cotización obrera SS",
+          "title": "Sstrabajadorporcentaje"
+        },
+        "sueldoBruto": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0.0,
+              "type": "number"
+            },
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,12}|(?=[\\d.]{1,15}0*$)\\d{0,12}\\.\\d{0,2}0*$)",
+              "type": "string"
+            }
+          ],
+          "description": "Sueldo bruto pactado",
+          "title": "Sueldobruto"
+        }
+      },
+      "required": [
+        "sueldoBruto",
+        "porcentajeIrpf",
+        "fecha"
+      ],
+      "title": "NominaCalculoIn",
+      "type": "object"
+    },
+    "PasswordRecuperarIn": {
+      "properties": {
+        "email": {
+          "description": "Correo electrónico registrado",
+          "format": "email",
+          "title": "Email",
+          "type": "string"
+        }
+      },
+      "required": [
+        "email"
+      ],
+      "title": "PasswordRecuperarIn",
+      "type": "object"
+    },
+    "PasswordRestablecerIn": {
+      "properties": {
+        "nuevaPassword": {
+          "description": "Nueva contraseña (mínimo 8 caracteres)",
+          "maxLength": 128,
+          "minLength": 8,
+          "title": "Nuevapassword",
+          "type": "string"
+        },
+        "token": {
+          "description": "Token de recuperación recibido",
+          "maxLength": 128,
+          "minLength": 10,
+          "title": "Token",
+          "type": "string"
+        }
+      },
+      "required": [
+        "token",
+        "nuevaPassword"
+      ],
+      "title": "PasswordRestablecerIn",
+      "type": "object"
+    },
+    "PresupuestoPartidaCrearIn": {
+      "properties": {
+        "anio": {
+          "default": 2026,
+          "description": "Año del ejercicio presupuestario",
+          "maximum": 2100.0,
+          "minimum": 2000.0,
+          "title": "Anio",
+          "type": "integer"
+        },
+        "cuenta": {
+          "description": "Cuenta del PGC (ej. 700, 640, 628, 627)",
+          "maxLength": 12,
+          "minLength": 3,
+          "title": "Cuenta",
+          "type": "string"
+        },
+        "descripcion": {
+          "description": "Descripción del concepto presupuestado",
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Descripcion",
+          "type": "string"
+        },
+        "importePresupuestado": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0.0,
+              "type": "number"
+            },
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,12}|(?=[\\d.]{1,15}0*$)\\d{0,12}\\.\\d{0,2}0*$)",
+              "type": "string"
+            }
+          ],
+          "description": "Importe anual presupuestado",
+          "title": "Importepresupuestado"
+        }
+      },
+      "required": [
+        "cuenta",
+        "descripcion",
+        "importePresupuestado"
+      ],
+      "title": "PresupuestoPartidaCrearIn",
+      "type": "object"
+    },
+    "PresupuestoPartidaOut": {
+      "properties": {
+        "anio": {
+          "title": "Anio",
+          "type": "integer"
+        },
+        "creadoEn": {
+          "title": "Creadoen",
+          "type": "string"
+        },
+        "cuenta": {
+          "title": "Cuenta",
+          "type": "string"
+        },
+        "descripcion": {
+          "title": "Descripcion",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "integer"
+        },
+        "importePresupuestado": {
+          "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+          "title": "Importepresupuestado",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "anio",
+        "cuenta",
+        "descripcion",
+        "importePresupuestado",
+        "creadoEn"
+      ],
+      "title": "PresupuestoPartidaOut",
+      "type": "object"
+    },
+    "ProgresoAlumnoOut": {
+      "properties": {
+        "alumnoId": {
+          "title": "Alumnoid",
+          "type": "integer"
+        },
+        "email": {
+          "title": "Email",
+          "type": "string"
+        },
+        "intentos": {
+          "items": {
+            "$ref": "#/components/schemas/IntentoResumenOut"
+          },
+          "title": "Intentos",
+          "type": "array"
+        },
+        "nombre": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Nombre"
+        },
+        "porcentajeAcierto": {
+          "default": 0.0,
+          "title": "Porcentajeacierto",
+          "type": "number"
+        }
+      },
+      "required": [
+        "alumnoId",
+        "email",
+        "intentos"
+      ],
+      "title": "ProgresoAlumnoOut",
+      "type": "object"
+    },
+    "PropuestaAsientoIAIn": {
+      "properties": {
+        "fecha": {
+          "anyOf": [
+            {
+              "maxLength": 10,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Fecha opcional en formato YYYY-MM-DD",
+          "title": "Fecha"
+        },
+        "frase": {
+          "description": "Descripción de la operación contable en lenguaje humano",
+          "maxLength": 500,
+          "minLength": 5,
+          "title": "Frase",
+          "type": "string"
+        }
+      },
+      "required": [
+        "frase"
+      ],
+      "title": "PropuestaAsientoIAIn",
+      "type": "object"
+    },
+    "RegistroActividadOut": {
+      "properties": {
+        "accion": {
+          "title": "Accion",
+          "type": "string"
+        },
+        "creadoEn": {
+          "title": "Creadoen",
+          "type": "string"
+        },
+        "detalle": {
+          "title": "Detalle",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "integer"
+        },
+        "ip": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Ip"
+        },
+        "usuarioEmail": {
+          "title": "Usuarioemail",
+          "type": "string"
+        },
+        "usuarioId": {
+          "title": "Usuarioid",
+          "type": "integer"
+        },
+        "usuarioNombre": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Usuarionombre"
+        }
+      },
+      "required": [
+        "id",
+        "usuarioId",
+        "usuarioEmail",
+        "accion",
+        "detalle",
+        "creadoEn"
+      ],
+      "title": "RegistroActividadOut",
+      "type": "object"
+    },
+    "RendimientosProfesionales111Out": {
+      "properties": {
+        "importePercepciones": {
+          "title": "Importepercepciones",
+          "type": "number"
+        },
+        "importeRetenciones": {
+          "title": "Importeretenciones",
+          "type": "number"
+        },
+        "numPerceptores": {
+          "title": "Numperceptores",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "numPerceptores",
+        "importePercepciones",
+        "importeRetenciones"
+      ],
+      "title": "RendimientosProfesionales111Out",
+      "type": "object"
+    },
+    "RendimientosTrabajo111Out": {
+      "properties": {
+        "importePercepciones": {
+          "title": "Importepercepciones",
+          "type": "number"
+        },
+        "importeRetenciones": {
+          "title": "Importeretenciones",
+          "type": "number"
+        },
+        "numPerceptores": {
+          "title": "Numperceptores",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "numPerceptores",
+        "importePercepciones",
+        "importeRetenciones"
+      ],
+      "title": "RendimientosTrabajo111Out",
+      "type": "object"
+    },
+    "ResumenAnualOut": {
+      "properties": {
+        "estado": {
+          "title": "Estado",
+          "type": "string"
+        },
+        "numAnuladasExcluidas": {
+          "title": "Numanuladasexcluidas",
+          "type": "integer"
+        },
+        "repercutido": {
+          "$ref": "#/components/schemas/ResumenIvaBloqueOut"
+        },
+        "resultado": {
+          "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+          "title": "Resultado",
+          "type": "string"
+        },
+        "soportado": {
+          "$ref": "#/components/schemas/ResumenIvaBloqueOut"
+        }
+      },
+      "required": [
+        "repercutido",
+        "soportado",
+        "resultado",
+        "estado",
+        "numAnuladasExcluidas"
+      ],
+      "title": "ResumenAnualOut",
+      "type": "object"
+    },
+    "ResumenIvaBloqueOut": {
+      "properties": {
+        "base": {
+          "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+          "title": "Base",
+          "type": "string"
+        },
+        "cuota": {
+          "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+          "title": "Cuota",
+          "type": "string"
+        },
+        "porTipo": {
+          "items": {
+            "$ref": "#/components/schemas/ResumenIvaTipoOut"
+          },
+          "title": "Portipo",
+          "type": "array"
+        }
+      },
+      "required": [
+        "porTipo",
+        "base",
+        "cuota"
+      ],
+      "title": "ResumenIvaBloqueOut",
+      "type": "object"
+    },
+    "ResumenIvaRespuestaOut": {
+      "properties": {
+        "anio": {
+          "title": "Anio",
+          "type": "integer"
+        },
+        "anual": {
+          "$ref": "#/components/schemas/ResumenAnualOut"
+        },
+        "trimestres": {
+          "items": {
+            "$ref": "#/components/schemas/ResumenTrimestreOut"
+          },
+          "title": "Trimestres",
+          "type": "array"
+        }
+      },
+      "required": [
+        "anio",
+        "trimestres",
+        "anual"
+      ],
+      "title": "ResumenIvaRespuestaOut",
+      "type": "object"
+    },
+    "ResumenIvaTipoOut": {
+      "properties": {
+        "base": {
+          "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+          "title": "Base",
+          "type": "string"
+        },
+        "cuota": {
+          "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+          "title": "Cuota",
+          "type": "string"
+        },
+        "tipoIva": {
+          "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+          "title": "Tipoiva",
+          "type": "string"
+        }
+      },
+      "required": [
+        "tipoIva",
+        "base",
+        "cuota"
+      ],
+      "title": "ResumenIvaTipoOut",
+      "type": "object"
+    },
+    "ResumenTrimestreOut": {
+      "properties": {
+        "desde": {
+          "title": "Desde",
+          "type": "string"
+        },
+        "estado": {
+          "title": "Estado",
+          "type": "string"
+        },
+        "hasta": {
+          "title": "Hasta",
+          "type": "string"
+        },
+        "numAnuladasExcluidas": {
+          "title": "Numanuladasexcluidas",
+          "type": "integer"
+        },
+        "repercutido": {
+          "$ref": "#/components/schemas/ResumenIvaBloqueOut"
+        },
+        "resultado": {
+          "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+          "title": "Resultado",
+          "type": "string"
+        },
+        "soportado": {
+          "$ref": "#/components/schemas/ResumenIvaBloqueOut"
+        },
+        "trimestre": {
+          "title": "Trimestre",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "trimestre",
+        "desde",
+        "hasta",
+        "repercutido",
+        "soportado",
+        "resultado",
+        "estado",
+        "numAnuladasExcluidas"
+      ],
+      "title": "ResumenTrimestreOut",
+      "type": "object"
+    },
+    "SolucionVarianteIn": {
+      "properties": {
+        "debe": {
+          "description": "Partidas esperadas en el Debe para esta variante",
+          "items": {
+            "$ref": "#/components/schemas/LineaSolucionIn"
+          },
+          "title": "Debe",
+          "type": "array"
+        },
+        "haber": {
+          "description": "Partidas esperadas en el Haber para esta variante",
+          "items": {
+            "$ref": "#/components/schemas/LineaSolucionIn"
+          },
+          "title": "Haber",
+          "type": "array"
+        },
+        "variante": {
+          "description": "Identificador alfabético de la variante (ej. 'A', 'B')",
+          "examples": [
+            "A"
+          ],
+          "maxLength": 10,
+          "minLength": 1,
+          "title": "Variante",
+          "type": "string"
+        }
+      },
+      "required": [
+        "variante"
+      ],
+      "title": "SolucionVarianteIn",
+      "type": "object"
+    },
+    "SubcuentaCrearIn": {
+      "properties": {
+        "codigo": {
+          "description": "Código de subcuenta contable (ej. 6280001, 6290002)",
+          "maxLength": 12,
+          "minLength": 4,
+          "title": "Codigo",
+          "type": "string"
+        },
+        "descripcion": {
+          "description": "Descripción del concepto (ej. Suministro eléctrico)",
+          "maxLength": 150,
+          "minLength": 1,
+          "title": "Descripcion",
+          "type": "string"
+        }
+      },
+      "required": [
+        "codigo",
+        "descripcion"
+      ],
+      "title": "SubcuentaCrearIn",
+      "type": "object"
+    },
+    "SubcuentaOut": {
+      "properties": {
+        "activo": {
+          "title": "Activo",
+          "type": "boolean"
+        },
+        "codigo": {
+          "title": "Codigo",
+          "type": "string"
+        },
+        "creadaEn": {
+          "title": "Creadaen",
+          "type": "string"
+        },
+        "cuentaPadre": {
+          "title": "Cuentapadre",
+          "type": "string"
+        },
+        "descripcion": {
+          "title": "Descripcion",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "codigo",
+        "descripcion",
+        "cuentaPadre",
+        "activo",
+        "creadaEn"
+      ],
+      "title": "SubcuentaOut",
+      "type": "object"
+    },
+    "TerceroActualizarIn": {
+      "properties": {
+        "activo": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Activo"
+        },
+        "cifNif": {
+          "anyOf": [
+            {
+              "maxLength": 20,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Cifnif"
+        },
+        "nombre": {
+          "anyOf": [
+            {
+              "maxLength": 150,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Nombre"
+        },
+        "sector": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Sector"
+        }
+      },
+      "title": "TerceroActualizarIn",
+      "type": "object"
+    },
+    "TerceroCrearIn": {
+      "properties": {
+        "cifNif": {
+          "anyOf": [
+            {
+              "maxLength": 20,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "NIF o CIF alfanumérico opcional",
+          "title": "Cifnif"
+        },
+        "nombre": {
+          "description": "Razón social o nombre comercial",
+          "maxLength": 150,
+          "minLength": 1,
+          "title": "Nombre",
+          "type": "string"
+        },
+        "sector": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Sector o actividad comercial",
+          "title": "Sector"
+        },
+        "subcuenta": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Subcuenta contable de 7 dígitos",
+          "title": "Subcuenta"
+        },
+        "tipo": {
+          "description": "Tipo de tercero: 'cliente' o 'proveedor'",
+          "title": "Tipo",
+          "type": "string"
+        }
+      },
+      "required": [
+        "tipo",
+        "nombre"
+      ],
+      "title": "TerceroCrearIn",
+      "type": "object"
+    },
+    "TerceroOut": {
+      "properties": {
+        "activo": {
+          "title": "Activo",
+          "type": "boolean"
+        },
+        "cifNif": {
+          "default": "",
+          "title": "Cifnif",
+          "type": "string"
+        },
+        "creadoEn": {
+          "title": "Creadoen",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "integer"
+        },
+        "nombre": {
+          "title": "Nombre",
+          "type": "string"
+        },
+        "sector": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Sector"
+        },
+        "subcuenta": {
+          "title": "Subcuenta",
+          "type": "string"
+        },
+        "tipo": {
+          "title": "Tipo",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "tipo",
+        "subcuenta",
+        "nombre",
+        "activo",
+        "creadoEn"
+      ],
+      "title": "TerceroOut",
+      "type": "object"
+    },
+    "TerceroRespuestaOut": {
+      "properties": {
+        "aviso": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Aviso"
+        },
+        "tercero": {
+          "$ref": "#/components/schemas/TerceroOut"
+        }
+      },
+      "required": [
+        "tercero"
+      ],
+      "title": "TerceroRespuestaOut",
+      "type": "object"
+    },
+    "TokenOut": {
+      "properties": {
+        "access_token": {
+          "title": "Access Token",
+          "type": "string"
+        },
+        "expires_in": {
+          "title": "Expires In",
+          "type": "integer"
+        },
+        "token_type": {
+          "default": "bearer",
+          "title": "Token Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "access_token",
+        "expires_in"
+      ],
+      "title": "TokenOut",
+      "type": "object"
+    },
+    "TotalesGeneralesLibroOut": {
+      "properties": {
+        "base": {
+          "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+          "title": "Base",
+          "type": "string"
+        },
+        "cuota": {
+          "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+          "title": "Cuota",
+          "type": "string"
+        },
+        "numFacturas": {
+          "title": "Numfacturas",
+          "type": "integer"
+        },
+        "total": {
+          "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+          "title": "Total",
+          "type": "string"
+        }
+      },
+      "required": [
+        "base",
+        "cuota",
+        "total",
+        "numFacturas"
+      ],
+      "title": "TotalesGeneralesLibroOut",
+      "type": "object"
+    },
+    "TotalesTipoLibroOut": {
+      "properties": {
+        "base": {
+          "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+          "title": "Base",
+          "type": "string"
+        },
+        "cuota": {
+          "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+          "title": "Cuota",
+          "type": "string"
+        },
+        "numFacturas": {
+          "title": "Numfacturas",
+          "type": "integer"
+        },
+        "tipoIva": {
+          "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+          "title": "Tipoiva",
+          "type": "string"
+        },
+        "total": {
+          "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+          "title": "Total",
+          "type": "string"
+        }
+      },
+      "required": [
+        "tipoIva",
+        "base",
+        "cuota",
+        "total",
+        "numFacturas"
+      ],
+      "title": "TotalesTipoLibroOut",
+      "type": "object"
+    },
+    "TotpActivarIn": {
+      "properties": {
+        "codigo": {
+          "description": "Código de 6 dígitos de la aplicación autenticadora",
+          "maxLength": 6,
+          "minLength": 6,
+          "title": "Codigo",
+          "type": "string"
+        }
+      },
+      "required": [
+        "codigo"
+      ],
+      "title": "TotpActivarIn",
+      "type": "object"
+    },
+    "TotpConfigurarOut": {
+      "properties": {
+        "otpauthUrl": {
+          "title": "Otpauthurl",
+          "type": "string"
+        },
+        "secret": {
+          "title": "Secret",
+          "type": "string"
+        }
+      },
+      "required": [
+        "secret",
+        "otpauthUrl"
+      ],
+      "title": "TotpConfigurarOut",
+      "type": "object"
+    },
+    "TotpDesactivarIn": {
+      "properties": {
+        "codigo": {
+          "description": "Código de 6 dígitos actual",
+          "maxLength": 6,
+          "minLength": 6,
+          "title": "Codigo",
+          "type": "string"
+        },
+        "password": {
+          "description": "Contraseña para confirmar desactivación",
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Password",
+          "type": "string"
+        }
+      },
+      "required": [
+        "password",
+        "codigo"
+      ],
+      "title": "TotpDesactivarIn",
+      "type": "object"
+    },
+    "UsuarioEliminarIn": {
+      "properties": {
+        "password": {
+          "description": "Contraseña actual para confirmar el borrado",
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Password",
+          "type": "string"
+        }
+      },
+      "required": [
+        "password"
+      ],
+      "title": "UsuarioEliminarIn",
+      "type": "object"
+    },
+    "UsuarioOut": {
+      "properties": {
+        "email": {
+          "format": "email",
+          "title": "Email",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "integer"
+        },
+        "nombre": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Nombre"
+        },
+        "rol": {
+          "title": "Rol",
+          "type": "string"
+        },
+        "totpActivo": {
+          "default": false,
+          "title": "Totpactivo",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "email",
+        "rol"
+      ],
+      "title": "UsuarioOut",
+      "type": "object"
+    },
+    "UsuarioRegistroIn": {
+      "properties": {
+        "aceptaPrivacidad": {
+          "default": true,
+          "description": "Consentimiento de la política de privacidad RGPD",
+          "title": "Aceptaprivacidad",
+          "type": "boolean"
+        },
+        "email": {
+          "description": "Correo electrónico válido",
+          "format": "email",
+          "title": "Email",
+          "type": "string"
+        },
+        "nombre": {
+          "anyOf": [
+            {
+              "maxLength": 100,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Nombre completo opcional",
+          "title": "Nombre"
+        },
+        "password": {
+          "description": "Contraseña entre 8 y 128 caracteres",
+          "maxLength": 128,
+          "minLength": 8,
+          "title": "Password",
+          "type": "string"
+        }
+      },
+      "required": [
+        "email",
+        "password"
+      ],
+      "title": "UsuarioRegistroIn",
+      "type": "object"
+    },
+    "ValidationError": {
+      "properties": {
+        "ctx": {
+          "title": "Context",
+          "type": "object"
+        },
+        "input": {
+          "title": "Input"
+        },
+        "loc": {
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "title": "Location",
+          "type": "array"
+        },
+        "msg": {
+          "title": "Message",
+          "type": "string"
+        },
+        "type": {
+          "title": "Error Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "loc",
+        "msg",
+        "type"
+      ],
+      "title": "ValidationError",
+      "type": "object"
+    }
+  }
+}

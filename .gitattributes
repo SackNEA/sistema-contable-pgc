@@ -1,0 +1,6 @@
+# GitHub Linguist: este repositorio es un proyecto Python.
+# El frontend (una única PWA en HTML/JS) y los datos de ejercicios son recursos
+# del proyecto, no código fuente principal, así que se marcan como "vendored"
+# para que el desglose de lenguajes de GitHub refleje Python.
+frontend/** linguist-vendored
+data/** linguist-vendored

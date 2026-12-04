@@ -1,0 +1,16 @@
+# Dependencias de desarrollo y CI.
+# Instala también las de ejecución:
+#     py -3 -m pip install -r requirements-dev.txt
+-r requirements.txt
+
+# Test
+pytest==9.1.1
+
+# Lint y formateo
+ruff==0.17.6
+
+# Auditoría de seguridad del código
+bandit==1.9.4
+
+# Auditoría de vulnerabilidades de las dependencias
+pip-audit==2.10.1

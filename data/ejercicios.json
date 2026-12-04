@@ -1,0 +1,523 @@
+[
+  {
+    "id": 1,
+    "tema": "Compras",
+    "nivel": 1,
+    "titulo": "Compra de mercaderías a crédito",
+    "enunciado": "El 15/01 la empresa compra mercaderías por 8.000 € más 21 % de IVA. El pago se hará a 30 días.",
+    "pista": "¿Qué cuenta recoge el IVA que podrás recuperar de Hacienda?",
+    "explicacion": "Las compras se cargan en la 600 por su base imponible. El IVA soportado (472) es un derecho frente a Hacienda y también va al Debe. Lo que se debe al proveedor (400) va al Haber por el total: 8.000 + 1.680 = 9.680 €.",
+    "validado_por": "",
+    "soluciones": [
+      {
+        "variante": "A",
+        "debe": [
+          {"cuenta": "600", "monto": 8000.0},
+          {"cuenta": "472", "monto": 1680.0}
+        ],
+        "haber": [
+          {"cuenta": "400", "monto": 9680.0}
+        ]
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "tema": "Ventas",
+    "nivel": 1,
+    "titulo": "Venta de mercaderías a crédito",
+    "enunciado": "El 20/01 la empresa vende mercaderías por 5.000 € más 21 % de IVA. El cliente pagará a 30 días.",
+    "pista": "¿Qué cuenta recoge el IVA que debes ingresar a Hacienda?",
+    "explicacion": "El cliente nos debe el total (430). Las ventas (700) se abonan por la base imponible y el IVA repercutido (477) es una deuda con Hacienda.",
+    "validado_por": "",
+    "soluciones": [
+      {
+        "variante": "A",
+        "debe": [
+          {"cuenta": "430", "monto": 6050.0}
+        ],
+        "haber": [
+          {"cuenta": "700", "monto": 5000.0},
+          {"cuenta": "477", "monto": 1050.0}
+        ]
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "tema": "Cobros y pagos",
+    "nivel": 1,
+    "titulo": "Pago a un proveedor por banco",
+    "enunciado": "El 14/02 la empresa paga por transferencia la factura de 9.680 € que debía a un proveedor.",
+    "pista": "Sale dinero del banco y disminuye una deuda.",
+    "explicacion": "Se cancela la deuda con el proveedor (400, al Debe) y disminuye el saldo del banco (572, al Haber).",
+    "validado_por": "",
+    "soluciones": [
+      {
+        "variante": "A",
+        "debe": [
+          {"cuenta": "400", "monto": 9680.0}
+        ],
+        "haber": [
+          {"cuenta": "572", "monto": 9680.0}
+        ]
+      }
+    ]
+  }
+  ,
+  {
+    "id": 4,
+    "tema": "Ventas",
+    "nivel": 1,
+    "titulo": "Venta de mercaderías al contado por banco (IVA 21 %)",
+    "enunciado": "El 25/01 la empresa vende mercaderías por 3.000 € más 21 % de IVA. El cliente abona el importe íntegro en el acto mediante transferencia bancaria.",
+    "pista": "Al cobrarse de forma inmediata por banco, el dinero entra directamente en tesorería sin registrar deuda en clientes.",
+    "explicacion": "Se carga la cuenta 572 (Bancos c/c) por el total recibido (3.630 €). En el Haber se abona la 700 (Ventas de mercaderías) por la base imponible (3.000 €) y la 477 (H.P. IVA repercutido) por la cuota devengada (630 €).",
+    "validado_por": "",
+    "soluciones": [
+      {
+        "variante": "A",
+        "debe": [
+          {"cuenta": "572", "monto": 3630.0}
+        ],
+        "haber": [
+          {"cuenta": "700", "monto": 3000.0},
+          {"cuenta": "477", "monto": 630.0}
+        ]
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "tema": "Compras",
+    "nivel": 1,
+    "titulo": "Compra de alimentos a crédito (IVA reducido 10 %)",
+    "enunciado": "El 05/02 la empresa adquiere productos alimenticios para reventa por 4.500 € más 10 % de IVA. La operación se formaliza a crédito a 60 días.",
+    "pista": "Aplica el tipo reducido del 10 % sobre la base imponible y registra la deuda total en proveedores.",
+    "explicacion": "La compra se carga en la 600 por la base imponible (4.500 €). El IVA soportado al 10 % (450 €) se carga en la 472. La obligación total contraída con el suministrador se reconoce en el Haber de la 400 (4.950 €).",
+    "validado_por": "",
+    "soluciones": [
+      {
+        "variante": "A",
+        "debe": [
+          {"cuenta": "600", "monto": 4500.0},
+          {"cuenta": "472", "monto": 450.0}
+        ],
+        "haber": [
+          {"cuenta": "400", "monto": 4950.0}
+        ]
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "tema": "Ventas",
+    "nivel": 1,
+    "titulo": "Venta de libros a crédito (IVA superreducido 4 %)",
+    "enunciado": "El 12/02 la empresa comercializa libros escolares por importe de 2.500 € más 4 % de IVA. El cliente pagará en 30 días.",
+    "pista": "El IVA superreducido es del 4 %. El derecho de cobro a registrar en la cuenta de clientes comprende la base más la cuota.",
+    "explicacion": "Se carga la cuenta 430 (Clientes) por el total facturado (2.600 €). En el Haber se reconoce el ingreso de la venta en la 700 por 2.500 € y la deuda con Hacienda por el IVA repercutido al 4 % en la 477 por 100 €.",
+    "validado_por": "",
+    "soluciones": [
+      {
+        "variante": "A",
+        "debe": [
+          {"cuenta": "430", "monto": 2600.0}
+        ],
+        "haber": [
+          {"cuenta": "700", "monto": 2500.0},
+          {"cuenta": "477", "monto": 100.0}
+        ]
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "tema": "Compras",
+    "nivel": 2,
+    "titulo": "Compra al contado con transporte incluido en factura",
+    "enunciado": "El 18/02 se adquieren mercaderías por 6.000 €. En la factura, el proveedor incluye 200 € por portes de transporte hasta nuestro almacén. A la suma total se aplica el 21 % de IVA y se paga al contado por transferencia bancaria.",
+    "pista": "Según la norma de valoración 10ª del PGC, los gastos de transporte a cargo del comprador se incorporan al precio de adquisición de las existencias.",
+    "explicacion": "Los gastos de transporte inherentes a la compra forman parte del precio de adquisición cargándose en la cuenta 600 por 6.200 € (o desglosados en 624). El IVA soportado (21 % sobre 6.200 = 1.302 €) se carga en la 472 y el pago total (7.502 €) se abona en la 572.",
+    "validado_por": "",
+    "soluciones": [
+      {
+        "variante": "A",
+        "debe": [
+          {"cuenta": "600", "monto": 6200.0},
+          {"cuenta": "472", "monto": 1302.0}
+        ],
+        "haber": [
+          {"cuenta": "572", "monto": 7502.0}
+        ]
+      },
+      {
+        "variante": "B",
+        "debe": [
+          {"cuenta": "600", "monto": 6000.0},
+          {"cuenta": "624", "monto": 200.0},
+          {"cuenta": "472", "monto": 1302.0}
+        ],
+        "haber": [
+          {"cuenta": "572", "monto": 7502.0}
+        ]
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "tema": "Compras",
+    "nivel": 2,
+    "titulo": "Devolución de mercaderías a proveedor (IVA 21 %)",
+    "enunciado": "El 24/02 la empresa devuelve a un proveedor partidas defectuosas valoradas en 1.000 € (adquiridas al 21 % de IVA). El proveedor emite factura rectificativa minorando nuestra deuda pendiente.",
+    "pista": "La devolución disminuye la deuda con el proveedor y exige rectificar en el Haber el IVA que se había soportado previamente.",
+    "explicacion": "Se carga la 400 (Proveedores) por 1.210 € para minorar la deuda pendiente. En el Haber se abona la 608 (Devoluciones de compras) por 1.000 € y la 472 (H.P. IVA soportado) por 210 € para regularizar el crédito fiscal frente a la Agencia Tributaria.",
+    "validado_por": "",
+    "soluciones": [
+      {
+        "variante": "A",
+        "debe": [
+          {"cuenta": "400", "monto": 1210.0}
+        ],
+        "haber": [
+          {"cuenta": "608", "monto": 1000.0},
+          {"cuenta": "472", "monto": 210.0}
+        ]
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "tema": "Ventas",
+    "nivel": 2,
+    "titulo": "Devolución de mercaderías de un cliente (IVA 21 %)",
+    "enunciado": "El 02/03 un cliente devuelve artículos por 800 € por no ajustarse a lo solicitado (operación sujeta al 21 % de IVA). Emitimos factura de abono minorando su saldo a cobrar.",
+    "pista": "La devolución de ventas se carga en una cuenta del subgrupo 70 y se rectifica el IVA repercutido devengado cargando la 477.",
+    "explicacion": "Se carga la cuenta 708 (Devoluciones de ventas) por 800 € y la 477 (H.P. IVA repercutido) por 168 € para reducir la deuda tributaria devengada. En el Haber se abona la 430 (Clientes) por 968 € reduciendo el saldo a cobrar.",
+    "validado_por": "",
+    "soluciones": [
+      {
+        "variante": "A",
+        "debe": [
+          {"cuenta": "708", "monto": 800.0},
+          {"cuenta": "477", "monto": 168.0}
+        ],
+        "haber": [
+          {"cuenta": "430", "monto": 968.0}
+        ]
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "tema": "Compras",
+    "nivel": 2,
+    "titulo": "Descuento por pronto pago obtenido de proveedor",
+    "enunciado": "El 10/03 la empresa paga por banco antes de plazo una deuda de 3.630 € (base 3.000 € más 21 % de IVA). El proveedor nos concede un descuento por pronto pago fuera de factura de 300 € más 21 % de IVA (63 €), transfiriéndose el neto restante.",
+    "pista": "Cancela toda la deuda del proveedor en el Debe. En el Haber anota el descuento (606), el ajuste de IVA soportado (472) y la salida neta de banco (572).",
+    "explicacion": "Se salda íntegramente la 400 por 3.630 €. El descuento obtenido posterior a la factura se abona en la 606 por 300 €, se ajusta el IVA soportado en la 472 por 63 € y se paga por la 572 el neto resultante (3.267 €).",
+    "validado_por": "",
+    "soluciones": [
+      {
+        "variante": "A",
+        "debe": [
+          {"cuenta": "400", "monto": 3630.0}
+        ],
+        "haber": [
+          {"cuenta": "606", "monto": 300.0},
+          {"cuenta": "472", "monto": 63.0},
+          {"cuenta": "572", "monto": 3267.0}
+        ]
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "tema": "Ventas",
+    "nivel": 2,
+    "titulo": "Descuento por pronto pago concedido a un cliente",
+    "enunciado": "El 15/03 un cliente que nos adeudaba 2.420 € (base 2.000 € más 21 % de IVA) nos abona la factura por anticipado. Le concedemos un descuento por pronto pago de 200 € más 21 % de IVA (42 €), ingresando el neto en nuestra cuenta bancaria.",
+    "pista": "El cobro líquido y el descuento concedido (con su reducción de IVA repercutido al Debe) saldan en el Haber el crédito del cliente.",
+    "explicacion": "Se extingue el saldo del cliente abonando la 430 por 2.420 €. En el Debe se refleja la entrada de tesorería en la 572 (2.178 €), el descuento concedido en la 706 (200 €) y la minoración del IVA repercutido en la 477 (42 €).",
+    "validado_por": "",
+    "soluciones": [
+      {
+        "variante": "A",
+        "debe": [
+          {"cuenta": "572", "monto": 2178.0},
+          {"cuenta": "706", "monto": 200.0},
+          {"cuenta": "477", "monto": 42.0}
+        ],
+        "haber": [
+          {"cuenta": "430", "monto": 2420.0}
+        ]
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "tema": "Cobros y pagos",
+    "nivel": 1,
+    "titulo": "Cobro ordinario de cliente por banco",
+    "enunciado": "El 20/03 un cliente ingresa por transferencia bancaria 6.050 € correspondientes al cobro de una venta anterior.",
+    "pista": "Aumenta el disponible bancario en el activo y se cancela el derecho de cobro comercial.",
+    "explicacion": "Se adeuda la 572 (Bancos c/c) por 6.050 € y se abona la 430 (Clientes) por la misma cuantía para cancelar el derecho de cobro.",
+    "validado_por": "",
+    "soluciones": [
+      {
+        "variante": "A",
+        "debe": [
+          {"cuenta": "572", "monto": 6050.0}
+        ],
+        "haber": [
+          {"cuenta": "430", "monto": 6050.0}
+        ]
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "tema": "Liquidación del IVA",
+    "nivel": 3,
+    "titulo": "Liquidación trimestral del IVA (resultado a ingresar)",
+    "enunciado": "Al cierre del trimestre (31/03), la cuenta 477 (H.P. IVA repercutido) acumula un saldo acreedor de 4.200 € y la cuenta 472 (H.P. IVA soportado) acumula un saldo deudor de 2.950 €. Contabiliza la liquidación del impuesto reconociendo la deuda resultante con la Hacienda Pública.",
+    "pista": "Cancela ambas cuentas anotándolas en su lado contrario y lleva la diferencia a la 4750.",
+    "explicacion": "La 477 se carga al Debe por 4.200 € y la 472 se abona al Haber por 2.950 € para saldarlas. Al ser el IVA repercutido mayor que el soportado, la diferencia (1.250 €) constituye una deuda tributaria que se reconoce en el Haber de la 4750 (H.P. acreedora por IVA).",
+    "validado_por": "",
+    "soluciones": [
+      {
+        "variante": "A",
+        "debe": [
+          {"cuenta": "477", "monto": 4200.0}
+        ],
+        "haber": [
+          {"cuenta": "472", "monto": 2950.0},
+          {"cuenta": "4750", "monto": 1250.0}
+        ]
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "tema": "Nóminas y Seguridad Social",
+    "nivel": 2,
+    "titulo": "Pago de la nómina con retención de IRPF y cotización del trabajador",
+    "enunciado": "El 28/02 la empresa paga el salario bruto de 2.000 € de un empleado. La retención de IRPF es del 15 % (300 €) y la cotización a la Seguridad Social a cargo del trabajador es del 6,5 % (130 €).",
+    "pista": "El neto a pagar es el bruto menos la retención de IRPF y la cotización del trabajador. La aportación de la empresa a la Seguridad Social se contabiliza aparte.",
+    "explicacion": "El coste salarial bruto se carga íntegro en la 640 (Sueldos y salarios) por 2.000 €. El IRPF retenido es una deuda con Hacienda y se abona en la 4751 por 300 €, y la cotización del trabajador es una deuda con la Seguridad Social que se abona en la 476 por 130 €. El importe que sale del banco es el neto: 2.000 - 300 - 130 = 1.570 € (572).",
+    "validado_por": "Departamento de Contabilidad",
+    "soluciones": [
+      {
+        "variante": "A",
+        "debe": [
+          {"cuenta": "640", "monto": 2000.0}
+        ],
+        "haber": [
+          {"cuenta": "4751", "monto": 300.0},
+          {"cuenta": "476", "monto": 130.0},
+          {"cuenta": "572", "monto": 1570.0}
+        ]
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "tema": "Nóminas y Seguridad Social",
+    "nivel": 2,
+    "titulo": "Cotización de la empresa a la Seguridad Social",
+    "enunciado": "La empresa cotiza a la Seguridad Social por su cuenta con un tipo del 23,6 % sobre el salario bruto de 2.000 € del mes, lo que supone 472 €. La cotización se liquida con la Seguridad Social.",
+    "pista": "La aportación empresarial es un coste social de personal y una deuda con el organismo de la Seguridad Social.",
+    "explicacion": "La aportación de la empresa no forma parte del salario bruto, sino que es un coste social adicional: se carga en la 649 (Otros gastos sociales) por 472 €. A la vez se genera una deuda con la Seguridad Social, que se reconoce en el Haber de la 476 por el mismo importe. El 472 se cancelará al presentar la liquidación de cotizaciones.",
+    "validado_por": "Departamento de Contabilidad",
+    "soluciones": [
+      {
+        "variante": "A",
+        "debe": [
+          {"cuenta": "649", "monto": 472.0}
+        ],
+        "haber": [
+          {"cuenta": "476", "monto": 472.0}
+        ]
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "tema": "Nóminas y Seguridad Social",
+    "nivel": 3,
+    "titulo": "Provisión de las nóminas del mes a 31 de diciembre",
+    "enunciado": "A 31/12 la empresa devenga las nóminas del mes: salarios brutos de 4.500 € y cotizaciones patronales del 23,6 % (1.062 €). El pago de los salarios se efectuará en enero del ejercicio siguiente.",
+    "pista": "El devengo reconoce el gasto del mes aunque no se pague todavía, por lo que se genera una deuda con el personal.",
+    "explicacion": "Al cierre del ejercicio los gastos de personal son devengos, aunque su pago sea posterior. Se cargan los salarios brutos en la 640 (4.500 €) y las cotizaciones patronales en la 649 (1.062 €). La contrapartida es una deuda de pago pendiente con el personal, que se reconoce en el Haber de la 465 (Remuneraciones pendientes de pago) por 5.562 €.",
+    "validado_por": "Departamento de Contabilidad",
+    "soluciones": [
+      {
+        "variante": "A",
+        "debe": [
+          {"cuenta": "640", "monto": 4500.0},
+          {"cuenta": "649", "monto": 1062.0}
+        ],
+        "haber": [
+          {"cuenta": "465", "monto": 5562.0}
+        ]
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "tema": "Inmovilizado",
+    "nivel": 2,
+    "titulo": "Dotación de la amortización anual de una máquina",
+    "enunciado": "A 31/12 se amortiza una máquina (cuenta 213) con un valor de coste de 10.000 € y un valor residual estimado de 1.000 €. Su vida útil es de 5 años y se amortiza de forma lineal. La amortización del ejercicio es de 1.800 €.",
+    "pista": "La amortización es un gasto del ejercicio que se acumula en una cuenta de amortización acumulada, sin salida de tesorería.",
+    "explicacion": "La dotación anual se registra como gasto en la 681 (Amortización del inmovilizado material) por 1.800 € y, como contrapartida, se abona la 281 (Amortización acumulada del inmovilizado material) por el mismo importe. La 281 es una cuenta de valuación que reduce el valor del inmovilizado: el valor contable del activo pasa de 10.000 € a 8.200 €. No hay salida de dinero: es un ajuste contable.",
+    "validado_por": "Departamento de Contabilidad",
+    "soluciones": [
+      {
+        "variante": "A",
+        "debe": [
+          {"cuenta": "681", "monto": 1800.0}
+        ],
+        "haber": [
+          {"cuenta": "281", "monto": 1800.0}
+        ]
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "tema": "Inmovilizado",
+    "nivel": 2,
+    "titulo": "Compra de inmovilizado a crédito con IVA",
+    "enunciado": "La empresa adquiere una máquina por 12.000 € más 21 % de IVA (2.520 €), financiada con un préstamo a corto plazo. Contabiliza la compra y el IVA soportado.",
+    "pista": "El inmovilizado se activa por su precio de adquisición y el IVA soportado se recupera, por lo que no forma parte del coste del activo.",
+    "explicacion": "La máquina se activa en la 213 (Maquinaria) por su precio de adquisición de 12.000 €. El IVA soportado (472) es un derecho frente a Hacienda y se carga en el Debe por 2.520 €. La deuda total contraída con el proveedor de inmovilizado (523) se reconoce en el Haber por 14.520 €.",
+    "validado_por": "Departamento de Contabilidad",
+    "soluciones": [
+      {
+        "variante": "A",
+        "debe": [
+          {"cuenta": "213", "monto": 12000.0},
+          {"cuenta": "472", "monto": 2520.0}
+        ],
+        "haber": [
+          {"cuenta": "523", "monto": 14520.0}
+        ]
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "tema": "Liquidación del IVA",
+    "nivel": 3,
+    "titulo": "Liquidación trimestral del IVA con resultado a favor de la empresa",
+    "enunciado": "Al cierre del trimestre, la cuenta 477 (IVA repercutido) tiene un saldo acreedor de 1.800 € y la cuenta 472 (IVA soportado) un saldo deudor de 2.400 €. Contabiliza la liquidación: el resultado es a favor de la empresa.",
+    "pista": "Cuando el IVA soportado supera al repercutido, la diferencia no es una deuda con Hacienda, sino un derecho a compensar o devolver.",
+    "explicacion": "Para saldar ambas cuentas se carga la 477 por 1.800 € y se abona la 472 por 2.400 €. La diferencia (600 €) corresponde al IVA soportado que excede del repercutido, por lo que la empresa tiene un derecho frente a Hacienda que se reconoce en el Haber de la 4700 (H.P. deudora por IVA).",
+    "validado_por": "Departamento de Contabilidad",
+    "soluciones": [
+      {
+        "variante": "A",
+        "debe": [
+          {"cuenta": "472", "monto": 2400.0}
+        ],
+        "haber": [
+          {"cuenta": "477", "monto": 1800.0},
+          {"cuenta": "4700", "monto": 600.0}
+        ]
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "tema": "Anticipos",
+    "nivel": 2,
+    "titulo": "Anticipo entregado a un proveedor",
+    "enunciado": "El 05/02 la empresa entrega 1.000 € a un proveedor como anticipo de una futura compra de mercaderías. El pago se realiza por transferencia bancaria y todavía no se ha recibido la merchandise.",
+    "pista": "El anticipo no es una compra: es un derecho a recibir mercaderías, por lo que se activa y no se carga a compras.",
+    "explicacion": "El dinero entregado no se convierte todavía en mercaderías, así que no se usa la cuenta 600. El anticipo es un activo: se registra en el Debe de la 407 (Anticipos a proveedores) por 1.000 €. La salida de tesorería se reconoce en el Haber de la 572 por el mismo importe. Cuando llegue la mercadería, se cancelará el anticipo contra la factura.",
+    "validado_por": "Departamento de Contabilidad",
+    "soluciones": [
+      {
+        "variante": "A",
+        "debe": [
+          {"cuenta": "407", "monto": 1000.0}
+        ],
+        "haber": [
+          {"cuenta": "572", "monto": 1000.0}
+        ]
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "tema": "Anticipos",
+    "nivel": 2,
+    "titulo": "Anticipo recibido de un cliente",
+    "enunciado": "El 10/02 un cliente abona 3.000 € como anticipo de una futura entrega de mercaderías. La factura y el IVA correspondiente se emitirán cuando se efectúe la entrega. Registra el cobro del anticipo.",
+    "pista": "El anticipo recibido es una obligación de entregar mercaderías, no un ingreso: se reconoce como pasivo.",    "explicacion": "El dinero recibido aún no ha generado ingresos, porque la mercadería no se ha entregado. Por eso se reconoce una deuda comercial en el Haber de la 438 (Anticipos de clientes) por 3.000 €, con contrapartida en el Debe de la 572. Cuando se emita la factura, el anticipo se cancelará contra la venta y el IVA repercutido.",
+    "validado_por": "Departamento de Contabilidad",
+    "soluciones": [
+      {
+        "variante": "A",
+        "debe": [
+          {"cuenta": "572", "monto": 3000.0}
+        ],
+        "haber": [
+          {"cuenta": "438", "monto": 3000.0}
+        ]
+      },
+      {
+        "variante": "B",
+        "debe": [
+          {"cuenta": "570", "monto": 3000.0}
+        ],
+        "haber": [
+          {"cuenta": "438", "monto": 3000.0}
+        ]
+      }
+    ]
+  },
+  {
+    "id": 22,
+    "tema": "Periodificación",
+    "nivel": 3,
+    "titulo": "Periodificación de una póliza de seguro pagada por adelantado",
+    "enunciado": "El 01/11 la empresa paga 1.200 € por una póliza de seguro anual que cubre de noviembre a octubre del ejercicio siguiente. El gasto se ha registrado íntegramente en la cuenta 625 (Primas de seguros). A 31/12 corresponde al ejercicio siguiente un importe de 1.000 €.",
+    "pista": "El ajuste de periodificación devuelve a un activo del ejercicio siguiente la parte del gasto que todavía no se ha consumido.",
+    "explicacion": "A 31/12 sólo se han consumido dos meses de la póliza (noviembre y diciembre, 200 €). Los 1.000 € restantes se han pagado pero corresponden a gastos del ejercicio siguiente. El ajuste carga la 480 (Gastos anticipados) por 1.000 € y abona la 625 (Primas de seguros) por el mismo importe, dejando en el resultado del ejercicio únicamente el gasto consumido. En enero se imputará la parte devengada.",
+    "validado_por": "Departamento de Contabilidad",
+    "soluciones": [
+      {
+        "variante": "A",
+        "debe": [
+          {"cuenta": "480", "monto": 1000.0}
+        ],
+        "haber": [
+          {"cuenta": "625", "monto": 1000.0}
+        ]
+      }
+    ]
+  },
+  {
+    "id": 23,
+    "tema": "Cierre y regularización",
+    "nivel": 3,
+    "titulo": "Regularización de existencias por merma de mercaderías",
+    "enunciado": "A 31/12, el conteo físico de mercaderías arroja un valor real de 8.000 €, mientras que la cuenta 300 (Mercaderías A) tiene un saldo contable de 9.000 €. Se ha producido una merma de 1.000 € que se regulariza contra la cuenta de variación de existencias.",
+    "pista": "El ajuste debe dejar la cuenta de mercaderías con el valor real del inventario y reconocer la merma como coste del ejercicio.",
+    "explicacion": "La diferencia entre el valor contable (9.000 €) y el valor real (8.000 €) es de 1.000 €. El ajuste carga esa diferencia en la 610 (Variación de existencias de mercaderías) y la abona en la 300 (Mercaderías A), que queda con el valor real del inventario. La merma reduce el margen del ejercicio y queda registrada en la cuenta de variaciones.",
+    "validado_por": "Departamento de Contabilidad",
+    "soluciones": [
+      {
+        "variante": "A",
+        "debe": [
+          {"cuenta": "610", "monto": 1000.0}
+        ],
+        "haber": [
+          {"cuenta": "300", "monto": 1000.0}
+        ]
+      }
+    ]
+  }
+]

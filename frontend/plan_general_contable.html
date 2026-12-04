@@ -232,66 +232,152 @@
        Los selectores son específicos y llevan "!important" para ganar a las
        utilidades de Tailwind (que se inyectan al final del <head>). -->
   <style>
+    /* ===== Paleta =====
+       Todas las medidas del tema salen de estas variables: la variante
+       nocturna sólo redefine los valores, no repite reglas. */
     body.tema-azul {
-      --ca-azul-fondo: #eef4fd;
+      --ca-azul-fondo: #f8fafc;
       --ca-azul-panel: #ffffff;
-      --ca-azul-panel-alt: #e4edfb;
-      --ca-azul-borde: #c7d9f3;
-      --ca-azul-borde-hondo: #2f559f;
-      --ca-azul-hondo: #16306b;
-      --ca-azul-hondo-alt: #24458f;
-      --ca-azul-cabecera: #1e3a8a;
+      --ca-azul-panel-alt: #f1f5f9;
+      --ca-azul-borde: #e2e8f0;
+      --ca-azul-borde-hondo: #cbd5e1;
+      --ca-azul-hondo: #0f172a;
+      --ca-azul-hondo-alt: #1e293b;
+      --ca-azul-cabecera: #ffffff;
+      --ca-azul-texto: #0f172a;
+      --ca-azul-texto-suave: #64748b;
+      --ca-azul-pest-bg: #f1f5f9;
+      --ca-azul-pest-borde: #e2e8f0;
+      --ca-azul-pest-activa-bg: #ffffff;
+      --ca-azul-pest-activa-fg: #1d4ed8;
+      --ca-azul-pest-activa-borde: #e2e8f0;
       --ca-azul-acento: #2563eb;
       --ca-azul-acento-fuerte: #1d4ed8;
-      --ca-azul-acento-suave: #dbeafe;
+      --ca-azul-acento-suave: #eff6ff;
       --ca-azul-acento-texto: #1d4ed8;
-      --ca-azul-acento-claro: #93c5fd;
-      --ca-azul-sombra: 0 1px 2px rgba(16, 35, 63, 0.06), 0 10px 26px -14px rgba(16, 35, 63, 0.30);
+      --ca-azul-acento-claro: #60a5fa;
+      --ca-azul-boton-bg: #ffffff;
+      --ca-azul-boton-fg: #1e293b;
+      --ca-azul-boton-borde: #cbd5e1;
+      --ca-azul-boton-hover: #f1f5f9;
+      --ca-azul-primario-bg: #2563eb;
+      --ca-azul-primario-fg: #ffffff;
+      --ca-azul-primario-hover: #1d4ed8;
+      --ca-azul-gradiente: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
     }
 
-    html.dark body.tema-azul {
-      --ca-azul-fondo: #071226;
-      --ca-azul-panel: #0d1c36;
-      --ca-azul-panel-alt: #12244a;
-      --ca-azul-borde: #1e3a6d;
-      --ca-azul-borde-hondo: #1e3a6d;
-      --ca-azul-hondo: #0d1c36;
-      --ca-azul-hondo-alt: #12244a;
-      --ca-azul-cabecera: #0a1730;
+    html.dark body.tema-azul,
+    body.tema-azul.dark {
+      --ca-azul-fondo: #0b1120;
+      --ca-azul-panel: #0f172a;
+      --ca-azul-panel-alt: #1e293b;
+      --ca-azul-borde: #1e293b;
+      --ca-azul-borde-hondo: #334155;
+      --ca-azul-hondo: #0f172a;
+      --ca-azul-hondo-alt: #1e293b;
+      --ca-azul-cabecera: #0f172a;
+      --ca-azul-texto: #e2e8f0;
+      --ca-azul-texto-suave: #94a3b8;
+      --ca-azul-pest-bg: #0f172a;
+      --ca-azul-pest-borde: #1e293b;
+      --ca-azul-pest-activa-bg: #1e293b;
+      --ca-azul-pest-activa-fg: #60a5fa;
+      --ca-azul-pest-activa-borde: #334155;
       --ca-azul-acento: #3b82f6;
       --ca-azul-acento-fuerte: #2563eb;
-      --ca-azul-acento-suave: #12244a;
-      --ca-azul-acento-texto: #93c5fd;
+      --ca-azul-acento-suave: #1e3a5f;
+      --ca-azul-acento-texto: #60a5fa;
       --ca-azul-acento-claro: #93c5fd;
-      --ca-azul-sombra: 0 1px 2px rgba(0, 0, 0, 0.50), 0 12px 30px -14px rgba(0, 0, 0, 0.70);
+      --ca-azul-boton-bg: #1e293b;
+      --ca-azul-boton-fg: #e2e8f0;
+      --ca-azul-boton-borde: #334155;
+      --ca-azul-boton-hover: #334155;
+      --ca-azul-primario-bg: #3b82f6;
+      --ca-azul-primario-fg: #06101f;
+      --ca-azul-primario-hover: #2563eb;
+      --ca-azul-gradiente: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
     }
 
-    /* --- Fondo y texto global --- */
+    /* ===== Fondo global ===== */
     body.tema-azul {
       background-color: var(--ca-azul-fondo) !important;
-      color: #10233f !important;
-    }
-    html.dark body.tema-azul {
-      color: #e7efff !important;
+      color: var(--ca-azul-texto) !important;
     }
 
-    /* --- Cabecera --- */
+    /* ===== Cabecera: blanca y limpia (no barra azul) ===== */
     body.tema-azul header,
     body.tema-azul header.bg-slate-900 {
       background-color: var(--ca-azul-cabecera) !important;
       border-bottom-color: var(--ca-azul-borde) !important;
+      color: var(--ca-azul-texto) !important;
+      box-shadow: none !important;
     }
-    body.tema-azul header .bg-slate-800,
-    body.tema-azul header .bg-slate-900 {
-      background-color: var(--ca-azul-hondo-alt) !important;
-      border-color: var(--ca-azul-borde-hondo) !important;
+    body.tema-azul header h1 {
+      color: var(--ca-azul-texto) !important;
     }
-    body.tema-azul header .text-teal-400,
-    body.tema-azul header .text-teal-500 {
-      color: var(--ca-azul-acento-claro) !important;
+    body.tema-azul header .text-slate-400 {
+      color: var(--ca-azul-texto-suave) !important;
+    }
+    body.tema-azul header .text-slate-300 {
+      color: var(--ca-azul-texto-suave) !important;
+    }
+    body.tema-azul header .text-slate-200 {
+      color: var(--ca-azul-boton-fg) !important;
+    }
+    body.tema-azul header .hover\:text-white:hover {
+      color: var(--ca-azul-acento) !important;
+    }
+    /* Logotipo: conserva un punto de color sin ensuciar la cabecera. */
+    body.tema-azul header .bg-blue-600 {
+      background-color: var(--ca-azul-acento) !important;
+      box-shadow: none !important;
     }
 
-    /* --- Superficies (tarjetas, modales, tablas) --- */
+    /* ===== Pestañas de navegación =====
+       Contenedor en gris muy suave, pestaña activa destacada en blanco con
+       texto azul (el JS marca la activa con la clase "bg-slate-700"). */
+    body.tema-azul header div.bg-slate-800 {
+      background-color: var(--ca-azul-pest-bg) !important;
+      border-color: var(--ca-azul-pest-borde) !important;
+      box-shadow: none !important;
+    }
+    body.tema-azul header .bg-slate-700 {
+      background-color: var(--ca-azul-pest-activa-bg) !important;
+      color: var(--ca-azul-pest-activa-fg) !important;
+      border: 1px solid var(--ca-azul-pest-activa-borde) !important;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05) !important;
+    }
+    /* Iconos de las pestañas en monocromo: se evita el aspecto multicolor. */
+    body.tema-azul header div.bg-slate-800 button i {
+      color: #94a3b8 !important;
+    }
+    body.tema-azul header div.bg-slate-800 button.bg-slate-700 i {
+      color: var(--ca-azul-acento) !important;
+    }
+    /* Selector de vista (Tabla / Apunte Clásico). */
+    body.tema-azul #vista-switcher-container .bg-blue-600,
+    body.tema-azul #vista-switcher-container .bg-amber-600 {
+      background-color: var(--ca-azul-pest-activa-bg) !important;
+      color: var(--ca-azul-pest-activa-fg) !important;
+      border: 1px solid var(--ca-azul-pest-activa-borde) !important;
+      box-shadow: none !important;
+    }
+    body.tema-azul #vista-switcher-container button i {
+      color: #94a3b8 !important;
+    }
+    body.tema-azul #vista-switcher-container .bg-blue-600 i,
+    body.tema-azul #vista-switcher-container .bg-amber-600 i {
+      color: var(--ca-azul-acento) !important;
+    }
+
+    /* ===== Botones utilitarios de la cabecera ===== */
+    body.tema-azul header button.bg-slate-800 {
+      background-color: var(--ca-azul-panel-alt) !important;
+      border-color: var(--ca-azul-borde-hondo) !important;
+      color: var(--ca-azul-texto) !important;
+    }
+
+    /* ===== Superficies: tarjetas blancas con borde sutil y sin sombras ===== */
     body.tema-azul .bg-white {
       background-color: var(--ca-azul-panel) !important;
     }
@@ -316,8 +402,68 @@
     body.tema-azul .border-slate-800 {
       border-color: var(--ca-azul-borde-hondo) !important;
     }
+    body.tema-azul main .rounded-2xl.shadow-sm {
+      background-color: var(--ca-azul-panel) !important;
+      border: 1px solid var(--ca-azul-borde) !important;
+      box-shadow: none !important;
+    }
+    /* El asiento anulado conserva su marca rosada. */
+    body.tema-azul main .rounded-2xl.shadow-sm.border-rose-200 {
+      border-color: #fecdd3 !important;
+    }
+    html.dark body.tema-azul main .rounded-2xl.shadow-sm.border-rose-900\/60 {
+      border-color: #881337 !important;
+    }
 
-    /* --- Acento: turquesa -> azul --- */
+    /* ===== Barra de herramientas del Diario =====
+       Se unifica por CSS (sin tocar ids ni clases): todas las acciones
+       secundarias quedan en blanco con borde gris; sólo "Nuevo Asiento"
+       (azul sólido) y "Redactar con IA" (degradado azul) quedan destacadas.
+       El verde se queda en el badge "Cuadrado" y el rojo en "Borrar". */
+    body.tema-azul div:has(> button[onclick="nuevoAsiento()"]) > button,
+    body.tema-azul div:has(> button[onclick="nuevoAsiento()"]) > label {
+      background-color: var(--ca-azul-boton-bg) !important;
+      background-image: none !important;
+      color: var(--ca-azul-boton-fg) !important;
+      border: 1px solid var(--ca-azul-boton-borde) !important;
+      box-shadow: none !important;
+    }
+    body.tema-azul div:has(> button[onclick="nuevoAsiento()"]) > button:hover,
+    body.tema-azul div:has(> button[onclick="nuevoAsiento()"]) > label:hover {
+      background-color: var(--ca-azul-boton-hover) !important;
+      border-color: var(--ca-azul-borde-hondo) !important;
+    }
+    /* Los iconos heredan el color del texto del botón (sin verde disperso). */
+    body.tema-azul div:has(> button[onclick="nuevoAsiento()"]) button i,
+    body.tema-azul div:has(> button[onclick="nuevoAsiento()"]) label i {
+      color: inherit !important;
+    }
+    /* Nuevo Asiento: azul sólido. */
+    body.tema-azul div:has(> button[onclick="nuevoAsiento()"]) > button[onclick="nuevoAsiento()"] {
+      background-color: var(--ca-azul-primario-bg) !important;
+      background-image: none !important;
+      color: var(--ca-azul-primario-fg) !important;
+      border: 1px solid var(--ca-azul-primario-bg) !important;
+      box-shadow: 0 1px 2px rgba(37, 99, 235, 0.25) !important;
+    }
+    body.tema-azul div:has(> button[onclick="nuevoAsiento()"]) > button[onclick="nuevoAsiento()"]:hover {
+      background-color: var(--ca-azul-primario-hover) !important;
+      border-color: var(--ca-azul-primario-hover) !important;
+    }
+    /* Redactar con IA: degradado azul elegante. */
+    body.tema-azul div:has(> button[onclick="nuevoAsiento()"]) > button[onclick="iaAbrirModalAsiento()"] {
+      background-color: var(--ca-azul-primario-bg) !important;
+      background-image: var(--ca-azul-gradiente) !important;
+      color: var(--ca-azul-primario-fg) !important;
+      border: 1px solid transparent !important;
+      box-shadow: 0 1px 2px rgba(37, 99, 235, 0.25) !important;
+    }
+    body.tema-azul div:has(> button[onclick="nuevoAsiento()"]) > button[onclick="iaAbrirModalAsiento()"]:hover {
+      background-image: var(--ca-azul-gradiente) !important;
+      filter: brightness(1.08) !important;
+    }
+
+    /* ===== Acento: turquesa -> azul ===== */
     body.tema-azul .bg-teal-600,
     body.tema-azul .bg-teal-500 {
       background-color: var(--ca-azul-acento) !important;
@@ -363,20 +509,17 @@
       background-color: var(--ca-azul-acento-suave) !important;
     }
 
-    /* --- Papel de cuaderno (diario) con tono azul --- */
+    /* ===== Papel de cuaderno (diario) con tono azul ===== */
     body.tema-azul .bg-notebook-light {
-      background-color: #f6f9ff !important;
-      background-image: radial-gradient(#d7e3f8 0.75px, transparent 0.75px) !important;
+      background-color: #f8fafc !important;
+      background-image: radial-gradient(#e2e8f0 0.75px, transparent 0.75px) !important;
     }
     body.tema-azul .bg-notebook-dark {
-      background-color: #0b1930 !important;
-      background-image: radial-gradient(#1e3a6d 0.75px, transparent 0.75px) !important;
+      background-color: #0f172a !important;
+      background-image: radial-gradient(#1e293b 0.75px, transparent 0.75px) !important;
     }
 
-    /* --- Detalles finos --- */
-    body.tema-azul main .rounded-2xl.shadow-sm {
-      box-shadow: var(--ca-azul-sombra) !important;
-    }
+    /* ===== Detalles finos ===== */
     body.tema-azul main :focus-visible,
     body.tema-azul header :focus-visible,
     body.tema-azul footer :focus-visible {

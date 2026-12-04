@@ -4,7 +4,7 @@
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.142.2-009688?logo=fastapi&logoColor=white)
 ![Pruebas](https://img.shields.io/badge/pruebas-249%20superadas-22c55e)
 ![Licencia](https://img.shields.io/badge/licencia-MIT-yellow)
-![CI](https://github.com/SackNEA/classic-apunte-backend/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/SackNEA/sistema-contable-pgc/actions/workflows/ci.yml/badge.svg)
 
 Aplicación web **educativa** para la práctica del Plan General Contable
 español (PGC). Permite llevar un diario y un mayor sincronizados, resolver

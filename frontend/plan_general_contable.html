@@ -49,6 +49,19 @@
     
     body {
       font-family: 'Inter', sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ===== Cifras tabulares =====
+       Los importes contables (Debe/Haber, saldos, ratios en €) se alinean en
+       columna porque las cifras usan ancho fijo: las columnas dejan de
+       "bailar" cada vez que cambia un importe. */
+    table,
+    th,
+    td,
+    .font-mono-code,
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
     }
 
     .font-mono-code {
@@ -210,6 +223,166 @@
       }
     }
   </style>
+
+  <!-- ===== ESTILO AZUL (alternativo opcional) =====
+       Paleta limpia azul/blanco. Se activa con la clase "tema-azul" en <body>
+       (botón de la cabecera) y se combina con la clase "dark" de <html> para
+       la variante azul nocturna. Sin esa clase la aplicación mantiene el
+       Estilo Clásico, que es el predeterminado.
+       Los selectores son específicos y llevan "!important" para ganar a las
+       utilidades de Tailwind (que se inyectan al final del <head>). -->
+  <style>
+    body.tema-azul {
+      --ca-azul-fondo: #eef4fd;
+      --ca-azul-panel: #ffffff;
+      --ca-azul-panel-alt: #e4edfb;
+      --ca-azul-borde: #c7d9f3;
+      --ca-azul-borde-hondo: #2f559f;
+      --ca-azul-hondo: #16306b;
+      --ca-azul-hondo-alt: #24458f;
+      --ca-azul-cabecera: #1e3a8a;
+      --ca-azul-acento: #2563eb;
+      --ca-azul-acento-fuerte: #1d4ed8;
+      --ca-azul-acento-suave: #dbeafe;
+      --ca-azul-acento-texto: #1d4ed8;
+      --ca-azul-acento-claro: #93c5fd;
+      --ca-azul-sombra: 0 1px 2px rgba(16, 35, 63, 0.06), 0 10px 26px -14px rgba(16, 35, 63, 0.30);
+    }
+
+    html.dark body.tema-azul {
+      --ca-azul-fondo: #071226;
+      --ca-azul-panel: #0d1c36;
+      --ca-azul-panel-alt: #12244a;
+      --ca-azul-borde: #1e3a6d;
+      --ca-azul-borde-hondo: #1e3a6d;
+      --ca-azul-hondo: #0d1c36;
+      --ca-azul-hondo-alt: #12244a;
+      --ca-azul-cabecera: #0a1730;
+      --ca-azul-acento: #3b82f6;
+      --ca-azul-acento-fuerte: #2563eb;
+      --ca-azul-acento-suave: #12244a;
+      --ca-azul-acento-texto: #93c5fd;
+      --ca-azul-acento-claro: #93c5fd;
+      --ca-azul-sombra: 0 1px 2px rgba(0, 0, 0, 0.50), 0 12px 30px -14px rgba(0, 0, 0, 0.70);
+    }
+
+    /* --- Fondo y texto global --- */
+    body.tema-azul {
+      background-color: var(--ca-azul-fondo) !important;
+      color: #10233f !important;
+    }
+    html.dark body.tema-azul {
+      color: #e7efff !important;
+    }
+
+    /* --- Cabecera --- */
+    body.tema-azul header,
+    body.tema-azul header.bg-slate-900 {
+      background-color: var(--ca-azul-cabecera) !important;
+      border-bottom-color: var(--ca-azul-borde) !important;
+    }
+    body.tema-azul header .bg-slate-800,
+    body.tema-azul header .bg-slate-900 {
+      background-color: var(--ca-azul-hondo-alt) !important;
+      border-color: var(--ca-azul-borde-hondo) !important;
+    }
+    body.tema-azul header .text-teal-400,
+    body.tema-azul header .text-teal-500 {
+      color: var(--ca-azul-acento-claro) !important;
+    }
+
+    /* --- Superficies (tarjetas, modales, tablas) --- */
+    body.tema-azul .bg-white {
+      background-color: var(--ca-azul-panel) !important;
+    }
+    body.tema-azul .bg-slate-50 {
+      background-color: var(--ca-azul-panel-alt) !important;
+    }
+    body.tema-azul .bg-slate-100 {
+      background-color: var(--ca-azul-panel-alt) !important;
+    }
+    body.tema-azul .bg-slate-900 {
+      background-color: var(--ca-azul-hondo) !important;
+    }
+    body.tema-azul .bg-slate-800 {
+      background-color: var(--ca-azul-hondo-alt) !important;
+    }
+    body.tema-azul .border-slate-100,
+    body.tema-azul .border-slate-200,
+    body.tema-azul .border-slate-300 {
+      border-color: var(--ca-azul-borde) !important;
+    }
+    body.tema-azul .border-slate-700,
+    body.tema-azul .border-slate-800 {
+      border-color: var(--ca-azul-borde-hondo) !important;
+    }
+
+    /* --- Acento: turquesa -> azul --- */
+    body.tema-azul .bg-teal-600,
+    body.tema-azul .bg-teal-500 {
+      background-color: var(--ca-azul-acento) !important;
+    }
+    body.tema-azul .bg-teal-700 {
+      background-color: var(--ca-azul-acento-fuerte) !important;
+    }
+    body.tema-azul .bg-teal-100,
+    body.tema-azul .bg-teal-50,
+    body.tema-azul .bg-teal-50\/50 {
+      background-color: var(--ca-azul-acento-suave) !important;
+    }
+    body.tema-azul .bg-teal-950,
+    body.tema-azul .dark\:bg-teal-950 {
+      background-color: var(--ca-azul-hondo) !important;
+    }
+    body.tema-azul .text-teal-600,
+    body.tema-azul .text-teal-700,
+    body.tema-azul .text-teal-800 {
+      color: var(--ca-azul-acento-texto) !important;
+    }
+    body.tema-azul .text-teal-400,
+    body.tema-azul .text-teal-500 {
+      color: var(--ca-azul-acento) !important;
+    }
+    body.tema-azul .dark\:text-teal-200,
+    body.tema-azul .dark\:text-teal-300,
+    body.tema-azul .dark\:text-teal-400 {
+      color: var(--ca-azul-acento-claro) !important;
+    }
+    body.tema-azul .border-teal-200,
+    body.tema-azul .border-teal-300 {
+      border-color: var(--ca-azul-borde) !important;
+    }
+    body.tema-azul .dark\:border-teal-700,
+    body.tema-azul .dark\:border-teal-800 {
+      border-color: var(--ca-azul-borde-hondo) !important;
+    }
+    body.tema-azul .hover\:bg-teal-700:hover {
+      background-color: var(--ca-azul-acento-fuerte) !important;
+    }
+    body.tema-azul .hover\:bg-teal-50:hover {
+      background-color: var(--ca-azul-acento-suave) !important;
+    }
+
+    /* --- Papel de cuaderno (diario) con tono azul --- */
+    body.tema-azul .bg-notebook-light {
+      background-color: #f6f9ff !important;
+      background-image: radial-gradient(#d7e3f8 0.75px, transparent 0.75px) !important;
+    }
+    body.tema-azul .bg-notebook-dark {
+      background-color: #0b1930 !important;
+      background-image: radial-gradient(#1e3a6d 0.75px, transparent 0.75px) !important;
+    }
+
+    /* --- Detalles finos --- */
+    body.tema-azul main .rounded-2xl.shadow-sm {
+      box-shadow: var(--ca-azul-sombra) !important;
+    }
+    body.tema-azul main :focus-visible,
+    body.tema-azul header :focus-visible,
+    body.tema-azul footer :focus-visible {
+      outline-color: var(--ca-azul-acento) !important;
+    }
+  </style>
 </head>
 <body class="bg-slate-100 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-full flex flex-col transition-colors duration-200">
 
@@ -291,6 +464,11 @@
         <!-- Theme Toggle -->
         <button onclick="toggleDarkMode()" class="p-2 rounded-xl bg-slate-800 text-amber-400 hover:text-amber-300 border border-slate-700 transition" title="Cambiar Modo Claro/Oscuro">
           <i id="theme-icon" class="fa-solid fa-moon"></i>
+        </button>
+
+        <!-- Estilo visual: Clásico (predeterminado) / Azul -->
+        <button id="btn-estilo-azul" onclick="toggleEstiloAzul()" class="p-2 rounded-xl bg-slate-800 text-sky-400 hover:text-sky-300 border border-slate-700 transition" title="Cambiar entre Estilo Clásico y Estilo Azul" aria-label="Cambiar entre Estilo Clásico y Estilo Azul" aria-pressed="false">
+          <i id="estilo-azul-icon" class="fa-solid fa-palette"></i>
         </button>
         <!-- Acceso de Usuario / Sesión -->
         <div id="auth-cabecera" class="relative no-print flex items-center"></div>
@@ -4107,6 +4285,14 @@ function authBorrarDatosUsuario(store, uid) {
   }
 }
 
+// Purga INMEDIATA y síncrona del token de sesión (sin red, sin recarga).
+// Cada almacén se limpia en su propio try/catch: si uno falla (por ejemplo,
+// por cuotas de almacenamiento), el token sigue borrándose del otro.
+function authPurgarSesionLocal() {
+  try { sessionStorage.removeItem(AUTH_CLAVE_SESION); } catch (_) {}
+  try { localStorage.removeItem(AUTH_CLAVE_SESION); } catch (_) {}
+}
+
 // --- Manejo de sesión y almacenamiento ---
 
 function authLeerSesion() {
@@ -4152,7 +4338,7 @@ function authGuardarSesion(sesion) {
 }
 
 // Evaluación única al cargar la página
-const AUTH_SESION = authLeerSesion();
+let AUTH_SESION = authLeerSesion();
 const AUTH_SUFIJO = authSufijo(AUTH_SESION);
 
 function authClave(base) {
@@ -4161,13 +4347,21 @@ function authClave(base) {
 
 let authCaducadaAvisada = false;
 
+// Invalida la sesión local de forma inmediata y síncrona: borra el token de
+// sessionStorage/localStorage y anula la referencia en memoria. Es la clave
+// para que un 401 del servidor no dispare el bucle
+// "GET /empresas -> 401 -> repintar cabecera -> GET /empresas -> 401 ...":
+// sin invalidar la sesión, authHaySesion() seguiría devolviendo true (el
+// token local aún no ha expirado) y se volvería a pedir la lista.
+function authInvalidarSesionLocal() {
+  authPurgarSesionLocal();
+  AUTH_SESION = null;
+}
+
 function authAlSesionCaducada() {
   if (authCaducadaAvisada) return;
   authCaducadaAvisada = true;
-  try {
-    sessionStorage.removeItem(AUTH_CLAVE_SESION);
-    localStorage.removeItem(AUTH_CLAVE_SESION);
-  } catch (_) {}
+  authInvalidarSesionLocal();
   if (typeof mostrarAviso === 'function') {
     mostrarAviso("Tu sesión ha caducado. Inicia sesión de nuevo para sincronizar; tus cambios siguen guardados en este navegador.");
   }
@@ -4560,10 +4754,19 @@ function authCerrarSesion() {
   }
 
   // --- Revocación del token en el servidor (no bloqueante) ---
-  // La petición se lanza ANTES de borrar el token local: "keepalive" permite
-  // que sobreviva a la recarga de la página. Si la red falla, el cierre de
-  // sesión local continúa igual (el token caduca por su cuenta).
+  // El token se captura ANTES de borrarlo: la petición se lanza con
+  // "keepalive", que le permite sobrevivir a la recarga de la página. Si la
+  // red falla, el cierre de sesión local continúa igual (el token caduca
+  // por su cuenta).
   const tokenLogout = (typeof AUTH_SESION !== 'undefined' && AUTH_SESION?.token) ? AUTH_SESION.token : '';
+
+  // --- Purga INMEDIATA y síncrona del token local ---
+  // El token desaparece de sessionStorage/localStorage en el mismo instante
+  // en que se entra en el cierre de sesión: si la recarga se retrasa o la red
+  // falla, el navegador ya no conserva una credencial caducada ni la
+  // reutiliza en peticiones posteriores.
+  authInvalidarSesionLocal();
+
   let recargaHecha = false;
   const recargar = () => {
     if (recargaHecha) return;
@@ -4591,13 +4794,13 @@ function authCerrarSesion() {
   }
 
   try {
-    sessionStorage.removeItem(AUTH_CLAVE_SESION);
-    localStorage.removeItem(AUTH_CLAVE_SESION);
     localStorage.removeItem(AUTH_CLAVE_ANON);
-    // EMPRESAS-SESION-INICIO
+  } catch (_) {}
+  try {
     sessionStorage.removeItem('empresa_activa_id');
+  } catch (_) {}
+  try {
     if (typeof empresasLimpiarEstado === 'function') empresasLimpiarEstado();
-    // EMPRESAS-SESION-FIN
   } catch (_) {}
 }
 
@@ -4741,11 +4944,14 @@ let empresasEstado = {
   lista: [],
   activaId: null,
   rolActivo: 'admin',
-  cargando: false
+  cargando: false,
+  // Marca que la lista ya se ha pedido al servidor. Evita que cada repintado
+  // de la cabecera vuelva a disparar la carga (bucle de peticiones).
+  cargado: false
 };
 
 function empresasLimpiarEstado() {
-  empresasEstado = { lista: [], activaId: null, rolActivo: 'admin', cargando: false };
+  empresasEstado = { lista: [], activaId: null, rolActivo: 'admin', cargando: false, cargado: false };
 }
 
 function empresasBadgeHtml(rol) {
@@ -4766,6 +4972,16 @@ async function empresasCargarLista(forzarId = null) {
   try {
     const token = (AUTH_SESION && AUTH_SESION.token) ? AUTH_SESION.token : '';
     const res = await authPeticion('/empresas', { token });
+
+    // 401: el token ya no sirve (caducado o revocado en el servidor). Se
+    // purga de inmediato y NO se reintenta ni se recarga la página: recargar
+    // volvería a pedir /empresas con el mismo token y repetiría el bucle.
+    if (res && res.status === 401) {
+      authInvalidarSesionLocal();
+      authAlSesionCaducada();
+      return;
+    }
+
     if (res && res.status === 200 && Array.isArray(res.data)) {
       empresasEstado.lista = res.data;
 
@@ -4792,6 +5008,7 @@ async function empresasCargarLista(forzarId = null) {
     console.warn("No se pudieron cargar las empresas:", e);
   } finally {
     empresasEstado.cargando = false;
+    empresasEstado.cargado = true;
     authRenderCabecera();
     empresasAplicarRestriccionRoles();
   }
@@ -5296,7 +5513,7 @@ function authRenderCabecera() {
       </button>
     `;
   } else {
-    if (empresasEstado.lista.length === 0 && !empresasEstado.cargando) {
+    if (empresasEstado.lista.length === 0 && !empresasEstado.cargando && !empresasEstado.cargado) {
       empresasCargarLista();
     }
 
@@ -5621,6 +5838,14 @@ function authIniciar() {
         }
       } catch (e) {
         console.error("Error cargando el tema:", e);
+      }
+
+      // Estilo visual (Clásico por defecto / Azul). Se guarda en una clave
+      // propia para no interferir con el modo claro/oscuro ("pgc_theme").
+      try {
+        aplicarEstiloAzul(localStorage.getItem('pgc_estilo') === 'azul');
+      } catch (e) {
+        console.error("Error cargando el estilo visual:", e);
       }
     }
 
@@ -6104,6 +6329,38 @@ function authIniciar() {
 
         contenedor.appendChild(card);
       });
+    }
+
+    // ===== Estilo visual: Clásico (predeterminado) / Azul =====
+    // La paleta azul se activa con la clase "tema-azul" en <body> y se
+    // recuerda en localStorage. La clave "pgc_estilo" es independiente de
+    // "pgc_theme" (modo claro/oscuro), así ambos ajustes no se pisan.
+
+    function aplicarEstiloAzul(activo) {
+      const body = document.body;
+      if (body) body.classList.toggle('tema-azul', !!activo);
+
+      const btn = document.getElementById('btn-estilo-azul');
+      if (btn) {
+        const etiqueta = activo
+          ? 'Estilo Azul activo: volver al Estilo Clásico'
+          : 'Cambiar a Estilo Azul';
+        btn.setAttribute('aria-pressed', activo ? 'true' : 'false');
+        btn.setAttribute('title', etiqueta);
+        btn.setAttribute('aria-label', etiqueta);
+        const icon = document.getElementById('estilo-azul-icon');
+        if (icon) icon.className = activo ? 'fa-solid fa-fill-drip' : 'fa-solid fa-palette';
+      }
+    }
+
+    function toggleEstiloAzul() {
+      const activo = !document.body.classList.contains('tema-azul');
+      aplicarEstiloAzul(activo);
+      try {
+        localStorage.setItem('pgc_estilo', activo ? 'azul' : 'clasico');
+      } catch (e) {
+        console.error("Error guardando el estilo visual:", e);
+      }
     }
 
     function toggleDarkMode() {

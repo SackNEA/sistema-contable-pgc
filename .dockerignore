@@ -1,0 +1,53 @@
+# Contexto de build de Docker para Classic Apunte.
+# Solo se copian al contenedor los ficheros que la aplicación necesita
+# en runtime (main.py, app/, frontend/, data/ y scripts/).
+
+# Control de versiones y servicios auxiliares
+.git
+.gitignore
+.gitattributes
+.github
+
+# Herramientas de agentes y editores (nunca deben entrar en la imagen)
+.opencode/
+.claude/
+.vscode/
+.idea/
+
+# Entornos virtuales de Python
+.venv
+venv
+ENV
+
+# Cachés de Python y herramientas de calidad
+__pycache__
+**/__pycache__
+*.py[cod]
+*$py.class
+.pytest_cache
+.ruff_cache
+.mypy_cache
+htmlcov
+.coverage
+
+# Bases de datos locales (SQLite): el despliegue usa PostgreSQL
+*.db
+*.db-shm
+*.db-wal
+*.sqlite*
+
+# Secretos: NUNCA deben entrar en la imagen ni en el contexto de build.
+# (docker compose sigue leyendo el .env del host, esto solo protege la imagen)
+.env
+.env.*
+!.env.example
+
+# Documentación y notas de trabajo: no hacen falta en runtime
+docs/
+mapa_proyecto.md
+fragmento.txt
+
+# Ficheros propios del despliegue (el contenedor ya tiene su imagen)
+Dockerfile
+docker-compose.yml
+.dockerignore

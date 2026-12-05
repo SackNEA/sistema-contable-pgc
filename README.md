@@ -24,6 +24,7 @@ del profesor.
 - [Capturas de pantalla](#capturas-de-pantalla)
 - [Arquitectura del proyecto](#arquitectura-del-proyecto)
 - [Instalación](#instalación)
+- [Despliegue con Docker (Centros educativos e instituciones)](#despliegue-con-docker-centros-educativos-e-instituciones)
 - [Verificación y calidad](#verificación-y-calidad)
 - [Contribuir](#contribuir)
 - [Seguridad](#seguridad)
@@ -191,7 +192,11 @@ el mayor.*
 ├── docs/screenshots/        # Capturas de pantalla
 ├── requirements.txt         # Dependencias de ejecución (versiones fijadas)
 ├── requirements-dev.txt     # Dependencias de desarrollo y CI
-└── pyproject.toml           # Configuración de ruff y bandit
+├── pyproject.toml           # Configuración de ruff y bandit
+├── Dockerfile               # Imagen de producción (python:3.13-slim, usuario no-root)
+├── docker-compose.yml       # Despliegue con PostgreSQL 16 (web + db)
+├── .dockerignore            # Ficheros que no entran en el contexto de build
+└── .env.docker.example      # Variables de entorno para el despliegue con Docker
 ```
 
 **Ideas clave**
@@ -307,6 +312,172 @@ Las essentials están en `.env.example`:
 Remove-Item -Recurse .venv
 Remove-Item classic_apunte.db
 ```
+
+---
+
+## Despliegue con Docker (Centros educativos e instituciones)
+
+Esta sección describe un despliegue **autogestionado** para institutos,
+universidades, centros de formación y empresas que quieren servir Classic
+Apunte en su **propia infraestructura** (un servidor del centro, una VPS o un
+servidor del instituto) sin depender de servicios externos.
+
+El despliegue usa **Docker Compose** con dos servicios:
+
+| Servicio | Imagen | Función |
+| -------- | ------ | ------- |
+| `web` | `python:3.13-slim` (construida desde el `Dockerfile` del repositorio) | La API FastAPI y la PWA. |
+| `db` | `postgres:16-alpine` | La base de datos, con volumen persistente `pgdata`. |
+
+Ventajas para un centro educativo:
+
+- **Un solo comando** para levantar todo (`docker compose up -d --build`).
+- **Sin dependencias del sistema**: no hay que instalar Python ni PostgreSQL en
+  el servidor, solo Docker.
+- **Usuario no-root**: el contenedor de la aplicación corre como `appuser`, sin
+  permisos de administrador.
+- **Imagen ligera**: `python:3.13-slim` sin herramientas de build; el healthcheck
+  usa `urllib` de la biblioteca estándar (no hace falta instalar `curl`).
+- **Aislamiento**: el puerto de PostgreSQL **no** se publica; solo la red
+  interna de Compose puede hablar con la base de datos.
+- **Datos persistentes**: el volumen `pgdata` sobrevive a reinicios y a
+  `docker compose down`.
+
+### 1. Requisitos
+
+- **Docker Desktop** (Windows y macOS) o **Docker Engine con el plugin
+  Compose** (Linux).
+- Docker Compose **v2** (`docker compose version`).
+- Algo más de **1 GB de RAM** libres y un puerto libre en el servidor (8000 por
+  defecto).
+
+### 2. Preparar la configuración
+
+```bash
+cp .env.docker.example .env
+```
+
+Edita `.env` y cambia **obligatoriamente** estas tres variables antes de
+exponer la aplicación a los alumnos:
+
+| Variable | Qué poner | Por qué es obligatoria |
+| -------- | --------- | ---------------------- |
+| `SECRET_KEY` | Una cadena aleatoria de 48 caracteres o más | Firma los tokens de sesión. Si se filtra, cualquiera puede suplantar a un alumno o a un profesor. |
+| `POSTGRES_PASSWORD` | Una contraseña larga y **sin** `: @ / ? # %` | Protege la base de datos. Se incrusta en la URL de conexión, así que esos caracteres la romperían. |
+| `ALLOWED_ORIGINS` | El origen público de la aplicación, por ejemplo `https://contabilidad.mi-centro.es` (varios separados por comas) | En producción la aplicación **rechaza** `*`: sin esta variable, el navegador bloqueará las peticiones. |
+
+Genera las dos claves con el propio Docker o con Python:
+
+```bash
+# Clave de firma de los tokens (SECRET_KEY)
+docker run --rm python:3.13-slim python -c "import secrets; print(secrets.token_urlsafe(48))"
+
+# Contraseña de PostgreSQL (POSTGRES_PASSWORD): alfanumérica, sin símbolos
+docker run --rm python:3.13-slim python -c "import secrets, string; print(''.join(secrets.choice(string.ascii_letters + string.digits) for _ in range(32)))"
+```
+
+> `SECRET_KEY` y `POSTGRES_PASSWORD` **no tienen valor por defecto**: si no
+> están en el `.env`, `docker compose` se niega a arrancar y explica qué falta
+> (principio de *fail-closed*). El fichero `.env` está en `.gitignore`: no lo
+> subas al repositorio ni lo copies en un USB compartido.
+
+### 3. Levantar la aplicación (un comando)
+
+```bash
+docker compose up -d --build
+```
+
+- La primera vez construye la imagen (unos minutos). A partir de ahí, los
+  arranques siguientes son instantáneos.
+- La aplicación queda disponible en <http://localhost:8000>.
+- `docker compose ps` muestra el estado de los dos servicios y
+  `docker compose logs -f web` sigue el log del servidor.
+
+Comprueba que responde:
+
+```bash
+curl http://localhost:8000/health
+# {"status":"ok","timestamp":"..."}
+```
+
+### 4. Crear el primer usuario administrador
+
+La aplicación no trae ninguna cuenta: crea el primer administrador **dentro
+del contenedor**:
+
+```bash
+docker compose exec web python scripts/crear_admin.py --email admin@tu-escuela.es
+```
+
+El script pide la contraseña por teclado (no se escribe en pantalla ni se
+guarda en ningún fichero). Requisitos: entre 12 y 128 caracteres, con al menos
+una minúscula, una mayúscula y un número.
+
+Después, entra en <http://localhost:8000> con ese correo y contraseña.
+
+### 5. Operaciones habituales
+
+```bash
+# Ver el estado de los servicios
+docker compose ps
+
+# Seguir el log de la aplicación
+docker compose logs -f web
+
+# Reiniciar la aplicación (por ejemplo, tras cambiar el .env)
+docker compose up -d
+
+# Detener los contenedores (conserva los datos)
+docker compose down
+
+# Detener los contenedores Y borrar la base de datos (¡destructivo!)
+docker compose down -v
+```
+
+Para **actualizar** la aplicación tras una actualización del repositorio:
+
+```bash
+git pull
+docker compose up -d --build
+```
+
+Los datos del volumen `pgdata` se conservan; las tablas nuevas se crean
+automáticamente al arrancar.
+
+### 6. Datos de demostración (opcional)
+
+Si quieres que el centro tenga contenido de ejemplo antes de usarlo con
+alumnos reales:
+
+```bash
+docker compose exec web python scripts/seed_demo.py --password "MiClaveDemo1!"
+```
+
+Sin `--db` el script usa la variable `DATABASE_URL` del contenedor (es decir,
+el servicio `db` de Compose). Todos los datos generados son **100 % ficticios**.
+
+### 7. Publicación con dominio y HTTPS
+
+El servicio `web` sirve la aplicación por HTTP. Para exponerla en el dominio
+del centro, coloca delante un proxy inverso (nginx, Caddy o Traefik) que
+termine TLS y reenvíe al puerto `8000`:
+
+- Ajusta `ALLOWED_ORIGINS` en el `.env` al origen público (por ejemplo
+  `https://contabilidad.mi-centro.es`) y reinicia con `docker compose up -d`.
+- Publica el puerto `8000` **solo** en `127.0.0.1` si el proxy está en la misma
+  máquina, o deja que el proxy sea el único punto de entrada.
+
+### 8. Resolución de problemas
+
+| Síntoma | Causa habitual | Solución |
+| ------- | -------------- | -------- |
+| `Falta SECRET_KEY en el fichero .env` al arrancar | No se ha configurado el `.env` | `cp .env.docker.example .env` y rellena las variables. |
+| `Falta POSTGRES_PASSWORD en el fichero .env` | Igual que arriba | Igual que arriba. |
+| `SECRET_KEY debe tener al menos 32 caracteres` | La clave es demasiado corta | Genera una nueva con el comando del punto 2. |
+| `ALLOWED_ORIGINS no puede contener '*'` | Se dejó `*` en producción | Pon el dominio real del centro en `ALLOWED_ORIGINS`. |
+| La web no arranca y el log dice `could not translate host name "db"` | El servicio `db` no está listo | `docker compose up -d` espera a `service_healthy`; revisa `docker compose logs db`. |
+| `no such host: db` al ejecutar `scripts/seed_demo.py` | El script se ejecutó fuera del contenedor | Usa `docker compose exec web ...` (dentro de la red de Compose). |
+| Cambiar la contraseña de PostgreSQL no tiene efecto | El volumen ya tiene la base inicializada | Cambia la contraseña **dentro** de PostgreSQL o borra el volumen (`docker compose down -v`) y vuelve a levantar. |
 
 ---
 

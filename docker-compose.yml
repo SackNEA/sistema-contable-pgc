@@ -1,0 +1,74 @@
+# Classic Apunte — despliegue con Docker Compose para centros educativos,
+# universidades e instituciones con infraestructura propia.
+#
+#   1. cp .env.docker.example .env   (y cambia SECRET_KEY y POSTGRES_PASSWORD)
+#   2. docker compose up -d --build
+#
+# La aplicación queda en http://localhost:8000 (o en el puerto WEB_PORT).
+# PostgreSQL NO se publica fuera del proyecto: solo la red interna de
+# Compose puede hablar con él.
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: "${POSTGRES_USER:-classic_apunte}"
+      # Sin valor por defecto: si falta, compose se niega a arrancar y explica
+      # qué hay que definir. Nunca se escribe una contraseña real aquí.
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?Falta POSTGRES_PASSWORD en el fichero .env (copia .env.docker.example)}"
+      POSTGRES_DB: "${POSTGRES_DB:-classic_apunte}"
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8"
+    volumes:
+      # Volumen persistente: los datos sobreviven a "docker compose down".
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      # "$$" escapa el $ para que lo interprete el shell del contenedor.
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: classic-apunte:latest
+    restart: unless-stopped
+    depends_on:
+      # La aplicación solo arranca cuando PostgreSQL está listo.
+      db:
+        condition: service_healthy
+    ports:
+      - "${WEB_PORT:-8000}:8000"
+    environment:
+      # La contraseña va en la URL: usa solo letras, números y los signos - _ .
+      DATABASE_URL: "postgresql+psycopg2://${POSTGRES_USER:-classic_apunte}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-classic_apunte}"
+      # Sin valor por defecto: en producción la aplicación exige una clave de
+      # 32 caracteres o más (fail-closed).
+      SECRET_KEY: "${SECRET_KEY:?Falta SECRET_KEY en el fichero .env (minimo 32 caracteres)}"
+      ENVIRONMENT: "${ENVIRONMENT:-production}"
+      ALLOWED_ORIGINS: "${ALLOWED_ORIGINS:-http://localhost:8000}"
+      TOKEN_MINUTOS: "${TOKEN_MINUTOS:-60}"
+      PASSWORD_RESET_MODE: "${PASSWORD_RESET_MODE:-email}"
+      DEMO_MODE_ENABLED: "${DEMO_MODE_ENABLED:-true}"
+      DEMO_IA_LIMITE_DIA: "${DEMO_IA_LIMITE_DIA:-3}"
+      GROQ_API_KEY: "${GROQ_API_KEY:-}"
+      GROQ_MODEL: "${GROQ_MODEL:-openai/gpt-oss-120b}"
+      GROQ_TIMEOUT: "${GROQ_TIMEOUT:-30}"
+      DB_POOL_SIZE: "${DB_POOL_SIZE:-5}"
+      DB_MAX_OVERFLOW: "${DB_MAX_OVERFLOW:-10}"
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  pgdata:

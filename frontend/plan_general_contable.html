@@ -5401,9 +5401,17 @@ function authAplicarRestriccionPestanas() {
   privadas.forEach(p => {
     const btn = document.getElementById('btn-tab-' + p);
     const sec = document.getElementById('sec-' + p);
-    if (btn) btn.style.display = logueado ? '' : 'none';
-    if (!logueado && sec && !sec.classList.contains('hidden')) estabaEnPrivada = true;
+    // Excepción: las Guías del PGC se pueden explorar sin cuenta desde la
+    // pantalla de bienvenida. El resto de secciones siguen siendo privadas.
+    const esAprenderAnon = (p === 'aprender' && !logueado && landingGuiasAnonActivo);
+    if (btn) btn.style.display = (logueado || esAprenderAnon) ? '' : 'none';
+    if (!logueado && !esAprenderAnon && sec && !sec.classList.contains('hidden')) estabaEnPrivada = true;
   });
+
+  // Modos de "Aprender": sin sesión sólo queda disponible el de Guías.
+  if (typeof aprenderAplicarModosVisibles === 'function') {
+    aprenderAplicarModosVisibles(logueado);
+  }
 
   if (!logueado) {
     if (typeof tercerosLimpiarCache === 'function') tercerosLimpiarCache();
@@ -6313,6 +6321,11 @@ document.addEventListener('keydown', (e) => {
 // No toca ids ni funciones existentes: sólo añade las suyas.
 const LANDING_CLAVE_VISTO = 'pgc_landing_visto';
 
+// Cuando es true, la sección "Aprender" se mantiene abierta para un
+// visitante sin cuenta que ha entrado por la pantalla de bienvenida. Sólo
+// se le muestra el modo "Guías" (de sólo lectura).
+let landingGuiasAnonActivo = false;
+
 function landingElemento() {
   return document.getElementById('landing-bienvenida');
 }
@@ -6381,16 +6394,32 @@ function landingAccionGuias() {
   try {
     localStorage.setItem(AUTH_CLAVE_ANON, '1');
   } catch (_) {}
+  landingGuiasAnonActivo = true;
   landingCerrar();
-  const secAprender = document.getElementById('sec-aprender');
-  const btnAprender = document.getElementById('btn-tab-aprender');
-  if (secAprender) secAprender.classList.remove('hidden');
-  if (btnAprender) btnAprender.style.display = '';
+  if (typeof authAplicarRestriccionPestanas === 'function') authAplicarRestriccionPestanas();
   if (typeof cambiarPestana === 'function') cambiarPestana('aprender');
   if (typeof profesorCambiarVista === 'function') profesorCambiarVista('guias');
   try {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   } catch (_) {}
+}
+
+// Modos de "Aprender" que exigen sesión iniciada. Un visitante que llega
+// desde la pantalla de bienvenida sólo puede ver las Guías: el resto abriría
+// pantallas de error o sacaría al usuario de la sección.
+function aprenderAplicarModosVisibles(logueado) {
+  const soloGuias = !logueado;
+  [
+    'apr-btn-modo-practica',
+    'apr-btn-modo-examen',
+    'apr-btn-modo-grupos',
+    'apr-btn-modo-profesor'
+  ].forEach((id) => {
+    const btn = document.getElementById(id);
+    if (btn) btn.style.display = soloGuias ? 'none' : '';
+  });
+  const btnGuias = document.getElementById('apr-btn-modo-guias');
+  if (btnGuias) btnGuias.style.display = '';
 }
 // ===== LANDING (fin) =====
 

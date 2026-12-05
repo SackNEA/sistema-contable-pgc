@@ -73,6 +73,23 @@
         }
       }
     },
+    "/aprender/guias": {
+      "get": {
+        "parameters": [],
+        "requestBody": null,
+        "responses": {
+          "200": {
+            "schema": {
+              "items": {
+                "$ref": "#/components/schemas/GuiaAsientoOut"
+              },
+              "title": "Response Listar Guias Aprender Guias Get",
+              "type": "array"
+            }
+          }
+        }
+      }
+    },
     "/asiento/{hoja_id}": {
       "post": {
         "parameters": [
@@ -2484,6 +2501,35 @@
       "title": "AsientoCorreccionIn",
       "type": "object"
     },
+    "AsientoGuiaOut": {
+      "description": "Asiento de ejemplo: las partidas del Debe y del Haber, cuadrados.",
+      "properties": {
+        "debe": {
+          "description": "Partidas del Debe del asiento de ejemplo",
+          "items": {
+            "$ref": "#/components/schemas/LineaAsientoGuiaOut"
+          },
+          "minItems": 1,
+          "title": "Debe",
+          "type": "array"
+        },
+        "haber": {
+          "description": "Partidas del Haber del asiento de ejemplo",
+          "items": {
+            "$ref": "#/components/schemas/LineaAsientoGuiaOut"
+          },
+          "minItems": 1,
+          "title": "Haber",
+          "type": "array"
+        }
+      },
+      "required": [
+        "debe",
+        "haber"
+      ],
+      "title": "AsientoGuiaOut",
+      "type": "object"
+    },
     "AsientoRecurrenteCrearIn": {
       "properties": {
         "conceptoDefecto": {
@@ -2648,6 +2694,44 @@
         "movimientos"
       ],
       "title": "ConciliacionPeticionIn",
+      "type": "object"
+    },
+    "EjemploGuiaOut": {
+      "description": "Ejemplo numérico resuelto paso a paso.",
+      "properties": {
+        "asiento": {
+          "$ref": "#/components/schemas/AsientoGuiaOut",
+          "description": "Asiento final del ejemplo, cuadrado al céntimo"
+        },
+        "calculos": {
+          "description": "Pasos numerados del cálculo, del dato al importe",
+          "examples": [
+            "Paso 1 · IVA: 1.500,00 x 0,21 = 315,00 € (cuenta 477)."
+          ],
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Calculos",
+          "type": "array"
+        },
+        "enunciado": {
+          "description": "Texto del supuesto con todos los datos",
+          "examples": [
+            "El 20/04 la empresa vende 100 uds. de mercaderías a 15,00 € con 21 % de IVA."
+          ],
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Enunciado",
+          "type": "string"
+        }
+      },
+      "required": [
+        "enunciado",
+        "calculos",
+        "asiento"
+      ],
+      "title": "EjemploGuiaOut",
       "type": "object"
     },
     "EjercicioCrearProfesorIn": {
@@ -3358,6 +3442,118 @@
       "title": "GrupoUnirseIn",
       "type": "object"
     },
+    "GuiaAsientoOut": {
+      "description": "Guía práctica completa de un tipo de asiento del PGC.",
+      "properties": {
+        "cuando_se_usa": {
+          "description": "Situaciones en las que hay que aplicar este asiento",
+          "examples": [
+            "Cuando la empresa adquiere mercaderías para revenderlas..."
+          ],
+          "maxLength": 800,
+          "minLength": 1,
+          "title": "Cuando Se Usa",
+          "type": "string"
+        },
+        "ejemplo": {
+          "$ref": "#/components/schemas/EjemploGuiaOut",
+          "description": "Ejemplo numérico completo, paso a paso y con el asiento cuadrado"
+        },
+        "errores_frecuentes": {
+          "description": "Errores típicos de examen con esta operación",
+          "examples": [
+            "Colocar el total con IVA en la 700."
+          ],
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Errores Frecuentes",
+          "type": "array"
+        },
+        "esquema_debe": {
+          "description": "Cuentas que van en el Debe y por qué",
+          "items": {
+            "$ref": "#/components/schemas/LineaEsquemaGuiaOut"
+          },
+          "minItems": 1,
+          "title": "Esquema Debe",
+          "type": "array"
+        },
+        "esquema_haber": {
+          "description": "Cuentas que van en el Haber y por qué",
+          "items": {
+            "$ref": "#/components/schemas/LineaEsquemaGuiaOut"
+          },
+          "minItems": 1,
+          "title": "Esquema Haber",
+          "type": "array"
+        },
+        "filtro_tema": {
+          "description": "Tema del catálogo de ejercicios al que lleva el botón de práctica",
+          "examples": [
+            "Compras"
+          ],
+          "maxLength": 50,
+          "minLength": 1,
+          "title": "Filtro Tema",
+          "type": "string"
+        },
+        "id": {
+          "description": "Identificador único de la guía",
+          "examples": [
+            1
+          ],
+          "minimum": 1.0,
+          "title": "Id",
+          "type": "integer"
+        },
+        "resumen": {
+          "description": "Resumen en lenguaje claro de cómo se hace el asiento",
+          "examples": [
+            "La compra se carga en la 600 por su base imponible..."
+          ],
+          "maxLength": 800,
+          "minLength": 1,
+          "title": "Resumen",
+          "type": "string"
+        },
+        "tema": {
+          "description": "Temática de la guía (ej. 'Compras', 'Ventas')",
+          "examples": [
+            "Compras"
+          ],
+          "maxLength": 50,
+          "minLength": 1,
+          "title": "Tema",
+          "type": "string"
+        },
+        "titulo": {
+          "description": "Título de la guía",
+          "examples": [
+            "Compra de mercaderías: contado, crédito y portes"
+          ],
+          "maxLength": 150,
+          "minLength": 1,
+          "title": "Titulo",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "tema",
+        "titulo",
+        "resumen",
+        "cuando_se_usa",
+        "esquema_debe",
+        "esquema_haber",
+        "ejemplo",
+        "errores_frecuentes",
+        "filtro_tema"
+      ],
+      "title": "GuiaAsientoOut",
+      "type": "object"
+    },
     "HTTPValidationError": {
       "properties": {
         "detail": {
@@ -3615,6 +3811,36 @@
       "title": "LineaAsiento",
       "type": "object"
     },
+    "LineaAsientoGuiaOut": {
+      "description": "Una partida concreta del asiento de ejemplo de la guía.",
+      "properties": {
+        "cuenta": {
+          "description": "Código de la cuenta contable del PGC",
+          "examples": [
+            "600"
+          ],
+          "maxLength": 12,
+          "minLength": 1,
+          "title": "Cuenta",
+          "type": "string"
+        },
+        "monto": {
+          "description": "Importe en euros de la partida (máximo 2 decimales)",
+          "examples": [
+            "2100.00"
+          ],
+          "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,12}|(?=[\\d.]{1,15}0*$)\\d{0,12}\\.\\d{0,2}0*$)",
+          "title": "Monto",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cuenta",
+        "monto"
+      ],
+      "title": "LineaAsientoGuiaOut",
+      "type": "object"
+    },
     "LineaBorradorOut": {
       "properties": {
         "cuenta": {
@@ -3631,6 +3857,48 @@
         "monto"
       ],
       "title": "LineaBorradorOut",
+      "type": "object"
+    },
+    "LineaEsquemaGuiaOut": {
+      "description": "Una cuenta dentro del esquema visual Debe | Haber de la guía.",
+      "properties": {
+        "cuenta": {
+          "description": "Código de la cuenta contable del PGC (ej. '600', '472', '400')",
+          "examples": [
+            "600"
+          ],
+          "maxLength": 12,
+          "minLength": 1,
+          "title": "Cuenta",
+          "type": "string"
+        },
+        "explicacion": {
+          "description": "Cuándo se usa esa cuenta en el asiento y por qué va en ese lado",
+          "examples": [
+            "Precio de compra de las mercaderías, SIN IVA."
+          ],
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Explicacion",
+          "type": "string"
+        },
+        "nombre": {
+          "description": "Denominación oficial de la cuenta en el PGC",
+          "examples": [
+            "Compras de mercaderías"
+          ],
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Nombre",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cuenta",
+        "nombre",
+        "explicacion"
+      ],
+      "title": "LineaEsquemaGuiaOut",
       "type": "object"
     },
     "LineaRecurrenteIn": {

@@ -61,6 +61,13 @@ from app.schemas.facturas import (
     TotalesGeneralesLibroOut,
     TotalesTipoLibroOut,
 )
+from app.schemas.guias import (
+    AsientoGuiaOut,
+    EjemploGuiaOut,
+    GuiaAsientoOut,
+    LineaAsientoGuiaOut,
+    LineaEsquemaGuiaOut,
+)
 from app.schemas.hojas import Asiento, AsientoCorreccionIn, HojaDiario
 from app.schemas.profesor import (
     AlumnoGrupoOut,
@@ -151,6 +158,11 @@ __all__ = [
     "LineaSolucionIn",
     "SolucionVarianteIn",
     "EjercicioIn",
+    "LineaEsquemaGuiaOut",
+    "LineaAsientoGuiaOut",
+    "AsientoGuiaOut",
+    "EjemploGuiaOut",
+    "GuiaAsientoOut",
     "AsientoCorreccionIn",
     "PropuestaAsientoIAIn",
     "TotpConfigurarOut",

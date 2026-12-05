@@ -104,6 +104,11 @@ lógica del plan español.
 - **Ejercicios del PGC** cargados desde `data/ejercicios.json`, con niveles
   (1 = básico, 2 = intermedio, 3 = avanzado), temas y **variantes de
   solución** admitidas.
+- **Guías / Resúmenes prácticos** (`data/guias_asientos.json`): una sección de
+  lectura con 10 guías que explican **cómo se hace cada asiento** del PGC
+  (qué cuentas van en el Debe y en el Haber, un ejemplo numérico paso a paso y
+  los errores típicos de examen), con buscador y acceso directo a los
+  ejercicios del mismo tema.
 - **Corrección automática** del Debe y el Haber del alumno, con la
   **pista** y la **explicación** al acertar.
 - **Grupos de clase**: el alumno se une con un código, el profesor asigna
@@ -168,7 +173,8 @@ el mayor.*
 │   └── main.py              # Construcción de la aplicación y ciclo de vida
 ├── frontend/                # PWA en un único HTML + manifest.json + sw.js
 ├── data/
-│   └── ejercicios.json      # Banco de ejercicios del PGC (editable sin Python)
+│   ├── ejercicios.json      # Banco de ejercicios del PGC (editable sin Python)
+│   └── guias_asientos.json  # Guías prácticas: cómo hacer cada asiento (PGC)
 ├── scripts/
 │   ├── verificar.ps1        # Gate de verificación (pruebas + compilación)
 │   ├── seed_demo.py         # Datos de demostración 100 % ficticios

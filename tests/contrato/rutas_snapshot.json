@@ -37,6 +37,10 @@
   ],
   [
     "GET",
+    "/aprender/guias"
+  ],
+  [
+    "GET",
     "/asientos-recurrentes"
   ],
   [

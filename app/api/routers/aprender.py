@@ -8,8 +8,8 @@ from app.models import (
     TareaGrupoDB,
     UsuarioDB,
 )
-from app.schemas import AsientoCorreccionIn
-from app.services import _evaluar_variante, _iso
+from app.schemas import AsientoCorreccionIn, GuiaAsientoOut
+from app.services import _evaluar_variante, _iso, obtener_guias
 from app.api.deps import get_usuario_opcional
 from app.db import get_session
 from app.core import clock
@@ -21,7 +21,7 @@ from fastapi import status
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 from sqlalchemy.orm import selectinload
-from typing import Optional
+from typing import List, Optional
 import itertools
 
 router = APIRouter()
@@ -69,6 +69,22 @@ def _puede_ver_ejercicio(
         )
     )
     return session.scalar(stmt_grupo_profesor) is not None
+
+
+@router.get(
+    "/aprender/guias",
+    response_model=List[GuiaAsientoOut],
+    summary="Listar las guías prácticas de cómo hacer cada asiento (PGC)",
+)
+def listar_guias():
+    """Guías de lectura: explican el Debe | Haber de cada operación con un ejemplo.
+
+    Ruta de sólo lectura alimentada por ``data/guias_asientos.json``. El JSON se
+    carga y se valida contra los schemas de ``app.schemas.guias`` en cada
+    petición (con caché invalidada por ``mtime``), de modo que una guía
+    corrupta falla con un error explícito en vez de servir datos a medias.
+    """
+    return obtener_guias()
 
 
 @router.get("/ejercicios", summary="Listar ejercicios disponibles (sin soluciones ni explicación)")

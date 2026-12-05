@@ -19,6 +19,12 @@ from app.services.facturas import (
     _validar_fecha_factura,
     _validar_y_resolver_factura,
 )
+from app.services.guias import (
+    cargar_guias,
+    limpiar_cache_guias,
+    obtener_guias,
+    ruta_guias_por_defecto,
+)
 from app.services.hojas import (
     MENSAJES,
     _alta_hoja,
@@ -66,6 +72,10 @@ __all__ = [
     "_calcular_cuadro_amortizacion",
     "_serializar_activo",
     "cargar_ejercicios",
+    "cargar_guias",
+    "obtener_guias",
+    "ruta_guias_por_defecto",
+    "limpiar_cache_guias",
     "_evaluar_variante",
     "_registrar_actividad",
     "_exigir_rol_empresa",

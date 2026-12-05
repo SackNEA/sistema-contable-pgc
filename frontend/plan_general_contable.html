@@ -2695,6 +2695,9 @@
               <button id="apr-btn-modo-examen" onclick="profesorCambiarVista('examen')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
                 <i class="fa-solid fa-file-pen"></i> Examen
               </button>
+              <button id="apr-btn-modo-guias" onclick="profesorCambiarVista('guias')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+                <i class="fa-solid fa-compass"></i> Guías
+              </button>
               <!-- PROFESOR-MODO-BOTONES-INICIO -->
               <button id="apr-btn-modo-grupos" onclick="profesorCambiarVista('grupos')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
                 <i class="fa-solid fa-users"></i> Mis Grupos
@@ -2743,6 +2746,46 @@
 
         <!-- Contenedor Dinámico de Tarjetas de Ejercicios -->
         <div id="apr-contenedor-ejercicios" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+
+      <!-- SUBVISTA E: GUÍAS / RESÚMENES PRÁCTICOS -->
+      <div id="apr-vista-guias" class="hidden space-y-6">
+        <!-- Cabecera de la sección -->
+        <div class="bg-white dark:bg-slate-900 p-4 md:p-5 rounded-2xl shadow-sm border border-slate-200/80 dark:border-slate-800 flex flex-wrap justify-between items-center gap-4">
+          <div>
+            <h2 class="text-lg font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
+              <i class="fa-solid fa-compass text-indigo-500 text-xl"></i>
+              <span>Guías / Resúmenes prácticos</span>
+            </h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Cómo se hace cada asiento del PGC: qué cuentas van en el Debe y en el Haber, el cálculo paso a paso y los errores típicos de examen.</p>
+          </div>
+          <button type="button" onclick="profesorCambiarVista('practica')" class="bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 border border-slate-300 dark:border-slate-700 active:scale-95">
+            <i class="fa-solid fa-arrow-left"></i> Volver a ejercicios
+          </button>
+        </div>
+
+        <!-- Buscador y filtro por tema -->
+        <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl shadow-sm border border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center gap-3">
+          <div class="relative flex-1 min-w-[220px]">
+            <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none"></i>
+            <input type="search" id="apr-guias-buscar" oninput="aprGuiasBuscar(this.value)" placeholder="Buscar guía, cuenta o concepto (472, IVA, nómina...)" class="w-full pl-8 pr-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl text-xs text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          </div>
+          <div class="flex items-center gap-2">
+            <label for="apr-guias-filtro-tema" class="text-xs font-bold text-slate-600 dark:text-slate-300">Tema:</label>
+            <select id="apr-guias-filtro-tema" onchange="aprGuiasCambiarTema(this.value)" class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-bold text-indigo-600 dark:text-indigo-400 focus:outline-none">
+              <option value="todos">Todos los temas</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Aviso de carga o error -->
+        <div id="apr-guias-estado" class="hidden"></div>
+
+        <!-- Rejilla de guías -->
+        <div id="apr-guias-tarjetas" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+        <!-- Detalle de la guía abierta -->
+        <div id="apr-guias-detalle" class="hidden space-y-6"></div>
       </div>
 
       <!-- SUBVISTA B: EDITOR Y RESOLUCIÓN DEL EJERCICIO -->
@@ -9858,7 +9901,7 @@ let profesorSolucionLineas = { debe: [{ cuenta: '600', monto: '' }], haber: [{ c
 
 function profesorCambiarVista(vista) {
   window.profesorModoActual = vista;
-  const vistas = ['apr-vista-lista', 'apr-vista-ejercicio', 'apr-vista-grupos', 'apr-vista-profesor'];
+  const vistas = ['apr-vista-lista', 'apr-vista-ejercicio', 'apr-vista-grupos', 'apr-vista-profesor', 'apr-vista-guias'];
   vistas.forEach(id => {
     const el = document.getElementById(id);
     if (el) el.classList.add('hidden');
@@ -9868,6 +9911,7 @@ function profesorCambiarVista(vista) {
   const btnExamen = document.getElementById('apr-btn-modo-examen');
   const btnGrupos = document.getElementById('apr-btn-modo-grupos');
   const btnProfesor = document.getElementById('apr-btn-modo-profesor');
+  const btnGuias = document.getElementById('apr-btn-modo-guias');
 
   const inactivoClase = "px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white";
   const activoClase = "px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 bg-indigo-600 text-white shadow";
@@ -9876,6 +9920,7 @@ function profesorCambiarVista(vista) {
   if (btnExamen) btnExamen.className = (vista === 'examen') ? activoClase : inactivoClase;
   if (btnGrupos) btnGrupos.className = (vista === 'grupos') ? activoClase : inactivoClase;
   if (btnProfesor) btnProfesor.className = (vista === 'profesor') ? activoClase : inactivoClase;
+  if (btnGuias) btnGuias.className = (vista === 'guias') ? activoClase : inactivoClase;
 
   if (vista === 'practica' || vista === 'examen') {
     const elLista = document.getElementById('apr-vista-lista');
@@ -9890,8 +9935,377 @@ function profesorCambiarVista(vista) {
     if (elP) elP.classList.remove('hidden');
     profesorCargarGrupos();
     profesorRenderizarLineasSolucion();
+  } else if (vista === 'guias') {
+    const elGuias = document.getElementById('apr-vista-guias');
+    if (elGuias) elGuias.classList.remove('hidden');
+    if (typeof aprGuiasCargar === 'function') aprGuiasCargar(false);
   }
 }
+
+// ===== GUÍAS / RESÚMENES PRÁCTICOS (nuevo bloque) =====
+// Contenido de sólo lectura servido por GET /aprender/guias. No toca ningún
+// id ni función existente del módulo Aprender.
+const guiasPgc = {
+  lista: [],
+  cargadas: false,
+  cargando: false,
+  error: null,
+  busqueda: '',
+  filtroTema: 'todos',
+  abiertaId: null
+};
+
+function aprGuiasEuros(monto) {
+  // Formato español ("2.100,00 €") sin depender de los datos de idioma del
+  // navegador: el separador de millares es el punto y el decimal la coma.
+  const n = Number(monto) || 0;
+  const negativo = n < 0;
+  const centimos = Math.round(Math.abs(n) * 100);
+  const enteros = Math.floor(centimos / 100);
+  const resto = centimos % 100;
+  const miles = String(enteros).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  return `${negativo ? '-' : ''}${miles},${String(resto).padStart(2, '0')} €`;
+}
+
+async function aprGuiasCargar(forzar) {
+  if (guiasPgc.cargando) return;
+  if (guiasPgc.cargadas && !forzar) return;
+  guiasPgc.cargando = true;
+  guiasPgc.error = null;
+  aprGuiasRenderEstado();
+
+  const res = await peticionApi(`${API_URL}/aprender/guias`);
+
+  guiasPgc.cargando = false;
+
+  if (res.estado === 'ok' && Array.isArray(res.data)) {
+    guiasPgc.lista = res.data;
+    guiasPgc.cargadas = true;
+    guiasPgc.error = null;
+    aprGuiasActualizarFiltroTemas();
+    aprGuiasRender();
+  } else if (res.estado === 'red') {
+    guiasPgc.error = 'red';
+    aprGuiasRenderEstado();
+  } else {
+    guiasPgc.error = 'rechazada';
+    aprGuiasRenderEstado();
+  }
+}
+
+function aprGuiasActualizarFiltroTemas() {
+  const select = document.getElementById('apr-guias-filtro-tema');
+  if (!select) return;
+
+  const temas = [...new Set(guiasPgc.lista.map(g => g.tema).filter(Boolean))].sort();
+  const actual = guiasPgc.filtroTema;
+
+  let html = '<option value="todos">Todos los temas</option>';
+  temas.forEach(t => {
+    html += `<option value="${esc(t)}"${actual === t ? ' selected' : ''}>${esc(t)}</option>`;
+  });
+  select.innerHTML = html;
+}
+
+function aprGuiasBuscar(texto) {
+  guiasPgc.busqueda = String(texto || '').trim().toLowerCase();
+  aprGuiasRender();
+}
+
+function aprGuiasCambiarTema(tema) {
+  guiasPgc.filtroTema = String(tema || 'todos');
+  aprGuiasRender();
+}
+
+function aprGuiasCoincide(guia, texto) {
+  const busqueda = String(texto || '').trim().toLowerCase();
+  if (!busqueda) return true;
+  const cuentas = [...(guia.esquema_debe || []), ...(guia.esquema_haber || [])].map(l => l.cuenta).join(' ');
+  const pasos = (guia.ejemplo && Array.isArray(guia.ejemplo.calculos)) ? guia.ejemplo.calculos.join(' ') : '';
+  const errores = Array.isArray(guia.errores_frecuentes) ? guia.errores_frecuentes.join(' ') : '';
+  const enunciado = (guia.ejemplo && guia.ejemplo.enunciado) ? guia.ejemplo.enunciado : '';
+  const textoCompleto = [
+    guia.titulo, guia.tema, guia.resumen, guia.cuando_se_usa,
+    cuentas, pasos, errores, enunciado
+  ].join(' ').toLowerCase();
+  return textoCompleto.includes(busqueda);
+}
+
+function aprGuiasFiltradas() {
+  return guiasPgc.lista.filter(g => {
+    if (guiasPgc.filtroTema !== 'todos' && g.tema !== guiasPgc.filtroTema) return false;
+    return aprGuiasCoincide(g, guiasPgc.busqueda);
+  });
+}
+
+function aprGuiasRenderEstado() {
+  const estado = document.getElementById('apr-guias-estado');
+  if (!estado) return;
+
+  if (guiasPgc.cargando) {
+    estado.className = 'bg-white dark:bg-slate-900 p-8 rounded-2xl shadow-sm border border-slate-200/80 dark:border-slate-800 text-center';
+    estado.innerHTML = `
+      <i class="fa-solid fa-spinner fa-spin text-2xl mb-2 text-indigo-500"></i>
+      <p class="text-xs font-semibold text-slate-600 dark:text-slate-300">Cargando guías prácticas...</p>
+    `;
+    return;
+  }
+
+  if (guiasPgc.error) {
+    const esRed = guiasPgc.error === 'red';
+    const borde = esRed ? 'border-amber-200 dark:border-amber-900/60' : 'border-rose-200 dark:border-rose-900/60';
+    const icono = esRed ? 'fa-wifi text-amber-500' : 'fa-circle-exclamation text-rose-500';
+    const titulo = esRed ? 'Sin conexión con el servidor' : 'No se pudieron cargar las guías';
+    const texto = esRed
+      ? 'Las guías prácticas necesitan conexión con el servidor.'
+      : 'Hubo un problema al consultar el catálogo de guías.';
+    estado.className = `bg-white dark:bg-slate-900 p-8 rounded-2xl shadow-sm border ${borde} text-center space-y-3`;
+    estado.innerHTML = `
+      <i class="fa-solid ${icono} text-3xl mb-1"></i>
+      <h3 class="text-sm font-bold text-slate-800 dark:text-slate-100">${titulo}</h3>
+      <p class="text-xs text-slate-500 dark:text-slate-400">${texto}</p>
+      <button type="button" onclick="aprGuiasCargar(true)" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-xl text-xs font-bold transition active:scale-95 shadow-sm">
+        <i class="fa-solid fa-rotate-right mr-1"></i> Reintentar
+      </button>
+    `;
+    return;
+  }
+
+  estado.className = 'hidden';
+  estado.innerHTML = '';
+}
+
+function aprGuiasRender() {
+  const tarjetas = document.getElementById('apr-guias-tarjetas');
+  if (!tarjetas) return;
+
+  const filtradas = aprGuiasFiltradas();
+
+  // Si la guía abierta deja de estar visible (búsqueda o filtro), se cierra.
+  if (guiasPgc.abiertaId !== null && !filtradas.some(g => Number(g.id) === guiasPgc.abiertaId)) {
+    aprGuiasCerrar();
+  }
+
+  aprGuiasRenderEstado();
+
+  if (filtradas.length === 0) {
+    tarjetas.innerHTML = `
+      <div class="col-span-full py-16 text-center text-slate-400">
+        <i class="fa-solid fa-book-open text-3xl mb-2 text-slate-300 dark:text-slate-600"></i>
+        <p class="text-sm font-semibold">No hay guías que coincidan con la búsqueda.</p>
+      </div>
+    `;
+    return;
+  }
+
+  tarjetas.innerHTML = filtradas.map(g => `
+    <button type="button" onclick="aprGuiasAbrir(${Number(g.id)})" class="text-left bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/90 dark:border-slate-800 shadow-sm hover:border-indigo-400 dark:hover:border-indigo-600 hover:shadow-md transition-all cursor-pointer flex flex-col justify-between space-y-4 group">
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/50 px-2.5 py-0.5 rounded-lg border border-indigo-100 dark:border-indigo-900/40">${esc(g.tema)}</span>
+          <span class="text-[11px] font-semibold text-slate-400">Guía ${Number(g.id)}</span>
+        </div>
+        <h3 class="font-bold text-sm text-slate-800 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">${esc(g.titulo)}</h3>
+        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed line-clamp-3">${esc(g.resumen)}</p>
+      </div>
+      <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-slate-800/80">
+        <span class="text-[11px] font-semibold text-slate-400 font-mono-code truncate">${esc((g.esquema_debe || []).map(l => l.cuenta).join(' · '))} | ${esc((g.esquema_haber || []).map(l => l.cuenta).join(' · '))}</span>
+        <span class="text-xs text-indigo-600 dark:text-indigo-400 font-bold flex items-center gap-1 shrink-0 group-hover:translate-x-1 transition-transform">Ver guía <i class="fa-solid fa-chevron-right text-[10px]"></i></span>
+      </div>
+    </button>
+  `).join('');
+}
+
+function aprGuiasAbrir(id) {
+  const guia = guiasPgc.lista.find(g => Number(g.id) === Number(id));
+  if (!guia) return;
+  guiasPgc.abiertaId = Number(id);
+  aprGuiasRenderDetalle(guia);
+}
+
+function aprGuiasCerrar() {
+  guiasPgc.abiertaId = null;
+  const detalle = document.getElementById('apr-guias-detalle');
+  if (detalle) {
+    detalle.className = 'hidden space-y-6';
+    detalle.innerHTML = '';
+  }
+  const tarjetas = document.getElementById('apr-guias-tarjetas');
+  if (tarjetas) tarjetas.classList.remove('hidden');
+}
+
+function aprGuiasRenderDetalle(guia) {
+  const detalle = document.getElementById('apr-guias-detalle');
+  if (!detalle) return;
+
+  const tarjetas = document.getElementById('apr-guias-tarjetas');
+  if (tarjetas) tarjetas.classList.add('hidden');
+
+  const asiento = (guia.ejemplo && guia.ejemplo.asiento) ? guia.ejemplo.asiento : { debe: [], haber: [] };
+  const lineasDebe = Array.isArray(asiento.debe) ? asiento.debe : [];
+  const lineasHaber = Array.isArray(asiento.haber) ? asiento.haber : [];
+  const totalDebe = lineasDebe.reduce((acc, l) => acc + (Number(l.monto) || 0), 0);
+  const totalHaber = lineasHaber.reduce((acc, l) => acc + (Number(l.monto) || 0), 0);
+  const pasos = (guia.ejemplo && Array.isArray(guia.ejemplo.calculos)) ? guia.ejemplo.calculos : [];
+  const errores = Array.isArray(guia.errores_frecuentes) ? guia.errores_frecuentes : [];
+
+  const bloqueCuentas = (lineas) => lineas.map(l => `
+    <div class="space-y-1">
+      <p class="text-xs font-bold font-mono-code text-slate-800 dark:text-slate-100">${esc(l.cuenta)} · ${esc(l.nombre)}</p>
+      <p class="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">${esc(l.explicacion)}</p>
+    </div>
+  `).join('');
+
+  const filasAsiento = (lineas) => lineas.map(l => `
+    <tr>
+      <td class="px-3 py-2 font-mono-code font-bold text-slate-800 dark:text-slate-100">${esc(l.cuenta)}</td>
+      <td class="px-3 py-2 text-right font-mono-code text-slate-700 dark:text-slate-300">${aprGuiasEuros(l.monto)}</td>
+    </tr>
+  `).join('');
+
+  detalle.className = 'space-y-6';
+  detalle.innerHTML = `
+    <!-- Cabecera de la guía -->
+    <div class="bg-white dark:bg-slate-900 p-4 md:p-6 rounded-2xl shadow-sm border border-slate-200/80 dark:border-slate-800 space-y-4">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div class="space-y-2">
+          <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/50 px-2.5 py-0.5 rounded-lg border border-indigo-100 dark:border-indigo-900/40">${esc(guia.tema)}</span>
+          <h3 class="text-base sm:text-lg font-bold text-slate-800 dark:text-slate-100">${esc(guia.titulo)}</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed max-w-3xl">${esc(guia.resumen)}</p>
+        </div>
+        <button type="button" onclick="aprGuiasCerrar()" class="bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 border border-slate-300 dark:border-slate-700 active:scale-95 shrink-0">
+          <i class="fa-solid fa-arrow-left"></i> Volver a las guías
+        </button>
+      </div>
+
+      <!-- Cuándo se usa -->
+      <div class="bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900/50 rounded-xl p-4">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300 mb-1.5 flex items-center gap-1.5">
+          <i class="fa-solid fa-circle-question"></i> ¿Cuándo se usa este asiento?
+        </p>
+        <p class="text-xs text-indigo-900 dark:text-indigo-100 leading-relaxed">${esc(guia.cuando_se_usa)}</p>
+      </div>
+    </div>
+
+    <!-- Esquema Debe | Haber -->
+    <div class="bg-white dark:bg-slate-900 p-4 md:p-6 rounded-2xl shadow-sm border border-slate-200/80 dark:border-slate-800 space-y-4">
+      <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 pb-2 border-b border-slate-100 dark:border-slate-800">Esquema del asiento</h4>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="rounded-xl border border-emerald-200 dark:border-emerald-900/60 bg-emerald-50 dark:bg-emerald-950/30 p-4 space-y-3">
+          <p class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 flex items-center gap-1.5">
+            <i class="fa-solid fa-arrow-right-to-bracket"></i> Debe
+          </p>
+          ${bloqueCuentas(guia.esquema_debe || [])}
+        </div>
+        <div class="rounded-xl border border-indigo-200 dark:border-indigo-900/60 bg-indigo-50 dark:bg-indigo-950/30 p-4 space-y-3">
+          <p class="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300 flex items-center gap-1.5">
+            <i class="fa-solid fa-arrow-left-to-bracket"></i> Haber
+          </p>
+          ${bloqueCuentas(guia.esquema_haber || [])}
+        </div>
+      </div>
+    </div>
+
+    <!-- Ejemplo paso a paso -->
+    <div class="bg-white dark:bg-slate-900 p-4 md:p-6 rounded-2xl shadow-sm border border-slate-200/80 dark:border-slate-800 space-y-4">
+      <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 pb-2 border-b border-slate-100 dark:border-slate-800 flex items-center gap-1.5">
+        <i class="fa-solid fa-calculator text-indigo-500"></i> Ejemplo resuelto paso a paso
+      </h4>
+      <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">${esc(guia.ejemplo && guia.ejemplo.enunciado ? guia.ejemplo.enunciado : '')}</p>
+      <ol class="space-y-2">
+        ${pasos.map((p, i) => `
+          <li class="flex gap-3 items-start bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2.5">
+            <span class="shrink-0 w-5 h-5 rounded-full bg-indigo-600 text-white text-[10px] font-bold flex items-center justify-center mt-0.5">${i + 1}</span>
+            <span class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">${esc(p)}</span>
+          </li>
+        `).join('')}
+      </ol>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="rounded-xl border border-emerald-200 dark:border-emerald-900/60 bg-emerald-50 dark:bg-emerald-950/30 overflow-hidden">
+          <div class="px-3 py-2 bg-emerald-100 dark:bg-emerald-950/60 border-b border-emerald-200 dark:border-emerald-900/60 flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-200">Debe</span>
+            <span class="text-[11px] font-bold font-mono-code text-emerald-800 dark:text-emerald-200">${aprGuiasEuros(totalDebe)}</span>
+          </div>
+          <table class="w-full text-xs">
+            <tbody class="divide-y divide-emerald-200/70 dark:divide-emerald-900/50">${filasAsiento(lineasDebe)}</tbody>
+          </table>
+        </div>
+        <div class="rounded-xl border border-indigo-200 dark:border-indigo-900/60 bg-indigo-50 dark:bg-indigo-950/30 overflow-hidden">
+          <div class="px-3 py-2 bg-indigo-100 dark:bg-indigo-950/60 border-b border-indigo-200 dark:border-indigo-900/60 flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-800 dark:text-indigo-200">Haber</span>
+            <span class="text-[11px] font-bold font-mono-code text-indigo-800 dark:text-indigo-200">${aprGuiasEuros(totalHaber)}</span>
+          </div>
+          <table class="w-full text-xs">
+            <tbody class="divide-y divide-indigo-200/70 dark:divide-indigo-900/50">${filasAsiento(lineasHaber)}</tbody>
+          </table>
+        </div>
+      </div>
+      <p class="text-[11px] text-slate-500 dark:text-slate-400 font-semibold flex items-center gap-1.5">
+        <i class="fa-solid fa-circle-check text-emerald-500"></i> El asiento cuadra: Debe ${aprGuiasEuros(totalDebe)} = Haber ${aprGuiasEuros(totalHaber)}.
+      </p>
+    </div>
+
+    <!-- Errores frecuentes de examen -->
+    <div class="bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/60 p-4 md:p-5 rounded-2xl space-y-3">
+      <h4 class="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-200 flex items-center gap-1.5">
+        <i class="fa-solid fa-triangle-exclamation text-amber-500"></i> Errores frecuentes de examen
+      </h4>
+      <ul class="space-y-2">
+        ${errores.map(e => `
+          <li class="flex gap-2.5 items-start text-xs text-amber-900 dark:text-amber-100 leading-relaxed">
+            <i class="fa-solid fa-circle-xmark text-amber-500 mt-0.5 text-[10px]"></i>
+            <span>${esc(e)}</span>
+          </li>
+        `).join('')}
+      </ul>
+    </div>
+
+    <!-- Llamada a la práctica -->
+    <div class="bg-white dark:bg-slate-900 p-4 md:p-5 rounded-2xl shadow-sm border border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+      <p class="text-xs text-slate-600 dark:text-slate-300">¿Ya lo tienes claro? Practica los ejercicios del mismo tema y comprueba que lo sabes hacer.</p>
+      <button type="button" onclick="aprGuiasPracticar(${Number(guia.id)})" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 shadow-sm active:scale-95">
+        Practicar ejercicios de este tema <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </div>
+  `;
+
+  const vista = document.getElementById('apr-vista-guias');
+  if (vista && typeof vista.scrollIntoView === 'function') {
+    vista.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
+function aprGuiasSeleccionarTemaEnFiltro(tema) {
+  const select = document.getElementById('apr-filtro-tema');
+  if (!select) return;
+  const existe = Array.from(select.options).some(o => o.value === tema);
+  if (!existe) {
+    const opcion = document.createElement('option');
+    opcion.value = tema;
+    opcion.textContent = tema;
+    select.appendChild(opcion);
+  }
+  select.value = tema;
+}
+
+function aprGuiasPracticar(id) {
+  const guia = guiasPgc.lista.find(g => Number(g.id) === Number(id));
+  const tema = guia ? String(guia.filtro_tema || '').trim() : '';
+
+  if (tema) {
+    aprender.filtroTema = tema;
+    aprGuiasSeleccionarTemaEnFiltro(tema);
+  }
+
+  aprGuiasCerrar();
+  profesorCambiarVista('practica');
+
+  if (!aprender.cargadoUnaVez && typeof aprCargarLista === 'function') {
+    aprCargarLista(true);
+  }
+}
+// ===== GUÍAS / RESÚMENES PRÁCTICOS (fin) =====
 
 function profesorAbrirDesdeMenu() {
   const menu = document.getElementById('auth-menu-usuario');
@@ -10508,6 +10922,9 @@ async function profesorPublicarEjercicio() {
     function aprRenderizarLista() {
       document.getElementById('apr-vista-lista').classList.remove('hidden');
       document.getElementById('apr-vista-ejercicio').classList.add('hidden');
+      // La vista de Guías es una sub-pestaña aparte: nunca coexiste con la lista.
+      const elGuias = document.getElementById('apr-vista-guias');
+      if (elGuias) elGuias.classList.add('hidden');
 
       // Botones modo práctica/examen
       const btnPrac = document.getElementById('apr-btn-modo-practica');
@@ -10622,6 +11039,8 @@ async function profesorPublicarEjercicio() {
 
       document.getElementById('apr-vista-lista').classList.add('hidden');
       document.getElementById('apr-vista-ejercicio').classList.remove('hidden');
+      const elGuiasEjercicio = document.getElementById('apr-vista-guias');
+      if (elGuiasEjercicio) elGuiasEjercicio.classList.add('hidden');
 
       // Limpieza del borrador anterior
       aprender.lineasDebe = [{ cuenta: '', monto: 0 }];

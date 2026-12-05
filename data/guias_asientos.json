@@ -1,0 +1,663 @@
+[
+  {
+    "id": 1,
+    "tema": "Compras",
+    "titulo": "Compra de mercaderías: contado, crédito y portes",
+    "resumen": "La compra de mercaderías se contabiliza por su precio de compra en la 600, separando el IVA soportado en la 472. La diferencia entre contado y crédito está sólo en la cuenta del pasivo (572 o 400) y en el momento del pago. Los portes de transporte cambian el tratamiento según cómo estén facturados.",
+    "cuando_se_usa": "Cuando la empresa adquiere mercaderías para revenderlas, tanto si las paga al contado, por banco o a crédito. También sirve de modelo para los gastos por naturaleza (600, 601, 602) y para los servicios facturados por terceros.",
+    "esquema_debe": [
+      {
+        "cuenta": "600",
+        "nombre": "Compras de mercaderías",
+        "explicacion": "Precio de compra de las mercaderías, SIN IVA. Si los portes van incluidos en la factura y no se discriminan, forman parte del valor de la mercadería y se cargan también aquí (y NO en la 624)."
+      },
+      {
+        "cuenta": "472",
+        "nombre": "Hacienda Pública, IVA soportado",
+        "explicacion": "IVA que la empresa soporta en la compra: 21 % tipo general, 10 % en alimentos básicos y 4 % en libros, revistas y material escolar. Es un activo: se compensa en la liquidación trimestral (modelo 303)."
+      },
+      {
+        "cuenta": "624",
+        "nombre": "Transportes",
+        "explicacion": "Sólo cuando el transporte es un servicio facturado aparte por un transportista (con su propio IVA). Si los portes van dentro de la factura de compra sin discriminar, se van a la 600."
+      }
+    ],
+    "esquema_haber": [
+      {
+        "cuenta": "400",
+        "nombre": "Proveedores",
+        "explicacion": "Compra A CRÉDITO: la deuda con el proveedor se reconoce en el pasivo corriente hasta su vencimiento."
+      },
+      {
+        "cuenta": "572",
+        "nombre": "Bancos e instituciones de crédito c/c vista, euros",
+        "explicacion": "Compra AL CONTADO o pagada por banco: sale dinero de la cuenta bancaria. Si se paga con efectivo sería la 570 (Caja)."
+      }
+    ],
+    "ejemplo": {
+      "enunciado": "El 5 de marzo la empresa compra 200 unidades de mercaderías a 10,00 € cada una. El proveedor factura los portes por 100,00 € dentro de la misma factura, que incluye un 21 % de IVA. La compra es a crédito.",
+      "calculos": [
+        "Paso 1 · Precio de las mercaderías: 200 uds. x 10,00 € = 2.000,00 € (cuenta 600).",
+        "Paso 2 · Portes incluidos en la factura sin discriminar: 100,00 €. Forman parte del valor de compra de la mercadería, así que también van a la 600.",
+        "Paso 3 · Base imponible del IVA: 2.000,00 + 100,00 = 2.100,00 €.",
+        "Paso 4 · IVA soportado 21 %: 2.100,00 x 0,21 = 441,00 € (cuenta 472).",
+        "Paso 5 · Total de la factura: 2.100,00 + 441,00 = 2.541,00 € (cuenta 400, compra a crédito)."
+      ],
+      "asiento": {
+        "debe": [
+          { "cuenta": "600", "monto": 2100.0 },
+          { "cuenta": "472", "monto": 441.0 }
+        ],
+        "haber": [
+          { "cuenta": "400", "monto": 2541.0 }
+        ]
+      }
+    },
+    "errores_frecuentes": [
+      "Cargar los portes en la 624 cuando van incluidos en la factura de compra sin discriminar: en ese caso forman parte de la base imponible y van a la 600.",
+      "Calcular el IVA sobre el precio de la mercadería sin los portes: la base imponible incluye los portes facturados en la misma factura.",
+      "Olvidar la 472 y contabilizar sólo el gasto: el IVA soportado es un activo que se recupera en la liquidación trimestral.",
+      "Usar la 570 (Caja) cuando el enunciado dice que se paga por banco: en ese caso es la 572.",
+      "No distinguir el 21 % general del 10 % de los alimentos básicos ni del 4 % de los libros."
+    ],
+    "filtro_tema": "Compras"
+  },
+  {
+    "id": 2,
+    "tema": "Ventas",
+    "titulo": "Venta de mercaderías: contado, crédito e IVA (21 %, 10 % y 4 %)",
+    "resumen": "La venta se registra por el importe SIN IVA en la 700 y el IVA que se traslada al cliente en la 477. La diferencia entre contado y crédito está en la 572 (entra dinero) o en la 430 (queda pendiente de cobro).",
+    "cuando_se_usa": "Cuando la empresa vende mercaderías que forman parte de sus existencias, o prestaciones de servicios (entonces la cuenta de ingreso es la 705). Es el esquema inverso de la compra de mercaderías.",
+    "esquema_debe": [
+      {
+        "cuenta": "430",
+        "nombre": "Clientes",
+        "explicacion": "Venta A CRÉDITO: el importe pendiente de cobro, IVA incluido, se reconoce como activo corriente hasta que el cliente paga."
+      },
+      {
+        "cuenta": "572",
+        "nombre": "Bancos e instituciones de crédito c/c vista, euros",
+        "explicacion": "Venta AL CONTADO o cobrada por banco: entra dinero en la cuenta bancaria por el total de la factura, IVA incluido."
+      }
+    ],
+    "esquema_haber": [
+      {
+        "cuenta": "700",
+        "nombre": "Ventas de mercaderías",
+        "explicacion": "Precio de venta de las mercaderías, SIN IVA. En una venta de servicios se usaría la 705 (Prestaciones de servicios)."
+      },
+      {
+        "cuenta": "477",
+        "nombre": "Hacienda Pública, IVA repercutido",
+        "explicacion": "IVA que la empresa traslada al cliente: 21 % tipo general, 10 % en alimentos básicos y 4 % en libros, revistas y material escolar. Es un pasivo que se liquida en el modelo 303."
+      }
+    ],
+    "ejemplo": {
+      "enunciado": "El 20 de abril la empresa vende a un cliente 100 unidades de mercaderías por 15,00 € cada una, con un 21 % de IVA. La factura queda pendiente de cobro (venta a crédito).",
+      "calculos": [
+        "Paso 1 · Importe de la venta: 100 uds. x 15,00 € = 1.500,00 € (cuenta 700, sin IVA).",
+        "Paso 2 · IVA repercutido 21 %: 1.500,00 x 0,21 = 315,00 € (cuenta 477).",
+        "Paso 3 · Total facturado y pendiente de cobro: 1.500,00 + 315,00 = 1.815,00 € (cuenta 430)."
+      ],
+      "asiento": {
+        "debe": [
+          { "cuenta": "430", "monto": 1815.0 }
+        ],
+        "haber": [
+          { "cuenta": "700", "monto": 1500.0 },
+          { "cuenta": "477", "monto": 315.0 }
+        ]
+      }
+    },
+    "errores_frecuentes": [
+      "Colocar el total con IVA en la 700: la venta se registra por el importe sin IVA y el IVA va a la 477.",
+      "Cobrar la factura sin tener en cuenta el IVA: al cobrar entran 1.815,00 €, pero sólo 1.500,00 € son venta y 315,00 € es IVA repercutido que hay que entregar a Hacienda.",
+      "Confundir el 10 % con el 21 %: el 10 % es para alimentos básicos y el 4 % para libros, revistas y material escolar; el resto va al 21 %.",
+      "Usar la 700 en una venta de servicios: ahí sería la 705 (Prestaciones de servicios).",
+      "Olvidar el IVA en una venta intracomunitaria o internacional, donde el IVA se autoliquida con el modelo 303."
+    ],
+    "filtro_tema": "Ventas"
+  },
+  {
+    "id": 3,
+    "tema": "Cobros y pagos",
+    "titulo": "Cobros, pagos y efectos comerciales (430/400/431/401/572)",
+    "resumen": "Cobrar es cambiar una deuda con el cliente (430) por dinero en el banco (572); pagar es cambiar una deuda con el proveedor (400) por salida de dinero. Cuando el cliente o el proveedor formaliza un efecto comercial, la deuda no se extingue: se traspasa a la 431 o a la 401.",
+    "cuando_se_usa": "Al cobrar y pagar facturas emitidas o recibidas, y cuando intervienen letras de cambio, pagarés o cheques formalizados como forma de pago aplazado.",
+    "esquema_debe": [
+      {
+        "cuenta": "572",
+        "nombre": "Bancos e instituciones de crédito c/c vista, euros",
+        "explicacion": "Entrada de dinero: cobro de facturas o vencimiento y cobro de efectos comerciales."
+      },
+      {
+        "cuenta": "400",
+        "nombre": "Proveedores",
+        "explicacion": "Pago de facturas: se debita la cuenta de pasivo del proveedor para cancelar la deuda."
+      },
+      {
+        "cuenta": "431",
+        "nombre": "Clientes, efectos comerciales a cobrar",
+        "explicacion": "Se debita cuando el cliente formaliza un efecto comercial (letra, pagaré o cheque) y la deuda sale de la 430."
+      }
+    ],
+    "esquema_haber": [
+      {
+        "cuenta": "430",
+        "nombre": "Clientes",
+        "explicacion": "Se abona al cobrarle al cliente: se cancela su cuenta corriente."
+      },
+      {
+        "cuenta": "477",
+        "nombre": "Hacienda Pública, IVA repercutido",
+        "explicacion": "Si el cobro incluye IVA, la parte de IVA sale de la 477, porque ya se devengó cuando se emitió la factura."
+      },
+      {
+        "cuenta": "401",
+        "nombre": "Proveedores, efectos comerciales a pagar",
+        "explicacion": "Se abona cuando nosotros emitimos un efecto comercial: la deuda con el proveedor pasa de la 400 a la 401."
+      }
+    ],
+    "ejemplo": {
+      "enunciado": "El 15 de junio la empresa compra mercaderías por 1.000,00 € más un 21 % de IVA a crédito (factura de 1.210,00 €). El 30 de junio el proveedor acepta un efecto comercial por 1.210,00 €, por lo que la deuda deja de ser corriente.",
+      "calculos": [
+        "Paso 1 · Factura de compra: 1.000,00 € de mercaderías + 210,00 € de IVA soportado = 1.210,00 € de deuda en la 400.",
+        "Paso 2 · Al aceptar el proveedor el efecto comercial, la deuda NO se extingue: se traspasa de la 400 a la 401.",
+        "Paso 3 · Asiento de traspaso: 400 (Proveedores) 1.210,00 a 401 (Proveedores, efectos comerciales a pagar) 1.210,00.",
+        "Paso 4 · Cuando el efecto venzca y se pague: 401 a 572 por 1.210,00 €."
+      ],
+      "asiento": {
+        "debe": [
+          { "cuenta": "400", "monto": 1210.0 }
+        ],
+        "haber": [
+          { "cuenta": "401", "monto": 1210.0 }
+        ]
+      }
+    },
+    "errores_frecuentes": [
+      "Extinguir la deuda con el banco cuando el cliente o el proveedor sólo formaliza un efecto: la deuda no se paga hasta el vencimiento.",
+      "Olvidarse de la 472 (IVA soportado) al formalizar el efecto: la factura completa es 1.210,00 €, no 1.000,00 €.",
+      "Usar la 401 en lugar de la 411: la 401 es para proveedores (deudas con nosotros); la 411 es para acreedores por servicios.",
+      "Cobrar con retención de IVA: entonces el banco no recibe todo el importe de la factura y hay que minorar la 477.",
+      "Distinguir 431 (efectos a cobrar) de 432 (operaciones de factoring)."
+    ],
+    "filtro_tema": "Cobros y pagos"
+  },
+  {
+    "id": 4,
+    "tema": "Devoluciones y descuentos",
+    "titulo": "Devoluciones y descuentos en compras y ventas (606/608/706/708)",
+    "resumen": "Una devolución es la operación INVERSA de la compra o de la venta: en compras se usa la 608 y en ventas la 708. Un descuento por pronto pago reduce el gasto o el ingreso: en compras la 606 y en ventas la 706. Los descuentos se DEBITAN porque minoran el gasto o el ingreso.",
+    "cuando_se_usa": "Cuando el proveedor devuelve mercaderías o concede un descuento (608/606 en compras), o cuando el cliente devuelve mercaderías o se le concede un descuento (708/706 en ventas).",
+    "esquema_debe": [
+      {
+        "cuenta": "400",
+        "nombre": "Proveedores",
+        "explicacion": "En una devolución de compras, la 400 se debita por el importe devuelto (IVA incluido si procede): se le debe dinero al proveedor."
+      },
+      {
+        "cuenta": "606",
+        "nombre": "Descuentos sobre compras por pronto pago",
+        "explicacion": "Descuento que el proveedor nos concede: reduce la compra, por eso se debita (minora el gasto)."
+      },
+      {
+        "cuenta": "708",
+        "nombre": "Devoluciones de ventas y operaciones similares",
+        "explicacion": "En una devolución de ventas, la 708 se debita por el importe devuelto (IVA incluido si procede): es la operación inversa de la venta."
+      },
+      {
+        "cuenta": "706",
+        "nombre": "Descuentos sobre ventas por pronto pago",
+        "explicacion": "Descuento que concedemos al cliente: reduce la venta, por eso se debita (minora el ingreso)."
+      },
+      {
+        "cuenta": "700",
+        "nombre": "Ventas de mercaderías",
+        "explicacion": "Se debita para corregir el ingreso cuando concedemos un descuento sobre ventas (706 a 700)."
+      }
+    ],
+    "esquema_haber": [
+      {
+        "cuenta": "608",
+        "nombre": "Devoluciones de compras y operaciones similares",
+        "explicacion": "En una devolución de compras, la 608 se abona: es la contrapartida de la 400 y minora el gasto de compra."
+      },
+      {
+        "cuenta": "472",
+        "nombre": "Hacienda Pública, IVA soportado",
+        "explicacion": "Si la devolución lleva IVA, se devuelve el IVA soportado de esa factura (o se corrige la 472)."
+      },
+      {
+        "cuenta": "600",
+        "nombre": "Compras de mercaderías",
+        "explicacion": "Se abona para corregir el gasto de compra cuando el proveedor concede un descuento sobre compras."
+      },
+      {
+        "cuenta": "430",
+        "nombre": "Clientes",
+        "explicacion": "En una devolución de ventas, la 430 se abona por el importe devuelto: se le debe dinero al cliente."
+      },
+      {
+        "cuenta": "477",
+        "nombre": "Hacienda Pública, IVA repercutido",
+        "explicacion": "Si la devolución lleva IVA, se corrige el IVA repercutido que se adeudó en la factura original."
+      }
+    ],
+    "ejemplo": {
+      "enunciado": "El 12 de mayo la empresa devuelve a su proveedor 10 unidades de mercaderías que le habían costado 50,00 € cada una. La factura de devolución incluye el 21 % de IVA y el proveedor acepta el ajuste en la cuenta corriente.",
+      "calculos": [
+        "Paso 1 · Valor de las mercaderías devueltas: 10 uds. x 50,00 € = 500,00 €.",
+        "Paso 2 · IVA de la devolución: 500,00 x 0,21 = 105,00 €.",
+        "Paso 3 · Total a compensar en la cuenta del proveedor: 500,00 + 105,00 = 605,00 €.",
+        "Paso 4 · La devolución es la operación inversa de la compra: se debita la 400 y se abonan la 608 y la 472."
+      ],
+      "asiento": {
+        "debe": [
+          { "cuenta": "400", "monto": 605.0 }
+        ],
+        "haber": [
+          { "cuenta": "608", "monto": 500.0 },
+          { "cuenta": "472", "monto": 105.0 }
+        ]
+      }
+    },
+    "errores_frecuentes": [
+      "Usar la 606 (descuento sobre compras) en una devolución: la devolución va a la 608; la 606 es sólo para descuentos.",
+      "Devolver el IVA sin corregir la 472: si la factura original estaba en la 472, la devolución va también a la 472.",
+      "Olvidar el IVA en la devolución: el proveedor devuelve el 21 % del valor devuelto.",
+      "Abonar la 606 o la 706: los descuentos se DEBITAN, porque minoran el gasto o el ingreso.",
+      "Aplicar la 609 (rappels por compras) o la 709 (rappels sobre ventas) cuando lo que se concede es un descuento por pronto pago."
+    ],
+    "filtro_tema": "Compras"
+  },
+  {
+    "id": 5,
+    "tema": "IVA",
+    "titulo": "Liquidación periódica del IVA: 477 frente a 472 (4750 o 4700)",
+    "resumen": "Cada trimestre se cierra el IVA: la 477 (IVA repercutido, pasivo) y la 472 (IVA soportado, activo) se cancelan entre sí. La diferencia va a la 4750 (acreedora) si hay que INGRESAR dinero en Hacienda, o a la 4700 (deudora) si Hacienda nos devuelve el saldo.",
+    "cuando_se_usa": "Al final de cada trimestre (modelo 303) y al final del ejercicio (modelo 390). También para liquidar el IVA de las operaciones intracomunitarias.",
+    "esquema_debe": [
+      {
+        "cuenta": "477",
+        "nombre": "Hacienda Pública, IVA repercutido",
+        "explicacion": "Se debita el total de IVA repercutido en las ventas del trimestre (saldo de la cuenta), para dejar la cuenta a cero."
+      },
+      {
+        "cuenta": "4700",
+        "nombre": "Hacienda Pública, deudora por IVA",
+        "explicacion": "Sólo si el IVA SOPORTADO es mayor que el repercutido: Hacienda nos devuelve el saldo a compensar. En ese caso la cuenta es DEUDORA (4700), no acreedora."
+      }
+    ],
+    "esquema_haber": [
+      {
+        "cuenta": "472",
+        "nombre": "Hacienda Pública, IVA soportado",
+        "explicacion": "Se abona el total de IVA soportado en las compras del trimestre (saldo de la cuenta), para dejar la cuenta a cero."
+      },
+      {
+        "cuenta": "4750",
+        "nombre": "Hacienda Pública, acreedora por IVA",
+        "explicacion": "Sólo si el IVA REPERCUTIDO es mayor que el soportado: el saldo a ingresar en Hacienda. En ese caso la cuenta es ACREEDORA (4750), no deudora."
+      }
+    ],
+    "ejemplo": {
+      "enunciado": "Durante el primer trimestre la empresa ha soportado 3.150,00 € de IVA en sus compras y ha repercutido 4.200,00 € de IVA en sus ventas. Procede a liquidar el IVA del trimestre.",
+      "calculos": [
+        "Paso 1 · IVA soportado del trimestre: 3.150,00 € (saldo deudor de la 472).",
+        "Paso 2 · IVA repercutido del trimestre: 4.200,00 € (saldo acreedor de la 477).",
+        "Paso 3 · Diferencia: 4.200,00 − 3.150,00 = 1.050,00 € a ingresar en Hacienda.",
+        "Paso 4 · Como el resultado es a ingresar, se reconoce en la 4750 (acreedora). Si la diferencia fuese a favor de la empresa se usaría la 4700 (deudora)."
+      ],
+      "asiento": {
+        "debe": [
+          { "cuenta": "477", "monto": 4200.0 }
+        ],
+        "haber": [
+          { "cuenta": "472", "monto": 3150.0 },
+          { "cuenta": "4750", "monto": 1050.0 }
+        ]
+      }
+    },
+    "errores_frecuentes": [
+      "Usar la 4700 (deudora) cuando el resultado es a ingresar: en ese caso es la 4750 (acreedora).",
+      "Liquidar sólo la diferencia sin cerrar los saldos de la 472 y la 477: las dos cuentas deben quedar a cero.",
+      "Olvidar que en la liquidación también se regularizan otras cuentas (473, 4750 de retenciones...).",
+      "Confundir la 477 (IVA repercutido, pasivo) con la 472 (IVA soportado, activo): sus saldos naturales son opuestos.",
+      "Liquidar el IVA en el mes siguiente con las facturas del mes siguiente: la liquidación trimestral incluye todas las operaciones del trimestre."
+    ],
+    "filtro_tema": "Liquidación del IVA"
+  },
+  {
+    "id": 6,
+    "tema": "Inmovilizado",
+    "titulo": "Compra de inmovilizado material (21x, 472, 523/173)",
+    "resumen": "El inmovilizado se registra por su PRECIO DE ADQUISICIÓN en la cuenta del grupo 21 correspondiente (213 maquinaria, 216 mobiliario, 217 equipos para procesos de información, 218 elementos de transporte...). El IVA va a la 472 y la deuda al proveedor de inmovilizado: 523 a corto plazo o 173 a largo plazo.",
+    "cuando_se_usa": "Cuando la empresa adquiere un elemento de inmovilizado material: máquinas, mobiliario, vehículos, equipos informáticos o instalaciones. No se aplica a las mercaderías (eso es la 600).",
+    "esquema_debe": [
+      {
+        "cuenta": "213",
+        "nombre": "Maquinaria",
+        "explicacion": "Precio de adquisición de la máquina, SIN IVA. Los portes de instalación incluidos en la factura también forman parte del valor."
+      },
+      {
+        "cuenta": "216",
+        "nombre": "Mobiliario",
+        "explicacion": "Precio de adquisición del mobiliario, sin IVA. En el caso de un vehículo se usaría la 218 (Elementos de transporte)."
+      },
+      {
+        "cuenta": "217",
+        "nombre": "Equipos para procesos de información",
+        "explicacion": "Precio de adquisición de ordenadores, servidores y hardware, sin IVA."
+      },
+      {
+        "cuenta": "472",
+        "nombre": "Hacienda Pública, IVA soportado",
+        "explicacion": "IVA soportado de la compra de inmovilizado. Se recupera íntegramente en la liquidación trimestral (no se prorratea ni se considera gasto)."
+      }
+    ],
+    "esquema_haber": [
+      {
+        "cuenta": "523",
+        "nombre": "Proveedores de inmovilizado a corto plazo",
+        "explicacion": "Parte de la deuda con el proveedor de inmovilizado que vence dentro del ejercicio siguiente."
+      },
+      {
+        "cuenta": "173",
+        "nombre": "Proveedores de inmovilizado a largo plazo",
+        "explicacion": "Parte de la deuda que vence a más de un año. Si toda la deuda es a corto plazo, se va entera a la 523."
+      },
+      {
+        "cuenta": "572",
+        "nombre": "Bancos e instituciones de crédito c/c vista, euros",
+        "explicacion": "Si el inmovilizado se paga al contado o por banco."
+      }
+    ],
+    "ejemplo": {
+      "enunciado": "El 3 de marzo la empresa adquiere una máquina por 10.000,00 € más un 21 % de IVA, a crédito con proveedor de inmovilizado y con vencimiento dentro del ejercicio.",
+      "calculos": [
+        "Paso 1 · Precio de adquisición de la máquina: 10.000,00 € (cuenta 213), sin IVA.",
+        "Paso 2 · IVA soportado: 10.000,00 x 0,21 = 2.100,00 € (cuenta 472).",
+        "Paso 3 · Deuda con el proveedor de inmovilizado: 10.000,00 + 2.100,00 = 12.100,00 € (cuenta 523).",
+        "Paso 4 · Si la deuda venciera a más de un año, la parte a largo plazo se registraría en la 173 y el resto en la 523."
+      ],
+      "asiento": {
+        "debe": [
+          { "cuenta": "213", "monto": 10000.0 },
+          { "cuenta": "472", "monto": 2100.0 }
+        ],
+        "haber": [
+          { "cuenta": "523", "monto": 12100.0 }
+        ]
+      }
+    },
+    "errores_frecuentes": [
+      "Registrar el inmovilizado con IVA: la 213 (o 216/217/218) va por el precio de adquisición y el IVA va a la 472.",
+      "Usar la 400 (Proveedores) en lugar de la 523 (Proveedores de inmovilizado): son proveedores de inmovilizado, no de mercaderías.",
+      "Olvidar la 472: el IVA de los bienes de inversión es totalmente deducible.",
+      "No crear la 281 (amortización acumulada): el inmovilizado empieza a amortizarse desde el mes de adquisición.",
+      "Registrar el inmovilizado como gasto en la 600: el inmovilizado no es gasto; se activa vía la amortización (681)."
+    ],
+    "filtro_tema": "Inmovilizado"
+  },
+  {
+    "id": 7,
+    "tema": "Inmovilizado",
+    "titulo": "Dotación de amortizaciones del inmovilizado material (681 → 281)",
+    "resumen": "Cada 31 de diciembre se dota la amortización del inmovilizado: la 681 (gasto) se debita y la 281 (amortización acumulada) se abona. Con el método lineal, la cuota anual es (precio de adquisición − valor residual) / vida útil, y se prorratea por los meses desde el mes de adquisición.",
+    "cuando_se_usa": "En el cierre del ejercicio, para todo el inmovilizado material que posee la empresa. También en la venta o baja de un bien, cuando hay que dar de baja la amortización acumulada.",
+    "esquema_debe": [
+      {
+        "cuenta": "681",
+        "nombre": "Amortización del inmovilizado material",
+        "explicacion": "La cuota de amortización del ejercicio: es un gasto del ejercicio, por eso se debita la 681. En el cierre se traslada su saldo a la 129."
+      }
+    ],
+    "esquema_haber": [
+      {
+        "cuenta": "281",
+        "nombre": "Amortización acumulada del inmovilizado material",
+        "explicacion": "Cuenta correctora del inmovilizado material: se abona con la dotación anual para reducir el valor contable del activo. En la baja del bien se debita por la amortización acumulada."
+      }
+    ],
+    "ejemplo": {
+      "enunciado": "El 1 de julio la empresa compra una máquina por 12.000,00 € (IVA aparte ya soportado). Se amortiza linealmente en 10 años sin valor residual. Hay que dotar la amortización del ejercicio 2024.",
+      "calculos": [
+        "Paso 1 · Cuota anual de amortización: (12.000,00 − 0,00) / 10 años = 1.200,00 € al año.",
+        "Paso 2 · Meses desde la adquisición (julio a diciembre de 2024): 6 meses.",
+        "Paso 3 · Amortización del ejercicio: 1.200,00 x 6/12 = 600,00 €.",
+        "Paso 4 · Asiento de dotación a 31/12/2024: 681 (gasto) a 281 (amortización acumulada)."
+      ],
+      "asiento": {
+        "debe": [
+          { "cuenta": "681", "monto": 600.0 }
+        ],
+        "haber": [
+          { "cuenta": "281", "monto": 600.0 }
+        ]
+      }
+    },
+    "errores_frecuentes": [
+      "Dotar la amortización de un año completo si la máquina se compró a mitad de año: la cuota se prorratea por meses desde la adquisición.",
+      "Abonar la 281 sin debitar la 681: la dotación es un gasto del ejercicio; sin la 681 el resultado no refleja la depreciación.",
+      "Usar la 680 (amortización del inmovilizado intangible) en vez de la 681.",
+      "Olvidar que el valor residual (rescate) se resta del precio de adquisición antes de dividir entre los años de vida útil.",
+      "No amortizar el mes de adquisición: se empieza a amortizar desde el mes en que el bien está disponible y en uso."
+    ],
+    "filtro_tema": "Inmovilizado"
+  },
+  {
+    "id": 8,
+    "tema": "Nóminas",
+    "titulo": "Nóminas y Seguridad Social (640, 642, 476, 4751, 465)",
+    "resumen": "La nómina tiene dos partes: el coste para la empresa (salario bruto + cuota patronal) y lo que hay que entregar a terceros (retención de IRPF a la 4751 y cotizaciones a la 476). El neto pendiente de pago se reconoce en la 465 hasta que se paga.",
+    "cuando_se_usa": "Al devengar la nómina de cada empleado (normalmente todos los meses) y al pagarla. También para el asiento de provisión a 31 de diciembre cuando las nóminas de diciembre se pagan en enero.",
+    "esquema_debe": [
+      {
+        "cuenta": "640",
+        "nombre": "Sueldos y salarios",
+        "explicacion": "Salario bruto del mes: el importe ÍNTEGRO, antes de retenciones. Es el gasto de personal de la empresa."
+      },
+      {
+        "cuenta": "642",
+        "nombre": "Seguridad Social a cargo de la empresa",
+        "explicacion": "Cuota patronal que asume la empresa como coste; no se retiene al trabajador. Se abona a la 476 junto con la cotización obrera."
+      },
+      {
+        "cuenta": "572",
+        "nombre": "Bancos e instituciones de crédito c/c vista, euros",
+        "explicacion": "Pago de la nómina o de las cotizaciones a la Seguridad Social cuando se hacen efectivo."
+      }
+    ],
+    "esquema_haber": [
+      {
+        "cuenta": "4751",
+        "nombre": "Hacienda Pública, acreedora por retenciones practicadas",
+        "explicacion": "IRPF retenido al trabajador: lo retiene la empresa y lo ingresa en Hacienda."
+      },
+      {
+        "cuenta": "476",
+        "nombre": "Organismos de la Seguridad Social, acreedores",
+        "explicacion": "Cotización obrera (retida al trabajador) más cuota patronal: se paga a la Seguridad Social en el mes siguiente."
+      },
+      {
+        "cuenta": "465",
+        "nombre": "Remuneraciones pendientes de pago",
+        "explicacion": "Remuneraciones pendientes de pago: el neto de la nómina que se ha devengado pero todavía no se ha abonado al trabajador."
+      },
+      {
+        "cuenta": "572",
+        "nombre": "Bancos e instituciones de crédito c/c vista, euros",
+        "explicacion": "Si la nómina se paga directamente por banco, sale el neto de la cuenta bancaria."
+      }
+    ],
+    "ejemplo": {
+      "enunciado": "La nómina de mayo de un empleado tiene un salario bruto de 2.000,00 €. La retención de IRPF es del 15 % (300,00 €), la cotización obrera del 6 % (120,00 €) y la cuota patronal del 30 % (600,00 €). La nómina se devenga y se paga dentro del mismo mes.",
+      "calculos": [
+        "Paso 1 · Salario bruto: 2.000,00 € (cuenta 640).",
+        "Paso 2 · Retención de IRPF: 2.000,00 x 15 % = 300,00 € (cuenta 4751).",
+        "Paso 3 · Cotización obrera (retida al trabajador): 2.000,00 x 6 % = 120,00 € (cuenta 476).",
+        "Paso 4 · Cuota patronal (a cargo de la empresa): 2.000,00 x 30 % = 600,00 € (cuenta 642).",
+        "Paso 5 · Neto a percebir del trabajador: 2.000,00 − 300,00 − 120,00 = 1.580,00 € (cuenta 465 si queda pendiente de pago).",
+        "Paso 6 · Comprobación: Debe 2.000,00 + 600,00 = 2.600,00 € = Haber 300,00 + 720,00 + 1.580,00 = 2.600,00 €."
+      ],
+      "asiento": {
+        "debe": [
+          { "cuenta": "640", "monto": 2000.0 },
+          { "cuenta": "642", "monto": 600.0 }
+        ],
+        "haber": [
+          { "cuenta": "4751", "monto": 300.0 },
+          { "cuenta": "476", "monto": 720.0 },
+          { "cuenta": "465", "monto": 1580.0 }
+        ]
+      }
+    },
+    "errores_frecuentes": [
+      "Cargar la cuota patronal a la 640: la parte que asume la empresa va a la 642 (Seguridad Social a cargo de la empresa).",
+      "Meter la retención de IRPF en la 476: las retenciones del IRPF van a la 4751 y las cotizaciones a la 476.",
+      "Olvidar la 465 cuando la nómina se devenga y no se paga en el mismo mes.",
+      "Calcular el neto sin descontar la cotización obrera: el trabajador cobra bruto − IRPF − cotización obrera.",
+      "No crear la 476 con la suma de obrero y patronal: en la cuenta va 120,00 + 600,00 = 720,00 €."
+    ],
+    "filtro_tema": "Nóminas y Seguridad Social"
+  },
+  {
+    "id": 9,
+    "tema": "Periodificación",
+    "titulo": "Periodificación de gastos e ingresos (480 y 485)",
+    "resumen": "La periodificación ajusta a 31 de diciembre los gastos e ingresos que no pertenecen íntegramente al ejercicio. La parte de gasto del ejercicio siguiente se activa en la 480 (gastos anticipados) y la parte de ingreso del ejercicio siguiente se reconoce en la 485 (ingresos anticipados).",
+    "cuando_se_usa": "Al cierre del ejercicio, cuando hay pagos o cobros que abarcan más de un año: pólizas de seguros, alquileres, suscripciones, mantenimiento o servicios cobrados por adelantado.",
+    "esquema_debe": [
+      {
+        "cuenta": "480",
+        "nombre": "Gastos anticipados",
+        "explicacion": "Ajuste del 31/12: la parte del gasto ya contabilizado que corresponde al ejercicio siguiente. Es un activo, por eso se debita la 480 y se abona el gasto (625)."
+      },
+      {
+        "cuenta": "700",
+        "nombre": "Ventas de mercaderías",
+        "explicacion": "Ajuste del 31/12 en ingresos cobrados por adelantado: la parte que corresponde al ejercicio siguiente se resta del ingreso del ejercicio."
+      }
+    ],
+    "esquema_haber": [
+      {
+        "cuenta": "625",
+        "nombre": "Primas de seguros",
+        "explicacion": "Cuenta de gasto que se corrige en el ajuste del 31/12 (también 621, 626, 629...). Al periodificar se abona para dejar en el gasto sólo la parte del ejercicio."
+      },
+      {
+        "cuenta": "485",
+        "nombre": "Ingresos anticipados",
+        "explicacion": "Ajuste del 31/12: la parte del ingreso que corresponde al ejercicio siguiente. Es un pasivo, por eso se abona la 485 y se debita el ingreso (700)."
+      },
+      {
+        "cuenta": "480",
+        "nombre": "Gastos anticipados",
+        "explicacion": "Al 1 de enero del año siguiente, el gasto anticipado se imputa al nuevo ejercicio: 480 a 625."
+      }
+    ],
+    "ejemplo": {
+      "enunciado": "El 1 de octubre la empresa paga 1.200,00 € por una póliza de seguro anual que cubre del 1 de octubre de 2024 al 30 de septiembre de 2025. A 31 de diciembre de 2024 hay que periodificar.",
+      "calculos": [
+        "Paso 1 · Pago del seguro: 625 (Primas de seguros) 1.200,00 a 572 (Bancos) 1.200,00.",
+        "Paso 2 · Coste mensual de la póliza: 1.200,00 / 12 = 100,00 €.",
+        "Paso 3 · Meses cubiertos en 2024: octubre, noviembre y diciembre = 3 meses → 300,00 € de gasto en 2024.",
+        "Paso 4 · Meses que corresponden a 2025: 9 meses → 900,00 € de gasto anticipado.",
+        "Paso 5 · Ajuste a 31/12/2024: 480 (Gastos anticipados) 900,00 a 625 (Primas de seguros) 900,00. El gasto de 2024 queda en 300,00 €."
+      ],
+      "asiento": {
+        "debe": [
+          { "cuenta": "480", "monto": 900.0 }
+        ],
+        "haber": [
+          { "cuenta": "625", "monto": 900.0 }
+        ]
+      }
+    },
+    "errores_frecuentes": [
+      "Periodificar la parte correcta: en 2024 sólo han transcurrido 3 meses (octubre, noviembre y diciembre), no los 12.",
+      "Usar la 485 (ingresos anticipados) para un gasto: los gastos anticipados van a la 480.",
+      "Olvidar el asiento de reversión del 1 de enero: 480 a 625 para imputar el gasto al nuevo ejercicio.",
+      "Cargar el gasto íntegro en el año del pago sin hacer ningún ajuste a 31/12.",
+      "Olvidar que la periodificación de ingresos usa la 485 como pasivo y la 480 como activo."
+    ],
+    "filtro_tema": "Periodificación"
+  },
+  {
+    "id": 10,
+    "tema": "Cierre y regularización",
+    "titulo": "Variación de existencias y regularización de cierre (610/300 y 129)",
+    "resumen": "A 31 de diciembre se regularizan las existencias con la cuenta 610: se anulan las existencias iniciales (610 a 300) y se reconocen las finales (300 a 610). Después, todas las cuentas de gastos e ingresos se trasladan a la 129 (Resultado del ejercicio), que muestra la ganancia o la pérdida del año.",
+    "cuando_se_usa": "En el cierre anual, cuando se utiliza el sistema de variación de existencias (las compras y ventas van a las cuentas de gestión 600/700 y la 300 refleja el inventario real).",
+    "esquema_debe": [
+      {
+        "cuenta": "600",
+        "nombre": "Compras de mercaderías",
+        "explicacion": "Gasto del ejercicio que se traslada a la 129 en el asiento de cierre de los gastos."
+      },
+      {
+        "cuenta": "610",
+        "nombre": "Variación de existencias de mercaderías",
+        "explicacion": "Se debita por las existencias INICIALES del ejercicio (que se anulan) al regularizar las existencias."
+      },
+      {
+        "cuenta": "681",
+        "nombre": "Amortización del inmovilizado material",
+        "explicacion": "Otro gasto del ejercicio que se traslada a la 129 en el cierre (igual que 640, 642, 626...)."
+      },
+      {
+        "cuenta": "129",
+        "nombre": "Resultado del ejercicio",
+        "explicacion": "En el asiento de cierre de los INGRESOS, la 129 se debita por el importe de los ingresos para cancelarlo con el resultado."
+      }
+    ],
+    "esquema_haber": [
+      {
+        "cuenta": "300",
+        "nombre": "Mercaderías A",
+        "explicacion": "Existencias en almacén. En la regularización, el saldo final de existencias se reconoce con cargo a la 300 y abono a la 610."
+      },
+      {
+        "cuenta": "610",
+        "nombre": "Variación de existencias de mercaderías",
+        "explicacion": "Se abona por las existencias FINALES del ejercicio; su saldo recoge la variación de existencias (final − inicial)."
+      },
+      {
+        "cuenta": "700",
+        "nombre": "Ventas de mercaderías",
+        "explicacion": "Ingreso del ejercicio que se traslada a la 129 en el asiento de cierre de los ingresos."
+      },
+      {
+        "cuenta": "129",
+        "nombre": "Resultado del ejercicio",
+        "explicacion": "En el asiento de cierre de los GASTOS, la 129 se abona por el importe de los gastos; su saldo final es la ganancia o la pérdida del ejercicio."
+      }
+    ],
+    "ejemplo": {
+      "enunciado": "A 31 de diciembre la empresa valora sus existencias finales de mercaderías en 4.500,00 €. Las existencias iniciales del ejercicio eran de 3.000,00 €. Se procede a la regularización de las existencias con la cuenta 610.",
+      "calculos": [
+        "Paso 1 · Las existencias iniciales (1 de enero) están en la 300 por 3.000,00 €; se anulan con el asiento 610 a 300.",
+        "Paso 2 · Existencias finales (31 de diciembre), valoradas a coste de adquisición: 4.500,00 €. Se reconocen con el asiento 300 a 610.",
+        "Paso 3 · La 610 recoge la variación de existencias: 4.500,00 − 3.000,00 = 1.500,00 € de incremento del inventario.",
+        "Paso 4 · Cierre contra la 129: 600, 610, 681, 640... a 129, y 129 a 700, 705... El saldo de la 129 es el resultado del ejercicio (ganancia o pérdida)."
+      ],
+      "asiento": {
+        "debe": [
+          { "cuenta": "300", "monto": 4500.0 }
+        ],
+        "haber": [
+          { "cuenta": "610", "monto": 4500.0 }
+        ]
+      }
+    },
+    "errores_frecuentes": [
+      "Olvidar el asiento de anulación de las existencias iniciales: sin él, la 300 no refleja el inventario real y la 610 se calcula mal.",
+      "Anular las existencias finales en lugar de las iniciales: el sentido de los dos ajustes está invertido.",
+      "Cerrar las cuentas de gastos e ingresos con la 129 sin haber regularizado antes las existencias.",
+      "Olvidar que el resultado de la 129 se traslada después al patrimonio neto (121 o 118) en la aprobación de cuentas.",
+      "Mezclar el saldo de la 300 (activo) con el saldo de la 610 (cuenta de gestión): la 300 va al balance y la 610 al resultado."
+    ],
+    "filtro_tema": "Cierre y regularización"
+  }
+]

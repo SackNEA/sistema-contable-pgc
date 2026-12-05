@@ -115,6 +115,70 @@ class LoginRateLimiter:
             self._attempts.clear()
 
 
+class IPRateLimiter:
+    """Límite de peticiones por dirección IP (sin clave de email).
+
+    Se usa para el Modo Demo: el visitante no tiene cuenta ni credenciales, así
+    que el único dato disponible para el control de abuso es su IP. ``max_claves``
+    acota la memoria del diccionario y las claves caducadas se descartan.
+    """
+
+    def __init__(
+        self,
+        max_attempts: int = 30,
+        window_seconds: int = 3600,
+        max_claves: int = 10_000,
+    ):
+        self.max_attempts = max_attempts
+        self.window_seconds = window_seconds
+        self.max_claves = max(1, int(max_claves))
+        self._lock = Lock()
+        self._intentos: dict[str, list[float]] = {}
+
+    def _purgar_caducadas(self, now: float) -> None:
+        for clave in list(self._intentos):
+            vigentes = [t for t in self._intentos[clave] if now - t < self.window_seconds]
+            if vigentes:
+                self._intentos[clave] = vigentes
+            else:
+                self._intentos.pop(clave, None)
+
+    def _hacer_sitio(self, now: float) -> None:
+        if len(self._intentos) < self.max_claves:
+            return
+        self._purgar_caducadas(now)
+        while len(self._intentos) >= self.max_claves:
+            self._intentos.pop(next(iter(self._intentos)))
+
+    def is_blocked(self, ip: str) -> tuple[bool, int]:
+        now = time.time()
+        clave = str(ip or "").strip()
+        with self._lock:
+            intentos = self._intentos.get(clave, [])
+            vigentes = [t for t in intentos if now - t < self.window_seconds]
+            self._intentos[clave] = vigentes
+            if len(vigentes) >= self.max_attempts:
+                mas_antiguo = vigentes[0]
+                retry_after = int(self.window_seconds - (now - mas_antiguo)) + 1
+                return True, max(1, retry_after)
+            return False, 0
+
+    def record(self, ip: str) -> None:
+        now = time.time()
+        clave = str(ip or "").strip()
+        with self._lock:
+            if clave not in self._intentos:
+                self._hacer_sitio(now)
+            intentos = self._intentos.get(clave, [])
+            vigentes = [t for t in intentos if now - t < self.window_seconds]
+            vigentes.append(now)
+            self._intentos[clave] = vigentes
+
+    def clear(self) -> None:
+        with self._lock:
+            self._intentos.clear()
+
+
 class IARateLimiter:
     """Límites del asistente educativo: peticiones por minuto y cuota diaria por usuario.
 
@@ -142,8 +206,20 @@ class IARateLimiter:
         while len(self._eventos) >= self.max_claves:
             self._eventos.pop(next(iter(self._eventos)))
 
-    def consumir(self, usuario_id: int) -> tuple[bool, str]:
+    def consumir(
+        self,
+        usuario_id: int,
+        por_dia: int | None = None,
+        mensaje_dia: str | None = None,
+    ) -> tuple[bool, str]:
+        """Consume una unidad de cuota.
+
+        ``por_dia`` permite fijar un límite diario distinto al de la instancia
+        (por ejemplo, la cuota reducida de las cuentas del Modo Demo). Con
+        ``por_dia=0`` el usuario queda bloqueado por completo.
+        """
         ahora = time.time()
+        limite_dia = self.por_dia if por_dia is None else max(0, int(por_dia))
         with self._lock:
             if usuario_id not in self._eventos:
                 self._hacer_sitio(ahora)
@@ -154,10 +230,11 @@ class IARateLimiter:
                     False,
                     "Has alcanzado el límite de peticiones por minuto. Inténtalo de nuevo en un minuto.",
                 )
-            if len(eventos) >= self.por_dia:
+            if len(eventos) >= limite_dia:
                 return (
                     False,
-                    "Has alcanzado la cuota diaria educativa del asistente. Inténtalo mañana.",
+                    mensaje_dia
+                    or "Has alcanzado la cuota diaria educativa del asistente. Inténtalo mañana.",
                 )
             eventos.append(ahora)
             self._eventos[usuario_id] = eventos
@@ -178,6 +255,8 @@ registro_rate_limiter = LoginRateLimiter(max_attempts=5, window_seconds=900)
 password_reset_rate_limiter = LoginRateLimiter(max_attempts=3, window_seconds=900)
 # 10 intentos de canje por IP cada 15 minutos.
 password_reset_confirm_rate_limiter = LoginRateLimiter(max_attempts=10, window_seconds=900)
+# Modo Demo: 30 aperturas de demo por IP y hora (el visitante no tiene cuenta).
+demo_rate_limiter = IPRateLimiter(max_attempts=30, window_seconds=3600)
 # 10 peticiones/minuto y 50/día por usuario en el asistente de IA.
 ia_rate_limiter = IARateLimiter(por_minuto=10, por_dia=50)
 auth_bearer_scheme = HTTPBearer(auto_error=False)

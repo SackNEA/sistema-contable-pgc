@@ -90,6 +90,23 @@ def get_usuario_actual(
     return validar_token_usuario(credentials, session)
 
 
+def exigir_no_demo(usuario: UsuarioDB = Depends(get_usuario_actual)) -> UsuarioDB:
+    """Bloquea las cuentas del Modo Demo en funciones de profesor o administración.
+
+    El Modo Demo es para explorar la aplicación (Diario, Aprende, IA): no da
+    acceso a grupos de clase, miembros de empresa ni gestión del rol.
+    """
+    if getattr(usuario, "es_demo", False):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail=(
+                "El Modo Demo no permite usar funciones de profesor ni de "
+                "administración. Crea una cuenta para usarlas."
+            ),
+        )
+    return usuario
+
+
 def _empresa_id_de_cabecera(
     x_empresa_id: Optional[str] = Header(None, alias="X-Empresa-Id"),
 ) -> int:

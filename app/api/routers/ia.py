@@ -1,6 +1,6 @@
 """Ruta del asistente de IA contable (Fase R4, endurecida en R6)."""
 from app.api.deps import get_usuario_actual
-from app.core.config import GROQ_MODEL, GROQ_TIMEOUT_SEGUNDOS
+from app.core.config import GROQ_MODEL, GROQ_TIMEOUT_SEGUNDOS, demo_ia_limite_dia
 from app.core.security import ia_rate_limiter
 from app.models import UsuarioDB
 from app.schemas import PropuestaAsientoIAIn
@@ -53,7 +53,20 @@ def proponer_asiento_con_ia(
     if not key:
         raise HTTPException(status_code=503, detail="Servicio de IA no configurado.")
 
-    permitido, motivo = ia_rate_limiter.consumir(usuario.id)
+    # El Modo Demo tiene una cuota diaria reducida (DEMO_IA_LIMITE_DIA) para no
+    # gastar la cuota de las cuentas reales de la aplicación.
+    es_demo = bool(getattr(usuario, "es_demo", False))
+    limite_dia = demo_ia_limite_dia() if es_demo else None
+    mensaje_dia = (
+        f"Has alcanzado la cuota diaria del Modo Demo ({limite_dia} propuestas). "
+        "Crea una cuenta para usar el asistente."
+        if es_demo
+        else None
+    )
+
+    permitido, motivo = ia_rate_limiter.consumir(
+        usuario.id, por_dia=limite_dia, mensaje_dia=mensaje_dia
+    )
     if not permitido:
         raise HTTPException(
             status_code=429,

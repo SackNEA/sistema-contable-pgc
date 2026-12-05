@@ -32,7 +32,7 @@ from app.services import (
     _serializar_tercero,
     _validar_fecha_factura,
 )
-from app.api.deps import _empresa_id_de_cabecera, get_usuario_actual
+from app.api.deps import _empresa_id_de_cabecera, exigir_no_demo, get_usuario_actual
 from app.db import _escritura, get_session
 from app.core import clock
 from datetime import datetime
@@ -59,6 +59,7 @@ def crear_empresa(
     datos: EmpresaCrearIn,
     usuario: UsuarioDB = Depends(get_usuario_actual),
     session: Session = Depends(get_session),
+    no_demo: UsuarioDB = Depends(exigir_no_demo),
 ):
     with _escritura:
         num_empresas = session.scalar(
@@ -159,6 +160,7 @@ def actualizar_empresa(
     datos: EmpresaActualizarIn,
     usuario: UsuarioDB = Depends(get_usuario_actual),
     session: Session = Depends(get_session),
+    no_demo: UsuarioDB = Depends(exigir_no_demo),
 ):
     with _escritura:
         membresia = _exigir_rol_empresa(session, usuario.id, id, {"admin"})
@@ -181,6 +183,7 @@ def alternar_premium_empresa(
     datos: Optional[EmpresaPremiumIn] = Body(None),
     usuario: UsuarioDB = Depends(get_usuario_actual),
     session: Session = Depends(get_session),
+    no_demo: UsuarioDB = Depends(exigir_no_demo),
 ):
     # A5: el rol "admin" de una empresa no es un rol de plataforma. Solo un
     # administrador global puede cambiar el estado premium para evitar que un
@@ -222,6 +225,7 @@ def listar_miembros_empresa(
     id: int,
     usuario: UsuarioDB = Depends(get_usuario_actual),
     session: Session = Depends(get_session),
+    no_demo: UsuarioDB = Depends(exigir_no_demo),
 ):
     _exigir_rol_empresa(session, usuario.id, id, ROLES_EMPRESA)
 
@@ -252,6 +256,7 @@ def anadir_miembro_empresa(
     datos: MiembroCrearIn,
     usuario: UsuarioDB = Depends(get_usuario_actual),
     session: Session = Depends(get_session),
+    no_demo: UsuarioDB = Depends(exigir_no_demo),
 ):
     with _escritura:
         _exigir_rol_empresa(session, usuario.id, id, {"admin"})
@@ -309,6 +314,7 @@ def actualizar_rol_miembro(
     datos: MiembroActualizarIn,
     usuario: UsuarioDB = Depends(get_usuario_actual),
     session: Session = Depends(get_session),
+    no_demo: UsuarioDB = Depends(exigir_no_demo),
 ):
     with _escritura:
         _exigir_rol_empresa(session, usuario.id, id, {"admin"})
@@ -357,6 +363,7 @@ def eliminar_miembro_empresa(
     usuario_id: int,
     usuario: UsuarioDB = Depends(get_usuario_actual),
     session: Session = Depends(get_session),
+    no_demo: UsuarioDB = Depends(exigir_no_demo),
 ):
     with _escritura:
         membresia_actual = _exigir_rol_empresa(session, usuario.id, id, ROLES_EMPRESA)
@@ -407,6 +414,7 @@ def listar_actividad_empresa(
     limite: int = 100,
     usuario: UsuarioDB = Depends(get_usuario_actual),
     session: Session = Depends(get_session),
+    no_demo: UsuarioDB = Depends(exigir_no_demo),
 ):
     _exigir_rol_empresa(session, usuario.id, id, {"admin"})
 
@@ -451,6 +459,7 @@ def registrar_exportacion_actividad(
     request: Request,
     usuario: UsuarioDB = Depends(get_usuario_actual),
     session: Session = Depends(get_session),
+    no_demo: UsuarioDB = Depends(exigir_no_demo),
 ):
     with _escritura:
         _exigir_rol_empresa(session, usuario.id, id, ROLES_EMPRESA)
@@ -478,6 +487,7 @@ def exportar_backup_empresa(
     request: Request,
     usuario: UsuarioDB = Depends(get_usuario_actual),
     session: Session = Depends(get_session),
+    no_demo: UsuarioDB = Depends(exigir_no_demo),
 ):
     """Genera un archivo de respaldo integral con toda la contabilidad de la empresa."""
     membresia = _exigir_rol_empresa(session, usuario.id, id, {"admin"})

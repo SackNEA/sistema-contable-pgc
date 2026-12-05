@@ -18,7 +18,7 @@ from app.schemas import (
     ProgresoAlumnoOut,
 )
 from app.services import _iso, _validar_fecha_factura
-from app.api.deps import get_usuario_actual
+from app.api.deps import exigir_no_demo, get_usuario_actual
 from app.db import _escritura, get_session
 from app.core import clock
 from datetime import datetime
@@ -36,7 +36,9 @@ from typing import List
 from typing import Optional
 import secrets
 
-router = APIRouter()
+# El Modo Demo es de uso individual: sus cuentas no pueden gestionar grupos
+# de clase ni otras funciones de profesor.
+router = APIRouter(dependencies=[Depends(exigir_no_demo)])
 
 
 def _generar_codigo_grupo(session: Session) -> str:

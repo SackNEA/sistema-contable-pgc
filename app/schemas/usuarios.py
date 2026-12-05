@@ -29,6 +29,8 @@ class UsuarioOut(BaseModel):
     # TOTP-OUT-INICIO
     totpActivo: bool = Field(default=False, validation_alias="totp_activo")
     # TOTP-OUT-FIN
+    # Modo Demo: True si la cuenta es una sesión de demostración de 1 clic.
+    esDemo: bool = Field(default=False, validation_alias="es_demo")
 
 
 class LoginIn(BaseModel):
@@ -50,6 +52,17 @@ class TokenOut(BaseModel):
     access_token: str
     token_type: str = "bearer"
     expires_in: int
+
+
+class TokenDemoOut(TokenOut):
+    """Respuesta del acceso en 1 clic: el mismo JWT más el indicador de demo.
+
+    ``/auth/login`` conserva su contrato intacto (``access_token``,
+    ``token_type``, ``expires_in``); sólo la ruta del Modo Demo añade este
+    campo.
+    """
+
+    es_demo: bool = True
 
 
 class UsuarioEliminarIn(BaseModel):

@@ -37,7 +37,6 @@ import secrets
 import string
 import sys
 from datetime import datetime
-from decimal import Decimal
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[1]
@@ -51,13 +50,21 @@ from app.core.clock import _ahora
 from app.core.security import ph
 from app.db import Base, crear_motor
 from app.models import (
-    AsientoDB,
     EmpresaDB,
     EmpresaUsuarioDB,
     HojaDB,
-    LineaDB,
     TerceroDB,
     UsuarioDB,
+)
+# Los datos ficticios y los helpers de creación se comparten con el Modo Demo
+# de 1 clic (app/services/demo.py): una única fuente de verdad.
+from app.services.demo import (
+    ASIENTOS_DEMO,
+    EMPRESA_DEMO,
+    NOMBRE_HOJA_DEMO,
+    TERCEROS_DEMO,  # noqa: F401 (reexport: se mantiene por compatibilidad)
+    crear_hoja_demo,
+    crear_terceros_demo,
 )
 
 # --------------------------------------------------------------------------
@@ -67,77 +74,14 @@ from app.models import (
 # Nota: no se usa el dominio reservado ".invalid" (RFC 2606) porque la
 # validación de emails de la API rechaza los dominios de uso especial y la
 # cuenta demo no podría iniciar sesión.
+# Los terceros y los asientos (ASIENTOS_DEMO, TERCEROS_DEMO) se importan de
+# app/services/demo.py para que el Modo Demo de 1 clic use los mismos datos.
 # --------------------------------------------------------------------------
 EMAIL_DEMO = "docente.demo@correo-ficticio.es"
 NOMBRE_DEMO = "Docente Demo (datos ficticios)"
-EMPRESA_DEMO = "Empresa Demo S.L. (datos ficticios)"
-
-TERCEROS_DEMO = [
-    {
-        "tipo": "cliente",
-        "subcuenta": "4300001",
-        "nombre": "Cliente Ficticio Uno S.L.",
-        "cif_nif": "FICTICIO0000001",
-        "sector": "Comercio",
-    },
-    {
-        "tipo": "cliente",
-        "subcuenta": "4300002",
-        "nombre": "Cliente Ficticio Dos S.A.",
-        "cif_nif": "FICTICIO0000002",
-        "sector": "Servicios",
-    },
-    {
-        "tipo": "proveedor",
-        "subcuenta": "4000001",
-        "nombre": "Proveedor Ficticio Uno S.L.",
-        "cif_nif": "FICTICIO0000003",
-        "sector": "Suministros",
-    },
-    {
-        "tipo": "proveedor",
-        "subcuenta": "4000002",
-        "nombre": "Proveedor Ficticio Dos S.A.",
-        "cif_nif": "FICTICIO0000004",
-        "sector": "Logística",
-    },
-]
 
 # (fecha, concepto, [(cuenta, importe) debe], [(cuenta, importe) haber])
-ASIENTOS_DEMO = [
-    (
-        "2026-01-05",
-        "Compra de mercaderías a crédito (IVA 21 %)",
-        [("600", "1200.00"), ("472", "252.00")],
-        [("400", "1452.00")],
-    ),
-    (
-        "2026-01-20",
-        "Venta de mercaderías a crédito (IVA 21 %)",
-        [("430", "3000.00"), ("477", "630.00")],
-        [("700", "3000.00"), ("572", "630.00")],
-    ),
-    (
-        "2026-02-01",
-        "Cobro a cliente mediante banco",
-        [("572", "1500.00")],
-        [("430", "1500.00")],
-    ),
-    (
-        "2026-02-10",
-        "Pago a proveedor desde el banco",
-        [("400", "800.00")],
-        [("572", "800.00")],
-    ),
-    (
-        "2026-02-28",
-        "Nómina del mes (salarios y cotizaciones sociales)",
-        [("640", "2000.00"), ("649", "300.00")],
-        [("4751", "150.00"), ("476", "100.00"), ("572", "2050.00")],
-    ),
-]
-
-NOMBRE_HOJA_DEMO = "Diario Demo 2026 (datos ficticios)"
+# ASIENTOS_DEMO y NOMBRE_HOJA_DEMO se importan de app/services/demo.py.
 
 
 def _generar_password_aleatoria() -> str:
@@ -180,79 +124,13 @@ def _borrar_datos_demo(session, usuario_id: int) -> None:
 
 
 def _crear_terceros(session, usuario_id: int, empresa_id: int, ahora: datetime) -> int:
-    creados = 0
-    for datos in TERCEROS_DEMO:
-        session.add(
-            TerceroDB(
-                usuario_id=usuario_id,
-                empresa_id=empresa_id,
-                tipo=datos["tipo"],
-                subcuenta=datos["subcuenta"],
-                nombre=datos["nombre"],
-                cif_nif=datos["cif_nif"],
-                sector=datos["sector"],
-                activo=True,
-                creado_en=ahora,
-            )
-        )
-        creados += 1
-    session.flush()
-    return creados
+    """Crea los terceros ficticios (datos compartidos con el Modo Demo)."""
+    return crear_terceros_demo(session, usuario_id, empresa_id, ahora)
 
 
 def _crear_hoja(session, usuario_id: int, empresa_id: int, ahora: datetime) -> tuple[int, int]:
     """Crea la hoja demo con sus asientos y devuelve (hoja_id, nº asientos)."""
-    hoja_id = (
-        session.scalar(select(HojaDB.id).where(HojaDB.usuario_id == usuario_id).order_by(HojaDB.id.desc()))
-        or 0
-    ) + 1
-
-    hoja = HojaDB(
-        usuario_id=usuario_id,
-        empresa_id=empresa_id,
-        id=hoja_id,
-        nombre=NOMBRE_HOJA_DEMO,
-        version=1,
-        ultimo_num_asiento=len(ASIENTOS_DEMO),
-        creada_en=ahora,
-        actualizada_en=ahora,
-    )
-    session.add(hoja)
-    session.flush()
-
-    for posicion, (fecha, concepto, debe, haber) in enumerate(ASIENTOS_DEMO, start=1):
-        asiento = AsientoDB(
-            hoja_id=hoja.pk,
-            num=posicion,
-            posicion=posicion - 1,
-            fecha=fecha,
-            concepto=concepto,
-            anula_a=None,
-        )
-        session.add(asiento)
-        session.flush()
-        for idx, (cuenta, monto) in enumerate(debe):
-            session.add(
-                LineaDB(
-                    asiento_pk=asiento.pk,
-                    lado="D",
-                    posicion=idx,
-                    cuenta=cuenta,
-                    monto=Decimal(monto),
-                )
-            )
-        for idx, (cuenta, monto) in enumerate(haber):
-            session.add(
-                LineaDB(
-                    asiento_pk=asiento.pk,
-                    lado="H",
-                    posicion=idx,
-                    cuenta=cuenta,
-                    monto=Decimal(monto),
-                )
-            )
-
-    return hoja_id, len(ASIENTOS_DEMO)
+    return crear_hoja_demo(session, usuario_id, empresa_id, ahora, ASIENTOS_DEMO)
 
 
 def sembrar_demo(

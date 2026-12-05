@@ -220,6 +220,19 @@
         }
       }
     },
+    "/auth/demo": {
+      "post": {
+        "parameters": [],
+        "requestBody": null,
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/components/schemas/TokenDemoOut"
+            }
+          }
+        }
+      }
+    },
     "/auth/exportar-datos": {
       "get": {
         "parameters": [],
@@ -5034,6 +5047,35 @@
       "title": "TerceroRespuestaOut",
       "type": "object"
     },
+    "TokenDemoOut": {
+      "description": "Respuesta del acceso en 1 clic: el mismo JWT más el indicador de demo.\n\n``/auth/login`` conserva su contrato intacto (``access_token``,\n``token_type``, ``expires_in``); sólo la ruta del Modo Demo añade este\ncampo.",
+      "properties": {
+        "access_token": {
+          "title": "Access Token",
+          "type": "string"
+        },
+        "es_demo": {
+          "default": true,
+          "title": "Es Demo",
+          "type": "boolean"
+        },
+        "expires_in": {
+          "title": "Expires In",
+          "type": "integer"
+        },
+        "token_type": {
+          "default": "bearer",
+          "title": "Token Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "access_token",
+        "expires_in"
+      ],
+      "title": "TokenDemoOut",
+      "type": "object"
+    },
     "TokenOut": {
       "properties": {
         "access_token": {
@@ -5205,6 +5247,11 @@
           "format": "email",
           "title": "Email",
           "type": "string"
+        },
+        "esDemo": {
+          "default": false,
+          "title": "Esdemo",
+          "type": "boolean"
         },
         "id": {
           "title": "Id",

@@ -73,6 +73,32 @@ def modo_recuperacion_password() -> str:
     return modo
 
 
+# Modo Demo (acceso en 1 clic sin registro).
+def modo_demo_enabled() -> bool:
+    """True si el Modo Demo de acceso en 1 clic está habilitado.
+
+    Se evalúa dinámicamente (como ``es_produccion``) para que los tests y los
+    cambios de entorno en caliente (``monkeypatch.setenv``) surtan efecto de
+    inmediato. Con ``DEMO_MODE_ENABLED=false`` el endpoint ``POST /auth/demo``
+    responde 403 y la aplicación no ofrece el acceso de 1 clic.
+    """
+    valor = os.environ.get("DEMO_MODE_ENABLED", "true").strip().lower()
+    return valor not in ("0", "false", "no", "off")
+
+
+def demo_ia_limite_dia() -> int:
+    """Propuestas de IA por día permitidas a las cuentas del Modo Demo.
+
+    ``0`` desactiva el asistente de IA para el Modo Demo. El valor se lee del
+    entorno en cada llamada para poder ajustarlo sin reiniciar la aplicación.
+    """
+    try:
+        limite = int(os.environ.get("DEMO_IA_LIMITE_DIA", "3"))
+    except ValueError:
+        return 3
+    return max(0, limite)
+
+
 # Asistente de IA (Groq): modelo y timeout configurables por entorno.
 GROQ_MODEL: str = os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b")
 try:

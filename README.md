@@ -124,6 +124,12 @@ lógica del plan español.
 
 ### Plataforma y seguridad
 
+- **Modo Demo en 1 clic (sin registro)**: cualquier visitante abre una sesión de
+  prueba con un botón, sin crear cuenta ni contraseña. La cuenta demo está
+  **aislada** (empresa, terceros y diario propios, con asientos PGC cuadrados
+  precargados), marcada como demo, **se borra automáticamente a las 24 h**, no
+  puede usar funciones de profesor ni de administración y tiene una **cuota de
+  IA reducida**. Se puede desactivar con `DEMO_MODE_ENABLED=false`.
 - **PWA instalable** (`manifest.json` + `sw.js`), modo claro/oscuro y diseño
   adaptable a móvil y escritorio.
 - **Multiempresa**: varias empresas por usuario, con roles (administrador,
@@ -260,6 +266,25 @@ La aplicación queda disponible en <http://127.0.0.1:8000>. En modo
 `development` la documentación interactiva de la API está en
 <http://127.0.0.1:8000/docs>.
 
+### Probar la aplicación sin registro (Modo Demo)
+
+Al abrir la aplicación, el botón **«Probar Modo Demo (sin registro)»** (en el
+diálogo de acceso y en la barra superior) abre una sesión de prueba al
+instante:
+
+- No hace falta crear cuenta ni escribir contraseña.
+- La sesión trae una **empresa de ejemplo con terceros y 3 asientos PGC
+  cuadrados** ya cargados, para poder trabajar en el Diario y en Aprende desde
+  el primer momento.
+- Cada visitante tiene su **propia cuenta aislada** (`@demo.correo-ficticio.es`);
+  dos sesiones demo nunca ven los datos de la otra.
+- Las cuentas demo **no pueden** crear empresas, gestionar miembros ni usar el
+  módulo de profesor, y su cuota del asistente de IA es menor.
+- Todo lo creado en una sesión demo **se borra automáticamente 24 h después**.
+
+Para desactivarlo (por ejemplo, en una instalación privada), pon
+`DEMO_MODE_ENABLED=false` en el `.env` y reinicia la aplicación.
+
 ### Variables de entorno
 
 Las essentials están en `.env.example`:
@@ -270,6 +295,8 @@ Las essentials están en `.env.example`:
 | `SECRET_KEY` | Clave de firma de los tokens JWT. **Nunca** la publiques ni la subas al repositorio. |
 | `TOKEN_MINUTOS` | Duración de la sesión en minutos (60 por defecto). |
 | `PASSWORD_RESET_MODE` | `dev` (devuelve el token para probar) o `email`. En producción se fuerza `email`. |
+| `DEMO_MODE_ENABLED` | `true` (por defecto) habilita el acceso en 1 clic al Modo Demo. Con `false` la ruta `POST /auth/demo` responde 403 y el botón avisa de que el modo no está disponible. |
+| `DEMO_IA_LIMITE_DIA` | Propuestas del asistente de IA permitidas por día y cuenta demo (`3` por defecto; `0` desactiva la IA en el Modo Demo). |
 | `DATABASE_URL` | `sqlite:///./classic_apunte.db` en local o `postgresql+psycopg2://…` en producción. |
 | `ALLOWED_ORIGINS` | Orígenes permitidos, separados por comas. En producción **no** puede ser `*`. |
 | `GROQ_API_KEY` | Clave de Groq para el asistente de IA. Sin ella, el módulo responde que no está disponible. |

@@ -26,6 +26,9 @@ class UsuarioDB(Base):
     totp_secret: Mapped[Optional[str]] = mapped_column(String(64), nullable=True, default=None)
     totp_activo: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False, server_default="0")
     # TOTP-DB-FIN
+    # Modo Demo (acceso en 1 clic sin registro). Las cuentas demo se aíslan,
+    # no pueden usar funciones de profesor/admin y se borran a las 24 h.
+    es_demo: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False, server_default="0")
 
     hojas: Mapped[List["HojaDB"]] = relationship(
         back_populates="usuario",

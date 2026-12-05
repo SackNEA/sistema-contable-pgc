@@ -25,6 +25,7 @@ from app.core.security import (
     _get_active_secret_key,
     _get_token_minutos,
     auth_bearer_scheme,
+    demo_rate_limiter,
     hash_reset_token,
     ia_rate_limiter,
     login_rate_limiter,

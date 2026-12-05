@@ -815,6 +815,17 @@
         <button type="button" id="auth-btn-submit" onclick="authEnviar()" class="w-full bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white font-bold py-2.5 rounded-xl text-sm transition shadow-sm active:scale-95">
           <span id="auth-btn-submit-txt">Entrar</span>
         </button>
+        <!-- MODO-DEMO-BTN-INICIO -->
+        <div class="rounded-2xl border border-dashed border-blue-200 dark:border-blue-800 bg-blue-50/60 dark:bg-blue-950/30 p-3 space-y-2">
+          <button type="button" id="auth-btn-demo" onclick="authIniciarDemo()" class="w-full bg-white dark:bg-slate-900 hover:bg-blue-50 dark:hover:bg-slate-800 border border-blue-300 dark:border-blue-700 text-blue-700 dark:text-blue-300 font-bold py-2.5 rounded-xl text-sm transition shadow-sm active:scale-95 disabled:opacity-50 flex items-center justify-center gap-2">
+            <i class="fa-solid fa-bolt text-amber-500"></i>
+            <span id="auth-btn-demo-txt">Probar Modo Demo (sin registro)</span>
+          </button>
+          <p class="text-[10px] text-slate-500 dark:text-slate-400 text-center leading-relaxed">
+            Abre una cuenta de prueba aislada con datos ficticios. Sin registro y sin contraseña.
+          </p>
+        </div>
+        <!-- MODO-DEMO-BTN-FIN -->
         <button type="button" id="auth-btn-anon" onclick="authContinuarSinCuenta()" class="w-full text-center text-xs font-semibold text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 transition py-1">
           Continuar sin cuenta
         </button>
@@ -4237,11 +4248,14 @@ function authSesionValida(raw, ahoraMs) {
   const nombre = u.nombre != null ? String(u.nombre).trim() : null;
   const rol = String(u.rol ?? 'alumno').trim();
   const compartido = Boolean(raw.compartido);
+  // MODO-DEMO: la marca de sesión demo se conserva al recargar la página.
+  const esDemo = Boolean(raw.esDemo || u.esDemo || u.es_demo);
   return {
     token,
     expiraEn,
-    usuario: { id, email, nombre, rol },
-    compartido
+    usuario: { id, email, nombre, rol, esDemo },
+    compartido,
+    esDemo
   };
 }
 
@@ -4329,6 +4343,16 @@ function authMensajeError(contexto, status, data, retryAfterSeg) {
         return "Contraseña incorrecta.";
       }
       return "Tu sesión ha caducado. Inicia sesión de nuevo.";
+    }
+  }
+
+  // MODO-DEMO: mensajes propios del acceso en 1 clic.
+  if (contexto === 'demo') {
+    if (st === 403 || st === 404) {
+      return "El Modo Demo no está disponible en esta instalación.";
+    }
+    if (st === 422) {
+      return "No se pudo abrir la sesión de demostración.";
     }
   }
 
@@ -4825,7 +4849,7 @@ async function authEnviar() {
   }
 }
 
-async function authCompletarLogin(dataToken, compartido) {
+async function authCompletarLogin(dataToken, compartido, opciones = {}) {
   const token = dataToken.access_token;
   const resMe = await authPeticion('/auth/me', { method: 'GET', token });
 
@@ -4836,22 +4860,28 @@ async function authCompletarLogin(dataToken, compartido) {
 
   const usuario = resMe.data;
 
-  // Importación opcional de datos anónimos
-  try {
-    const rawAnon = localStorage.getItem('pgc_estado_v3:anon');
-    if (rawAnon && authEstadoTieneDatos(rawAnon)) {
-      const acepta = confirm("Tienes datos guardados en este navegador sin cuenta. ¿Quieres copiarlos a tu cuenta? Seguirán también en el modo sin cuenta. Si tu cuenta ya tiene datos en este navegador, no se sobrescriben.");
-      if (acepta) {
-        authImportarAnon(localStorage, usuario.id);
+  // Importación opcional de datos anónimos (en el Modo Demo no se importa nada:
+  // la cuenta demo ya viene precargada y debe quedarse aislada).
+  if (opciones.importarAnon !== false) {
+    try {
+      const rawAnon = localStorage.getItem('pgc_estado_v3:anon');
+      if (rawAnon && authEstadoTieneDatos(rawAnon)) {
+        const acepta = confirm("Tienes datos guardados en este navegador sin cuenta. ¿Quieres copiarlos a tu cuenta? Seguirán también en el modo sin cuenta. Si tu cuenta ya tiene datos en este navegador, no se sobrescriben.");
+        if (acepta) {
+          authImportarAnon(localStorage, usuario.id);
+        }
       }
-    }
-  } catch (_) {}
+    } catch (_) {}
+  }
+
+  const esDemo = Boolean(opciones.esDemo || dataToken.es_demo || usuario.esDemo || usuario.es_demo);
 
   const sesion = {
     token,
     expiraEn: Date.now() + (Number(dataToken.expires_in) || 720 * 60) * 1000,
-    usuario,
-    compartido
+    usuario: { ...usuario, esDemo },
+    compartido,
+    esDemo
   };
 
   authGuardarSesion(sesion);
@@ -4861,6 +4891,41 @@ async function authCompletarLogin(dataToken, compartido) {
 
   location.reload();
 }
+
+// MODO-DEMO-INICIO
+// Acceso en 1 clic: pide una sesión de demostración al servidor y la guarda
+// igual que un inicio de sesión normal (mismo JWT, mismo almacenamiento).
+async function authIniciarDemo() {
+  if (authEnviando) return;
+
+  authEnviando = true;
+  const btn = document.getElementById('auth-btn-demo');
+  const btnTxt = document.getElementById('auth-btn-demo-txt');
+  if (btn) btn.disabled = true;
+  if (btnTxt) btnTxt.textContent = 'Abriendo el Modo Demo...';
+
+  try {
+    const res = await authPeticion('/auth/demo', { method: 'POST' });
+
+    if (res.status !== 200 || !res.data?.access_token) {
+      // Si se pidió desde la cabecera, el aviso se muestra en el propio
+      // diálogo de acceso (si no, el usuario no vería el error).
+      const overlay = document.getElementById('auth-overlay');
+      if (overlay && overlay.classList.contains('hidden')) {
+        authAbrirOverlay('login');
+      }
+      authMostrarError(authMensajeError('demo', res.status, res.data, res.retryAfter));
+      return;
+    }
+
+    await authCompletarLogin(res.data, false, { esDemo: true, importarAnon: false });
+  } finally {
+    authEnviando = false;
+    if (btn) btn.disabled = false;
+    if (btnTxt) btnTxt.textContent = 'Probar Modo Demo (sin registro)';
+  }
+}
+// MODO-DEMO-FIN
 
 async function authDescargarDatosRGPD() {
   const token = (typeof AUTH_SESION !== 'undefined' && AUTH_SESION?.token) ? AUTH_SESION.token : '';
@@ -5693,6 +5758,12 @@ function authRenderCabecera() {
 
   if (!authHaySesion()) {
     cont.innerHTML = `
+      <!-- MODO-DEMO-CABECERA-INICIO -->
+      <button type="button" onclick="authIniciarDemo()" title="Probar el Modo Demo sin registro" aria-label="Probar el Modo Demo sin registro" class="p-2 sm:px-3 sm:py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center gap-1.5 text-xs font-semibold active:scale-95 shadow-sm">
+        <i class="fa-solid fa-bolt text-amber-400"></i>
+        <span class="hidden sm:inline">Probar demo</span>
+      </button>
+      <!-- MODO-DEMO-CABECERA-FIN -->
       <button type="button" onclick="authAbrirOverlay('login')" title="Iniciar sesión" aria-label="Iniciar sesión" class="p-2 sm:px-3 sm:py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center gap-1.5 text-xs font-semibold active:scale-95 shadow-sm">
         <i class="fa-solid fa-right-to-bracket text-blue-400"></i>
         <span class="hidden sm:inline">Iniciar sesión</span>
@@ -5709,6 +5780,13 @@ function authRenderCabecera() {
     const nombreEmp = esc(empActiva ? empActiva.nombre : 'Mi empresa');
     const rolActual = empActiva ? empActiva.rol : 'admin';
 
+    // MODO-DEMO: las cuentas demo no gestionan empresas ni miembros.
+    const esDemo = Boolean(AUTH_SESION.esDemo || u.esDemo);
+    const badgeDemo = esDemo ? `
+        <span id="auth-badge-demo" title="Sesión de demostración: los datos se borran automáticamente en 24 h" class="px-2.5 py-1.5 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-300 text-[10px] font-bold uppercase tracking-wider flex items-center gap-1.5">
+          <i class="fa-solid fa-flask text-amber-400"></i><span class="hidden sm:inline">Modo Demo</span>
+        </span>` : '';
+
     const itemsEmpresas = (empresasEstado.lista || []).map(emp => {
       const activa = (emp.id === empresasEstado.activaId);
       return `
@@ -5721,6 +5799,7 @@ function authRenderCabecera() {
 
     cont.innerHTML = `
       <div class="flex items-center gap-2">
+        ${badgeDemo}
         <!-- Selector de Empresa Activa -->
         <div class="relative">
           <button type="button" id="empresa-btn-selector" onclick="empresasToggleMenuSelector()" aria-expanded="false" aria-haspopup="true" title="Empresa activa: ${nombreEmp}" class="p-2 sm:px-3 sm:py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center gap-2 text-xs font-semibold active:scale-95 shadow-sm max-w-[150px] sm:max-w-[210px]">
@@ -5737,12 +5816,13 @@ function authRenderCabecera() {
             <div class="max-h-48 overflow-y-auto space-y-1 py-1">
               ${itemsEmpresas}
             </div>
+            ${esDemo ? '' : `
             <div class="border-t border-slate-100 dark:border-slate-800 pt-1">
               <button type="button" onclick="empresasAbrirModal()" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-teal-600 dark:text-teal-400 hover:bg-teal-50 dark:hover:bg-teal-950/40 transition flex items-center gap-2">
                 <i class="fa-solid fa-gear"></i>
                 <span>Gestionar empresas...</span>
               </button>
-            </div>
+            </div>`}
           </div>
         </div>
 
@@ -5759,10 +5839,11 @@ function authRenderCabecera() {
               <p class="text-[11px] font-bold text-slate-800 dark:text-slate-100 truncate">${etiqueta}</p>
               <p class="text-[10px] text-slate-400 truncate">${esc(u.email)}</p>
             </div>
+            ${esDemo ? '' : `
             <button type="button" onclick="empresasAbrirModal()" role="menuitem" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center gap-2">
               <i class="fa-solid fa-building-user text-teal-500"></i>
               <span>Mis empresas y miembros</span>
-            </button>
+            </button>`}
             <!-- 2FA-BTN-MENU-INICIO -->
             <button type="button" onclick="totpAbrirModal()" role="menuitem" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center gap-2">
               <i class="fa-solid fa-shield-halved text-teal-500"></i>

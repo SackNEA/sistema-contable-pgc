@@ -41,7 +41,7 @@ from app.core.middleware import (
     aplicar_cabeceras_seguridad,
 )
 from app.db import Base, SessionLocal, motor
-from app.services import cargar_ejercicios
+from app.services import cargar_ejercicios, limpiar_demos_antiguos
 
 warnings.filterwarnings(
     "ignore",
@@ -86,6 +86,7 @@ async def lifespan(_app: FastAPI):
             conn.execute(text("ALTER TABLE usuario ADD COLUMN IF NOT EXISTS consentimiento_rgpd_en TIMESTAMP;"))
             conn.execute(text("ALTER TABLE usuario ADD COLUMN IF NOT EXISTS reset_token VARCHAR(128);"))
             conn.execute(text("ALTER TABLE usuario ADD COLUMN IF NOT EXISTS reset_token_expira TIMESTAMP;"))
+            conn.execute(text("ALTER TABLE usuario ADD COLUMN IF NOT EXISTS es_demo BOOLEAN NOT NULL DEFAULT FALSE;"))
             conn.execute(text("ALTER TABLE tarea_grupo ADD COLUMN IF NOT EXISTS fecha_limite TIMESTAMP;"))
             conn.execute(text("ALTER TABLE factura ADD COLUMN IF NOT EXISTS hash_registro VARCHAR(64);"))
             conn.execute(text("ALTER TABLE factura ADD COLUMN IF NOT EXISTS hash_anterior VARCHAR(64);"))
@@ -105,6 +106,8 @@ async def lifespan(_app: FastAPI):
                 conn.execute(text("ALTER TABLE usuario ADD COLUMN reset_token VARCHAR(128);"))
             if "reset_token_expira" not in cols_usr:
                 conn.execute(text("ALTER TABLE usuario ADD COLUMN reset_token_expira DATETIME;"))
+            if "es_demo" not in cols_usr:
+                conn.execute(text("ALTER TABLE usuario ADD COLUMN es_demo BOOLEAN NOT NULL DEFAULT 0;"))
             cols_tg = [r[1] for r in conn.execute(text("PRAGMA table_info(tarea_grupo);")).fetchall()]
             if "fecha_limite" not in cols_tg:
                 conn.execute(text("ALTER TABLE tarea_grupo ADD COLUMN fecha_limite DATETIME;"))
@@ -122,6 +125,17 @@ async def lifespan(_app: FastAPI):
             cargar_ejercicios(session, ruta_ejercicios)
     else:
         logger.warning("No se encontró el archivo de ejercicios en '%s'", ruta_ejercicios)
+
+    # Limpieza de las cuentas del Modo Demo caducadas (más de 24 h). Se hace al
+    # arrancar para que no se acumulen aunque nadie vuelva a usar el modo demo.
+    try:
+        with SessionLocal() as session:
+            demos_borradas = limpiar_demos_antiguos(session)
+            if demos_borradas:
+                logger.info("Cuentas del Modo Demo eliminadas: %s", demos_borradas)
+    except Exception:
+        logger.warning("No se pudieron limpiar las cuentas antiguas del Modo Demo", exc_info=True)
+
     yield
 
 

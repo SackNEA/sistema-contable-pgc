@@ -5,6 +5,21 @@ Reexporta todos los nombres que antes vivían en ``main.py`` para que
 """
 from app.services.auditoria import _registrar_actividad
 from app.services.ejercicios import _evaluar_variante, cargar_ejercicios
+from app.services.demo import (
+    ASIENTOS_DEMO,
+    ASIENTOS_DEMO_ONECLICK,
+    DEMO_TTL_HORAS,
+    DOMINIO_DEMO,
+    EMPRESA_DEMO,
+    NOMBRE_DEMO,
+    NOMBRE_HOJA_DEMO,
+    TERCEROS_DEMO,
+    crear_hoja_demo,
+    crear_sesion_demo,
+    crear_terceros_demo,
+    email_demo_aleatorio,
+    limpiar_demos_antiguos,
+)
 from app.services.empresas import (
     _empresa_por_defecto_existente,
     _empresa_por_defecto_id,
@@ -82,4 +97,17 @@ __all__ = [
     "_empresa_por_defecto_id",
     "_empresa_por_defecto_existente",
     "_filtro_empresa_id",
+    "ASIENTOS_DEMO",
+    "ASIENTOS_DEMO_ONECLICK",
+    "DEMO_TTL_HORAS",
+    "DOMINIO_DEMO",
+    "EMPRESA_DEMO",
+    "NOMBRE_DEMO",
+    "NOMBRE_HOJA_DEMO",
+    "TERCEROS_DEMO",
+    "crear_hoja_demo",
+    "crear_sesion_demo",
+    "crear_terceros_demo",
+    "email_demo_aleatorio",
+    "limpiar_demos_antiguos",
 ]

@@ -209,6 +209,10 @@
   ],
   [
     "POST",
+    "/auth/demo"
+  ],
+  [
+    "POST",
     "/auth/login"
   ],
   [

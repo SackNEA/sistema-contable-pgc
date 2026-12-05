@@ -13,6 +13,7 @@ from app.schemas import (
     LoginIn,
     PasswordRecuperarIn,
     PasswordRestablecerIn,
+    TokenDemoOut,
     TokenOut,
     TotpActivarIn,
     TotpConfigurarOut,
@@ -27,6 +28,8 @@ from app.services import (
     _serializar_factura,
     _serializar_hoja,
     _serializar_tercero,
+    crear_sesion_demo,
+    limpiar_demos_antiguos,
 )
 from app.api.deps import get_usuario_actual
 from app.core.security import (
@@ -34,6 +37,7 @@ from app.core.security import (
     _get_active_secret_key,
     _get_token_minutos,
     auth_bearer_scheme,
+    demo_rate_limiter,
     hash_reset_token,
     login_rate_limiter,
     password_reset_confirm_rate_limiter,
@@ -41,7 +45,7 @@ from app.core.security import (
     ph,
     registro_rate_limiter,
 )
-from app.core.config import modo_recuperacion_password
+from app.core.config import modo_demo_enabled, modo_recuperacion_password
 from app.db import _escritura, get_session
 from app.core import clock
 from argon2.exceptions import InvalidHashError
@@ -262,6 +266,61 @@ async def login(
         "access_token": token,  # nosec B105
         "token_type": "bearer",
         "expires_in": token_minutos * 60,
+    }
+
+
+@router.post("/auth/demo", response_model=TokenDemoOut, summary="Abrir una sesión de Modo Demo (sin registro)")
+def abrir_sesion_demo(
+    request: Request,
+    session: Session = Depends(get_session),
+):
+    """Abre una sesión de demostración en 1 clic, sin registro ni contraseña.
+
+    La cuenta creada está aislada (empresa, terceros y diario propios),
+    marcada como demo (``es_demo``) y se elimina automáticamente 24 h después.
+    """
+    if not modo_demo_enabled():
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="El Modo Demo no está disponible en esta instalación.",
+        )
+
+    client_ip = request.client.host if request.client else "127.0.0.1"
+    bloqueado, retry_after = demo_rate_limiter.is_blocked(client_ip)
+    if bloqueado:
+        raise HTTPException(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            detail="Demasiadas sesiones demo desde esta ubicación. Inténtalo más tarde.",
+            headers={"Retry-After": str(retry_after)},
+        )
+    demo_rate_limiter.record(client_ip)
+
+    ahora = clock._ahora()
+    with _escritura:
+        # Limpieza oportunista: las cuentas demo de más de 24 h se eliminan.
+        limpiar_demos_antiguos(session, ahora)
+        usuario = crear_sesion_demo(session, ahora)
+
+    token_minutos = _get_token_minutos()
+    # El JWT se valida con el reloj real: no usar clock._ahora() (los tests lo falsean)
+    emitido = datetime.now(timezone.utc)
+    caduca = emitido + timedelta(minutes=token_minutos)
+    payload = {
+        "sub": str(usuario.id),
+        "email": usuario.email,
+        "rol": usuario.rol,
+        "es_demo": True,
+        "jti": secrets.token_hex(16),
+        "iat": int(emitido.timestamp()),
+        "exp": int(caduca.timestamp()),
+    }
+    token = jwt.encode(payload, _get_active_secret_key(), algorithm="HS256")
+    return {
+        # JWT generado en tiempo de ejecución: no es un secreto hardcodeado.
+        "access_token": token,  # nosec B105
+        "token_type": "bearer",
+        "expires_in": token_minutos * 60,
+        "es_demo": True,
     }
 
 

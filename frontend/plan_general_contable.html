@@ -4498,9 +4498,12 @@ function authBorrarDatosUsuario(store, uid) {
 // Purga INMEDIATA y síncrona del token de sesión (sin red, sin recarga).
 // Cada almacén se limpia en su propio try/catch: si uno falla (por ejemplo,
 // por cuotas de almacenamiento), el token sigue borrándose del otro.
+// También se borra la empresa activa de sessionStorage: es un dato de
+// sesión y no debe sobrevivir a una credencial muerta.
 function authPurgarSesionLocal() {
   try { sessionStorage.removeItem(AUTH_CLAVE_SESION); } catch (_) {}
   try { localStorage.removeItem(AUTH_CLAVE_SESION); } catch (_) {}
+  try { sessionStorage.removeItem('empresa_activa_id'); } catch (_) {}
 }
 
 // --- Manejo de sesión y almacenamiento ---
@@ -4533,6 +4536,10 @@ function authLeerSesion() {
 
 function authGuardarSesion(sesion) {
   if (!sesion) return;
+  // Una sesión nueva reinicia el estado de credencial muerta: a partir de
+  // aquí la aplicación vuelve a poder hacer peticiones autenticadas.
+  auth401Procesado = false;
+  authCaducadaAvisada = false;
   const jsonStr = JSON.stringify(sesion);
   try {
     if (sesion.compartido) {
@@ -4557,6 +4564,12 @@ function authClave(base) {
 
 let authCaducadaAvisada = false;
 
+// Marca que el servidor ya rechazó el token con un 401 (caducado, revocado
+// o firmado con otra SECRET_KEY). Es el bloqueo global que impide que
+// cualquier función vuelva a pedir /empresas, a llamar a /auth/logout o a
+// recargar la página en bucle con una credencial muerta.
+let auth401Procesado = false;
+
 // Invalida la sesión local de forma inmediata y síncrona: borra el token de
 // sessionStorage/localStorage y anula la referencia en memoria. Es la clave
 // para que un 401 del servidor no dispare el bucle
@@ -4568,10 +4581,23 @@ function authInvalidarSesionLocal() {
   AUTH_SESION = null;
 }
 
+// Punto único de entrada ante un 401 del servidor con token: marca el
+// incidente y purga la sesión de forma INMEDIATA y SÍNCRONA (antes de
+// repintar la interfaz o de recargar). A partir de aquí authHaySesion()
+// devuelve false, de modo que ni la carga de empresas, ni los sondeos, ni
+// los reintentos de sincronización vuelven a usar el token muerto.
+function authProcesar401(ruta) {
+  auth401Procesado = true;
+  authAlSesionCaducada();
+}
+
 function authAlSesionCaducada() {
+  // La purga es SIEMPRE síncrona e inmediata, aunque el aviso ya se haya
+  // mostrado antes: es la garantía de que no queda ninguna credencial
+  // utilizable ni en memoria ni en el almacenamiento del navegador.
+  authInvalidarSesionLocal();
   if (authCaducadaAvisada) return;
   authCaducadaAvisada = true;
-  authInvalidarSesionLocal();
   if (typeof mostrarAviso === 'function') {
     mostrarAviso("Tu sesión ha caducado. Inicia sesión de nuevo para sincronizar; tus cambios siguen guardados en este navegador.");
   }
@@ -4579,11 +4605,35 @@ function authAlSesionCaducada() {
 }
 
 function authHaySesion() {
+  // Tras un 401 el token ya no sirve: la sesión se da por cerrada aunque el
+  // "expiraEn" local todavía no haya llegado. Sin esta comprobación, el
+  // "expiraEn" local (que puede valer horas) mantendría viva la sesión
+  // muerta y las peticiones volverían a repetirse.
+  if (auth401Procesado) return false;
   if (!AUTH_SESION) return false;
   if (Date.now() >= AUTH_SESION.expiraEn) {
     authAlSesionCaducada();
     return false;
   }
+  return true;
+}
+
+// Decide si un 401 debe invalidar la sesión. NO lo hacen:
+//  - las peticiones sin token (login, registro, Modo Demo): el 401 describe
+//    unas credenciales incorrectas, no una sesión muerta;
+//  - las rutas del flujo de acceso (login/registro/demo), donde un 401
+//    siempre son credenciales incorrectas;
+//  - el 401 de "Contraseña incorrecta" (eliminar la cuenta o desactivar el
+//    doble factor): describe el error de la operación y la sesión sigue
+//    siendo válida.
+function auth401EsSesionMuerta(ruta, opciones = {}, data = null) {
+  if (!opciones || !opciones.token) return false;
+  const detalle = String((data && data.detail) != null ? data.detail : '');
+  if (detalle === 'Contraseña incorrecta') return false;
+  let r = String(ruta || '');
+  const m = r.match(/^[a-z][a-z0-9+.-]*:\/\/[^/]+(\/.*)?$/i);
+  if (m) r = m[1] || '/';
+  if (r.startsWith('/auth/login') || r.startsWith('/auth/registro') || r.startsWith('/auth/demo')) return false;
   return true;
 }
 
@@ -4633,6 +4683,14 @@ async function authPeticion(ruta, opciones = {}) {
     const rawRetry = res.headers.get('Retry-After');
     const retryNum = Number(rawRetry);
     const retryAfter = Number.isFinite(retryNum) && retryNum > 0 ? retryNum : null;
+    if (res.status === 401 && auth401EsSesionMuerta(ruta, opciones, data)) {
+      // El servidor ha rechazado el token. Se purga la sesión de inmediato y
+      // de forma síncrona, antes de devolver el control a quien hizo la
+      // petición: así el token muerto no puede reutilizarse en ninguna
+      // petición posterior (ni /empresas, ni /auth/logout) y se corta el
+      // bucle de reintentos.
+      authProcesar401(ruta);
+    }
     return { status: res.status, data, retryAfter, red: false };
   } catch (_) {
     clearTimeout(timer);
@@ -5025,7 +5083,7 @@ function authCerrarSesion() {
     location.reload();
   };
 
-  if (tokenLogout) {
+  if (tokenLogout && !auth401Procesado) {
     try {
       const baseLogout = (typeof API_URL !== 'undefined' && API_URL) ? API_URL : '';
       fetch(baseLogout + '/auth/logout', {
@@ -5041,6 +5099,9 @@ function authCerrarSesion() {
     // Red de seguridad: si la petición se queda colgada, se recarga igualmente.
     setTimeout(recargar, 1500);
   } else {
+    // Sin token, o con un token que el servidor ya rechazó (401 previo): no
+    // se llama a /auth/logout (el servidor respondería 401 y la recarga se
+    // repetiría) y la página se recarga una única vez.
     setTimeout(recargar, 0);
   }
 
@@ -5202,7 +5263,10 @@ let empresasEstado = {
 };
 
 function empresasLimpiarEstado() {
-  empresasEstado = { lista: [], activaId: null, rolActivo: 'admin', cargando: false, cargado: false };
+  // Si el token ya es inválido, la lista no vuelve a "cargarse": se mantiene
+  // el estado bloqueado para que authRenderCabecera() no reactive el bucle
+  // de peticiones con una credencial muerta.
+  empresasEstado = { lista: [], activaId: null, rolActivo: 'admin', cargando: false, cargado: auth401Procesado };
 }
 
 function empresasBadgeHtml(rol) {
@@ -5217,19 +5281,22 @@ function empresasBadgeHtml(rol) {
 }
 
 async function empresasCargarLista(forzarId = null) {
-  if (!authHaySesion() || empresasEstado.cargando) return;
+  // Si el servidor ya rechazó el token (401) no se vuelve a pedir la lista:
+  // reintentarlo con la misma credencial muerta reproduciría el bucle
+  // "GET /empresas -> 401 -> repintar -> GET /empresas -> 401 ...".
+  if (auth401Procesado || !authHaySesion() || empresasEstado.cargando) return;
   empresasEstado.cargando = true;
 
   try {
     const token = (AUTH_SESION && AUTH_SESION.token) ? AUTH_SESION.token : '';
     const res = await authPeticion('/empresas', { token });
 
-    // 401: el token ya no sirve (caducado o revocado en el servidor). Se
-    // purga de inmediato y NO se reintenta ni se recarga la página: recargar
+    // 401: el token ya no sirve (caducado, revocado o firmado con otra
+    // SECRET_KEY). authPeticion ya ha purgado la sesión de forma síncrona;
+    // aquí solo se corta el reintento y NO se recarga la página: recargar
     // volvería a pedir /empresas con el mismo token y repetiría el bucle.
     if (res && res.status === 401) {
-      authInvalidarSesionLocal();
-      authAlSesionCaducada();
+      authProcesar401('/empresas');
       return;
     }
 
@@ -5770,7 +5837,7 @@ function authRenderCabecera() {
       </button>
     `;
   } else {
-    if (empresasEstado.lista.length === 0 && !empresasEstado.cargando && !empresasEstado.cargado) {
+    if (!auth401Procesado && empresasEstado.lista.length === 0 && !empresasEstado.cargando && !empresasEstado.cargado) {
       empresasCargarLista();
     }
 
@@ -6216,7 +6283,9 @@ function authIniciar() {
         }
         if (respuesta.status === 401) {
           // Sin sesión o sesión caducada: se trata como "sin conexión" para que la cola NO se descarte.
-          if (token) authAlSesionCaducada();
+          // Si llevaba token, el servidor ha rechazado la credencial: se purga
+          // de inmediato y de forma síncrona para que no se repitan peticiones.
+          if (token) authProcesar401(url);
           return { estado: 'red', data: null, sinSesion: true };
         }
         if (respuesta.status >= 500 || respuesta.status === 408 || respuesta.status === 429) {
@@ -6230,7 +6299,7 @@ function authIniciar() {
     }
 
     async function sincronizarPendientes() {
-      if (!API_URL || sincronizando || !authHaySesion()) return;
+      if (!API_URL || sincronizando || auth401Procesado || !authHaySesion()) return;
       if (cola.put.size === 0 && cola.del.size === 0 && cola.pull.size === 0) return;
 
       sincronizando = true;
@@ -6362,8 +6431,14 @@ function authIniciar() {
       }
 
       if (sinConexion) {
-        esperaReintento = Math.min(Math.max(esperaReintento * 2, ESPERA_MIN), ESPERA_MAX);
-        programarSync(esperaReintento);
+        if (auth401Procesado) {
+          // El servidor ya rechazó el token: NO se reintenta. La cola queda
+          // guardada en localStorage y se retomará al iniciar sesión de nuevo.
+          esperaReintento = 0;
+        } else {
+          esperaReintento = Math.min(Math.max(esperaReintento * 2, ESPERA_MIN), ESPERA_MAX);
+          programarSync(esperaReintento);
+        }
       } else {
         esperaReintento = 0;
         if (cola.put.size > 0 || cola.del.size > 0 || cola.pull.size > 0) programarSync();
@@ -13023,7 +13098,8 @@ async function tercerosCargarLista() {
       tercerosCacheCargada = true;
       tercerosRenderizarTabla();
     } else if (res.status === 401) {
-      if (typeof mostrarAviso === 'function') mostrarAviso("Sesión expirada. Inicie sesión nuevamente.");
+      // La sesión ya se ha purgado de forma síncrona en authPeticion y el
+      // aviso de caducidad ya se ha mostrado: no se duplica el mensaje.
     }
   } catch (e) {
     console.error("Error al obtener la lista de terceros:", e);
@@ -13491,7 +13567,8 @@ async function facturasCalcularBorrador() {
         : (res.data?.detail || "Datos de factura inválidos.");
       if (typeof mostrarAviso === 'function') mostrarAviso(detalle);
     } else if (res.status === 401) {
-      if (typeof mostrarAviso === 'function') mostrarAviso("Sesión expirada. Inicie sesión de nuevo.");
+      // La sesión ya se ha purgado de forma síncrona en authPeticion y el
+      // aviso de caducidad ya se ha mostrado: no se duplica el mensaje.
     } else {
       if (typeof mostrarAviso === 'function') mostrarAviso(res.data?.detail || "Error al calcular el borrador de la factura.");
     }

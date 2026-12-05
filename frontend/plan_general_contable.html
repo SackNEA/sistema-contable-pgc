@@ -222,6 +222,13 @@
         page-break-inside: avoid !important;
       }
     }
+
+    /* ===== Pantalla de bienvenida (landing) =====
+       Mientras está abierta, el documento no hace scroll detrás: la propia
+       pantalla es la que se desplaza. */
+    body.landing-abierto {
+      overflow: hidden !important;
+    }
   </style>
 
   <!-- ===== ESTILO AZUL (alternativo opcional) =====
@@ -528,6 +535,166 @@
   </style>
 </head>
 <body class="bg-slate-100 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-full flex flex-col transition-colors duration-200">
+
+  <!-- ===== PANTALLA DE BIENVENIDA (LANDING) =====
+       Se muestra al abrir la aplicación sin sesión iniciada. En cuanto el
+       usuario entra (inicia sesión, usa el Modo Demo o explora las guías) se
+       oculta para no estorbar en la aplicación normal.
+       Iconos: sólo Font Awesome vectorial (nada de emojis). -->
+  <section id="landing-bienvenida" class="hidden fixed inset-0 z-[55] overflow-y-auto bg-slate-100 dark:bg-slate-950 text-slate-800 dark:text-slate-100">
+    <div class="min-h-full max-w-6xl mx-auto px-4 py-8 md:py-12 flex flex-col gap-10">
+
+      <!-- Barra superior de la bienvenida -->
+      <div class="flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="bg-blue-600 p-2.5 rounded-xl text-white shadow-lg shadow-blue-500/30">
+            <i class="fa-solid fa-book-bookmark text-xl"></i>
+          </div>
+          <div>
+            <h1 class="text-lg sm:text-xl font-bold leading-tight tracking-tight text-slate-900 dark:text-slate-100">Sistema Contable PGC</h1>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Plataforma educativa de contabilidad</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="toggleEstiloAzul()" title="Cambiar entre Estilo Clásico y Estilo Azul" aria-label="Cambiar entre Estilo Clásico y Estilo Azul" class="p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sky-500 hover:text-sky-400 transition">
+            <i id="landing-estilo-azul-icon" class="fa-solid fa-palette"></i>
+          </button>
+          <button type="button" onclick="toggleDarkMode()" title="Cambiar Modo Claro/Oscuro" aria-label="Cambiar Modo Claro/Oscuro" class="p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-amber-500 hover:text-amber-400 transition">
+            <i id="landing-theme-icon" class="fa-solid fa-moon"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Presentación y acceso -->
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-7 space-y-6">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-300 text-[11px] font-bold uppercase tracking-wider">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <span>Contabilidad práctica desde el primer clic</span>
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-bold leading-tight tracking-tight text-slate-900 dark:text-slate-100">
+            Sistema Contable PGC
+          </h2>
+          <p class="text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-300">
+            Una aplicación de contabilidad que sigue el <strong>Plan General de Contabilidad (PGC)</strong> español: el mismo asiento que haces en clase, con su Debe y su Haber, pero con el Diario y el Mayor sincronizados al instante y con corrección pedagógica explicada paso a paso.
+          </p>
+          <ul class="space-y-2.5">
+            <li class="flex items-start gap-2.5 text-sm text-slate-600 dark:text-slate-300">
+              <i class="fa-solid fa-circle-check text-emerald-500 mt-1"></i>
+              <span><strong>Diario y Mayor sincronizados</strong>: cada asiento se refleja al momento en el libro mayor, con saldos y arrastres calculados.</span>
+            </li>
+            <li class="flex items-start gap-2.5 text-sm text-slate-600 dark:text-slate-300">
+              <i class="fa-solid fa-circle-check text-emerald-500 mt-1"></i>
+              <span><strong>23 ejercicios prácticos</strong> con corrección pedagógica, pista y explicación de por qué la solución es correcta.</span>
+            </li>
+            <li class="flex items-start gap-2.5 text-sm text-slate-600 dark:text-slate-300">
+              <i class="fa-solid fa-circle-check text-emerald-500 mt-1"></i>
+              <span><strong>10 Guías del PGC</strong>: qué cuentas van en el Debe y en el Haber, el cálculo paso a paso y los errores típicos de examen.</span>
+            </li>
+            <li class="flex items-start gap-2.5 text-sm text-slate-600 dark:text-slate-300">
+              <i class="fa-solid fa-circle-check text-emerald-500 mt-1"></i>
+              <span><strong>Modo Profesor y Grupos</strong>: reparte tareas, evalúa el progreso de tu clase y gestiona los miembros del grupo.</span>
+            </li>
+            <li class="flex items-start gap-2.5 text-sm text-slate-600 dark:text-slate-300">
+              <i class="fa-solid fa-circle-check text-emerald-500 mt-1"></i>
+              <span><strong>Asistente IA</strong>: redacta el asiento contable a partir de una operación y te propone las cuentas del PGC.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Tarjeta de acceso -->
+        <div class="lg:col-span-5">
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm p-5 md:p-6 space-y-3">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">Empieza ahora</h3>
+            <button type="button" onclick="landingAccionDemo()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl text-sm transition shadow-sm active:scale-95 flex items-center justify-center gap-2">
+              <i class="fa-solid fa-bolt"></i>
+              <span>Probar Modo Demo (sin registro)</span>
+            </button>
+            <button type="button" onclick="landingAccionLogin()" class="w-full bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-bold py-3 rounded-xl text-sm transition shadow-sm active:scale-95 flex items-center justify-center gap-2">
+              <i class="fa-solid fa-right-to-bracket text-blue-500"></i>
+              <span>Iniciar sesión</span>
+            </button>
+            <button type="button" onclick="landingAccionRegistro()" class="w-full bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-bold py-3 rounded-xl text-sm transition shadow-sm active:scale-95 flex items-center justify-center gap-2">
+              <i class="fa-solid fa-user-plus text-emerald-500"></i>
+              <span>Crear cuenta gratis</span>
+            </button>
+            <button type="button" onclick="landingAccionGuias()" class="w-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold py-3 rounded-xl text-sm transition shadow-sm active:scale-95 flex items-center justify-center gap-2">
+              <i class="fa-solid fa-compass text-indigo-500"></i>
+              <span>Explorar Guías del PGC</span>
+            </button>
+            <p class="text-[11px] leading-relaxed text-slate-500 dark:text-slate-400 pt-1">
+              El Modo Demo no necesita registro ni contraseña: abre una empresa de ejemplo con sus terceros y asientos PGC ya cargados, y todo se borra automáticamente 24 horas después.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Qué incluye la aplicación -->
+      <div>
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">Qué incluye</h3>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex items-start gap-3">
+            <div class="shrink-0 w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+              <i class="fa-solid fa-scale-balanced"></i>
+            </div>
+            <div>
+              <h4 class="text-sm font-bold text-slate-800 dark:text-slate-100">Diario y Mayor sincronizados</h4>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Asientos por hojas con control de versiones, saldos, arrastres y saldo final en euros.</p>
+            </div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex items-start gap-3">
+            <div class="shrink-0 w-9 h-9 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+              <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <div>
+              <h4 class="text-sm font-bold text-slate-800 dark:text-slate-100">23 ejercicios prácticos</h4>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Compras, ventas, nóminas e impuestos con corrección automática y explicación.</p>
+            </div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex items-start gap-3">
+            <div class="shrink-0 w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+              <i class="fa-solid fa-book-open"></i>
+            </div>
+            <div>
+              <h4 class="text-sm font-bold text-slate-800 dark:text-slate-100">10 Guías del PGC</h4>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Resúmenes de cada asiento: cuentas del Debe y del Haber, cálculo y errores frecuentes.</p>
+            </div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex items-start gap-3">
+            <div class="shrink-0 w-9 h-9 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+              <i class="fa-solid fa-chalkboard-user"></i>
+            </div>
+            <div>
+              <h4 class="text-sm font-bold text-slate-800 dark:text-slate-100">Modo Profesor y Grupos</h4>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Clases con código de acceso, tareas asignadas y seguimiento del progreso del alumno.</p>
+            </div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex items-start gap-3">
+            <div class="shrink-0 w-9 h-9 rounded-xl bg-purple-50 dark:bg-purple-950/50 text-purple-600 dark:text-purple-400 flex items-center justify-center">
+              <i class="fa-solid fa-robot"></i>
+            </div>
+            <div>
+              <h4 class="text-sm font-bold text-slate-800 dark:text-slate-100">Asistente IA</h4>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Redacta el asiento a partir de una operación y te sugiere las cuentas del PGC.</p>
+            </div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex items-start gap-3">
+            <div class="shrink-0 w-9 h-9 rounded-xl bg-teal-50 dark:bg-teal-950/50 text-teal-600 dark:text-teal-400 flex items-center justify-center">
+              <i class="fa-solid fa-layer-group"></i>
+            </div>
+            <div>
+              <h4 class="text-sm font-bold text-slate-800 dark:text-slate-100">Cuentas y subcuentas</h4>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Catálogo del PGC, clientes, proveedores, facturas, IVA, inmovilizado y presupuestos.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="text-[11px] text-slate-400 dark:text-slate-500 border-t border-slate-200 dark:border-slate-800 pt-4">
+        <p class="flex items-center gap-2"><i class="fa-solid fa-circle-info"></i><span>Sistema Contable PGC · Material didáctico con datos ficticios.</span></p>
+      </footer>
+    </div>
+  </section>
 
   <!-- Header / Navigation Bar -->
   <header class="bg-slate-900 text-white shadow-lg sticky top-0 z-40 border-b border-slate-800">
@@ -4779,6 +4946,7 @@ function authContinuarSinCuenta() {
     localStorage.setItem(AUTH_CLAVE_ANON, '1');
   } catch (_) {}
   authCerrarOverlay();
+  landingCerrar();
   authRenderCabecera();
 }
 
@@ -4947,6 +5115,8 @@ async function authCompletarLogin(dataToken, compartido, opciones = {}) {
     localStorage.removeItem(AUTH_CLAVE_ANON);
   } catch (_) {}
 
+  // La pantalla de bienvenida desaparece en cuanto hay sesión.
+  landingCerrar();
   location.reload();
 }
 
@@ -6137,6 +6307,93 @@ document.addEventListener('keydown', (e) => {
 });
 
 // Inicialización de Auth
+// ===== LANDING: PANTALLA DE BIENVENIDA =====
+// Se muestra al abrir la aplicación sin sesión iniciada y se oculta en cuanto
+// el usuario entra (inicia sesión, usa el Modo Demo o explora las guías).
+// No toca ids ni funciones existentes: sólo añade las suyas.
+const LANDING_CLAVE_VISTO = 'pgc_landing_visto';
+
+function landingElemento() {
+  return document.getElementById('landing-bienvenida');
+}
+
+function landingVisto() {
+  try {
+    return Boolean(localStorage.getItem(LANDING_CLAVE_VISTO));
+  } catch (_) {
+    return false;
+  }
+}
+
+function landingMarcarVisto() {
+  try {
+    localStorage.setItem(LANDING_CLAVE_VISTO, '1');
+  } catch (_) {}
+}
+
+function landingAbrir() {
+  const el = landingElemento();
+  if (!el) return;
+  el.classList.remove('hidden');
+  document.body.classList.add('landing-abierto');
+  const header = document.querySelector('header');
+  const main = document.querySelector('main');
+  if (header) header.setAttribute('inert', '');
+  if (main) main.setAttribute('inert', '');
+}
+
+function landingCerrar() {
+  const el = landingElemento();
+  if (!el) return;
+  el.classList.add('hidden');
+  document.body.classList.remove('landing-abierto');
+  // Si el diálogo de acceso sigue abierto, él se encarga de dejar la
+  // cabecera y el contenido principal bloqueados.
+  const overlay = document.getElementById('auth-overlay');
+  const overlayAbierto = overlay && !overlay.classList.contains('hidden');
+  if (!overlayAbierto) {
+    const header = document.querySelector('header');
+    const main = document.querySelector('main');
+    if (header) header.removeAttribute('inert');
+    if (main) main.removeAttribute('inert');
+  }
+}
+
+function landingAccionDemo() {
+  landingMarcarVisto();
+  landingCerrar();
+  if (typeof authIniciarDemo === 'function') authIniciarDemo();
+}
+
+function landingAccionLogin() {
+  landingCerrar();
+  if (typeof authAbrirOverlay === 'function') authAbrirOverlay('login');
+}
+
+function landingAccionRegistro() {
+  landingCerrar();
+  if (typeof authAbrirOverlay === 'function') authAbrirOverlay('registro');
+}
+
+function landingAccionGuias() {
+  landingMarcarVisto();
+  // Las guías son contenido de sólo lectura: se pueden explorar sin cuenta.
+  try {
+    localStorage.setItem(AUTH_CLAVE_ANON, '1');
+  } catch (_) {}
+  landingCerrar();
+  const secAprender = document.getElementById('sec-aprender');
+  const btnAprender = document.getElementById('btn-tab-aprender');
+  if (secAprender) secAprender.classList.remove('hidden');
+  if (btnAprender) btnAprender.style.display = '';
+  if (typeof cambiarPestana === 'function') cambiarPestana('aprender');
+  if (typeof profesorCambiarVista === 'function') profesorCambiarVista('guias');
+  try {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } catch (_) {}
+}
+// ===== LANDING (fin) =====
+
 function authIniciar() {
   try {
     authMigrarLegacy(localStorage);
@@ -6147,9 +6404,13 @@ function authIniciar() {
     try {
       anonElegido = Boolean(localStorage.getItem(AUTH_CLAVE_ANON));
     } catch (_) {}
-    if (!anonElegido) {
-      authAbrirOverlay('login');
+    if (!anonElegido && !landingVisto()) {
+      // Pantalla de bienvenida: sustituye al diálogo de acceso inicial para
+      // no tapar la aplicación con un modal en el primer momento.
+      landingAbrir();
     }
+  } else {
+    landingCerrar();
   }
 }
 // ===== AUTH (fin) =====
@@ -6168,7 +6429,9 @@ function authIniciar() {
         if (localStorage.getItem('pgc_theme') === 'dark') {
           darkMode = true;
           document.documentElement.classList.add('dark');
-          document.getElementById('theme-icon').className = 'fa-solid fa-sun';
+          document.querySelectorAll('#theme-icon, #landing-theme-icon').forEach((icono) => {
+            icono.className = 'fa-solid fa-sun';
+          });
         }
       } catch (e) {
         console.error("Error cargando el tema:", e);
@@ -6690,9 +6953,11 @@ function authIniciar() {
         btn.setAttribute('aria-pressed', activo ? 'true' : 'false');
         btn.setAttribute('title', etiqueta);
         btn.setAttribute('aria-label', etiqueta);
-        const icon = document.getElementById('estilo-azul-icon');
-        if (icon) icon.className = activo ? 'fa-solid fa-fill-drip' : 'fa-solid fa-palette';
       }
+      // El icono de la cabecera y el de la pantalla de bienvenida van juntos.
+      document.querySelectorAll('#estilo-azul-icon, #landing-estilo-azul-icon').forEach((icon) => {
+        icon.className = activo ? 'fa-solid fa-fill-drip' : 'fa-solid fa-palette';
+      });
     }
 
     function toggleEstiloAzul() {
@@ -6707,14 +6972,14 @@ function authIniciar() {
 
     function toggleDarkMode() {
       darkMode = !darkMode;
-      const themeIcon = document.getElementById('theme-icon');
+      const iconos = document.querySelectorAll('#theme-icon, #landing-theme-icon');
       if (darkMode) {
         document.documentElement.classList.add('dark');
-        themeIcon.className = 'fa-solid fa-sun';
+        iconos.forEach((icono) => { icono.className = 'fa-solid fa-sun'; });
         localStorage.setItem('pgc_theme', 'dark');
       } else {
         document.documentElement.classList.remove('dark');
-        themeIcon.className = 'fa-solid fa-moon';
+        iconos.forEach((icono) => { icono.className = 'fa-solid fa-moon'; });
         localStorage.setItem('pgc_theme', 'light');
       }
       renderizarAsientos();

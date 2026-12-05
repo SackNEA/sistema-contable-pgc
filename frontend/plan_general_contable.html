@@ -9769,6 +9769,309 @@ function authIniciar() {
       return "Cuenta no registrada";
     }
 
+    // ===== AUTOCOMPLETADO INTELIGENTE DE CUENTAS DEL PGC =====
+    // Sugiere cuentas del PGC mientras el alumno escribe la cuenta (o la
+    // subcuenta) en el Diario y en el resolvedor de ejercicios de Aprender.
+    // - Busca por código ("430") o por nombre ("clientes", "iva", "banco",
+    //   "mercaderías").
+    // - Muestra un desplegable flotante con código + nombre oficial.
+    // - Se navega con el ratón o con las flechas y Enter.
+    // - La escritura manual libre (por ejemplo "4300001") sigue siendo
+    //   válida: el desplegable sólo propone, nunca bloquea la teclea.
+    const PGC_AUTOCOMPLETADO_MAX = 8;
+    let pgcAutocompletado = {
+      input: null,
+      resultados: [],
+      indice: -1,
+      element: null,
+      seleccionando: false
+    };
+
+    function pgcAutocompletadoNormalizar(texto) {
+      return String(texto || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9ñ]+/g, ' ')
+        .trim();
+    }
+
+    function pgcAutocompletadoEsCuenta(input) {
+      if (!input || !input.parentElement) return false;
+      const valor = String(input.value || '').trim();
+      if (!valor) return false;
+      // Sólo se autocompleta si el campo tiene a su lado el span con el
+      // nombre de la cuenta (Diario y Aprende). Se miran como mucho dos
+      // niveles para no confundir otros campos de texto (por ejemplo el
+      // "Concepto" del asiento, que está más arriba en la tarjeta).
+      let nivel = input.parentElement;
+      for (let i = 0; i < 2 && nivel; i++) {
+        if (nivel.querySelector('[data-nombre-cuenta], [data-apr-nombre]')) return true;
+        nivel = nivel.parentElement;
+      }
+      return false;
+    }
+
+    function pgcAutocompletadoBuscar(texto) {
+      const bruto = String(texto || '').trim();
+      if (!bruto) return [];
+      const q = pgcAutocompletadoNormalizar(bruto);
+      if (!q) return [];
+
+      const qNum = /^\d+$/.test(bruto) ? bruto : null;
+      const resultados = [];
+
+      Object.keys(pgc).forEach((codigo) => {
+        const nombre = pgc[codigo] || '';
+        // Los subgrupos (2 dígitos) son grupos de cuentas, no cuentas: no se
+        // proponen para no meter al alumno una cuenta que no existe.
+        if (codigo.length < 3) return;
+
+        const nombreNorm = pgcAutocompletadoNormalizar(nombre);
+        let puntuacion = 0;
+
+        if (qNum) {
+          if (codigo === qNum) puntuacion = 1000;
+          else if (codigo.startsWith(qNum)) puntuacion = 900 - Math.min(codigo.length - qNum.length, 50);
+        } else {
+          if (nombreNorm === q) puntuacion = 800;
+          else if (nombreNorm.startsWith(q)) puntuacion = 700 - Math.min(nombreNorm.length - q.length, 50);
+          else if (nombreNorm.includes(q)) puntuacion = 600 - Math.min(nombreNorm.indexOf(q), 50);
+          else {
+            // Coincidencia por palabras sueltas ("iva soportado").
+            const palabras = q.split(' ');
+            const coincideTodo = palabras.every((p) => p && nombreNorm.includes(p));
+            if (coincideTodo) puntuacion = 500;
+          }
+        }
+
+        if (puntuacion > 0) {
+          resultados.push({ codigo, nombre, puntuacion });
+        }
+      });
+
+      resultados.sort((a, b) => {
+        if (b.puntuacion !== a.puntuacion) return b.puntuacion - a.puntuacion;
+        if (a.codigo.length !== b.codigo.length) return a.codigo.length - b.codigo.length;
+        return a.codigo.localeCompare(b.codigo, undefined, { numeric: true });
+      });
+
+      return resultados.slice(0, PGC_AUTOCOMPLETADO_MAX);
+    }
+
+    function pgcAutocompletadoContenedor() {
+      if (pgcAutocompletado.element) return pgcAutocompletado.element;
+      const el = document.createElement('div');
+      el.id = 'pgc-autocompletado';
+      el.setAttribute('role', 'listbox');
+      el.className = 'hidden fixed z-[80] max-h-72 overflow-y-auto bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-xl p-1 w-72';
+      document.body.appendChild(el);
+      pgcAutocompletado.element = el;
+      return el;
+    }
+
+    function pgcAutocompletadoOcultar() {
+      const el = pgcAutocompletado.element;
+      if (el) el.classList.add('hidden');
+      pgcAutocompletado.input = null;
+      pgcAutocompletado.resultados = [];
+      pgcAutocompletado.indice = -1;
+    }
+
+    function pgcAutocompletadoPintar() {
+      const el = pgcAutocompletadoContenedor();
+      const resultados = pgcAutocompletado.resultados;
+      el.innerHTML = resultados.map((r, i) => `
+        <button type="button" role="option" data-pgc-indice="${i}" aria-selected="${i === pgcAutocompletado.indice}"
+          class="w-full text-left px-2.5 py-1.5 rounded-lg flex items-baseline gap-2 transition ${i === pgcAutocompletado.indice ? 'bg-blue-50 dark:bg-blue-950/60' : 'hover:bg-slate-50 dark:hover:bg-slate-800'}">
+          <span class="font-mono-code text-xs font-bold text-blue-600 dark:text-blue-400 shrink-0">${esc(r.codigo)}</span>
+          <span class="text-[11px] text-slate-600 dark:text-slate-300 truncate">${esc(r.nombre)}</span>
+        </button>
+      `).join('');
+    }
+
+    function pgcAutocompletadoColocar(input) {
+      const el = pgcAutocompletadoContenedor();
+      const caja = input.getBoundingClientRect();
+      const alto = Math.min(el.scrollHeight || 0, 288);
+      const espacioAbajo = window.innerHeight - caja.bottom;
+      let top = caja.bottom + 4;
+      if (espacioAbajo < alto + 12 && caja.top > alto + 12) {
+        top = caja.top - alto - 4;
+      }
+      const left = Math.min(Math.max(caja.left, 8), Math.max(window.innerWidth - 296, 8));
+      el.style.left = `${left}px`;
+      el.style.top = `${Math.max(top, 8)}px`;
+      el.style.minWidth = `${Math.max(caja.width, 180)}px`;
+    }
+
+    function pgcAutocompletadoMostrar(input, texto) {
+      const resultados = pgcAutocompletadoBuscar(texto);
+      if (!resultados.length) {
+        pgcAutocompletadoOcultar();
+        return;
+      }
+      pgcAutocompletado.input = input;
+      pgcAutocompletado.resultados = resultados;
+      pgcAutocompletado.indice = -1;
+      const el = pgcAutocompletadoContenedor();
+      pgcAutocompletadoPintar();
+      el.classList.remove('hidden');
+      pgcAutocompletadoColocar(input);
+    }
+
+    function pgcAutocompletadoMover(delta) {
+      const total = pgcAutocompletado.resultados.length;
+      if (!total) return;
+      let indice = pgcAutocompletado.indice + delta;
+      if (indice < 0) indice = total - 1;
+      if (indice >= total) indice = 0;
+      pgcAutocompletado.indice = indice;
+      pgcAutocompletadoPintar();
+    }
+
+    function pgcAutocompletadoAplicar(codigo) {
+      const input = pgcAutocompletado.input;
+      if (!input || !codigo) return;
+      input.value = codigo;
+      pgcAutocompletadoOcultar();
+
+      // El nombre oficial se escribe al instante, sin esperar al evento.
+      pgcAutocompletadoActualizarNombre(input);
+
+      // Se avisa a la aplicación con los eventos nativos: el Diario escucha
+      // "change" y Aprende escucha "input". Así el estado se guarda igual que
+      // con el teclado. El bloque "seleccionando" evita que el desplegable se
+      // vuelva a abrir por el evento que acabamos de provocar.
+      pgcAutocompletado.seleccionando = true;
+      try {
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+        input.dispatchEvent(new Event('change', { bubbles: true }));
+      } finally {
+        pgcAutocompletado.seleccionando = false;
+      }
+      try {
+        input.focus();
+      } catch (_) {}
+    }
+
+    function pgcAutocompletadoActualizarNombre(input) {
+      const valor = String(input.value || '').trim();
+      if (!valor) return;
+      const nombre = getNombreCuenta(valor);
+      if (!nombre || nombre === 'Cuenta no registrada') return;
+      // No se escriben nombres genéricos (subgrupos del PGC ni la etiqueta
+      // "Subcuenta de ..."): el nombre real lo pone la propia aplicación.
+      if (nombre.startsWith('[SUBGRUPO]')) return;
+      if (nombre.startsWith('Subcuenta de ')) return;
+
+      let nivel = input.parentElement;
+      for (let i = 0; i < 2 && nivel; i++) {
+        const span = nivel.querySelector('[data-apr-nombre]');
+        if (span) {
+          span.textContent = nombre;
+          return;
+        }
+        const spanDiario = nivel.querySelector('[data-nombre-cuenta]');
+        if (spanDiario) {
+          const enTabla = (typeof modoVista !== 'undefined' && modoVista === 'tabla');
+          spanDiario.textContent = enTabla ? nombre : `${valor} - ${nombre}`;
+          return;
+        }
+        nivel = nivel.parentElement;
+      }
+    }
+
+    document.addEventListener('input', (evento) => {
+      const input = evento.target;
+      if (!input || input.tagName !== 'INPUT' || input.type !== 'text') return;
+      if (pgcAutocompletado.seleccionando) return;
+      if (!pgcAutocompletadoEsCuenta(input)) return;
+      const valor = String(input.value || '').trim();
+      if (!valor) {
+        pgcAutocompletadoOcultar();
+        return;
+      }
+      pgcAutocompletadoActualizarNombre(input);
+      pgcAutocompletadoMostrar(input, valor);
+    });
+
+    document.addEventListener('focusin', (evento) => {
+      const input = evento.target;
+      if (!input || input.tagName !== 'INPUT' || input.type !== 'text') return;
+      if (!pgcAutocompletadoEsCuenta(input)) return;
+      const valor = String(input.value || '').trim();
+      if (valor.length >= 1) pgcAutocompletadoMostrar(input, valor);
+    });
+
+    document.addEventListener('keydown', (evento) => {
+      const input = evento.target;
+      if (!input || !pgcAutocompletado.input || pgcAutocompletado.input !== input) return;
+      const visible = pgcAutocompletado.element && !pgcAutocompletado.element.classList.contains('hidden');
+      if (!visible) return;
+
+      if (evento.key === 'ArrowDown') {
+        evento.preventDefault();
+        pgcAutocompletadoMover(1);
+      } else if (evento.key === 'ArrowUp') {
+        evento.preventDefault();
+        pgcAutocompletadoMover(-1);
+      } else if (evento.key === 'Enter') {
+        // Sólo se aplica si hay una sugerencia resaltada: escribir una cuenta
+        // a mano y pulsar Enter nunca se sobrescribe.
+        if (pgcAutocompletado.indice >= 0) {
+          evento.preventDefault();
+          const elegido = pgcAutocompletado.resultados[pgcAutocompletado.indice];
+          if (elegido) pgcAutocompletadoAplicar(elegido.codigo);
+        }
+      } else if (evento.key === 'Escape') {
+        evento.preventDefault();
+        pgcAutocompletadoOcultar();
+      } else if (evento.key === 'Tab') {
+        pgcAutocompletadoOcultar();
+      }
+    });
+
+    document.addEventListener('mousedown', (evento) => {
+      const el = pgcAutocompletado.element;
+      if (!el || el.classList.contains('hidden')) return;
+      const boton = evento.target.closest ? evento.target.closest('[data-pgc-indice]') : null;
+      if (!boton) return;
+      evento.preventDefault();
+      const indice = Number(boton.getAttribute('data-pgc-indice'));
+      const elegido = pgcAutocompletado.resultados[indice];
+      if (elegido) pgcAutocompletadoAplicar(elegido.codigo);
+    });
+
+    document.addEventListener('mouseover', (evento) => {
+      const el = pgcAutocompletado.element;
+      if (!el || el.classList.contains('hidden')) return;
+      const boton = evento.target.closest ? evento.target.closest('[data-pgc-indice]') : null;
+      if (!boton) return;
+      const indice = Number(boton.getAttribute('data-pgc-indice'));
+      if (indice !== pgcAutocompletado.indice) {
+        pgcAutocompletado.indice = indice;
+        pgcAutocompletadoPintar();
+      }
+    });
+
+    document.addEventListener('focusout', () => {
+      setTimeout(() => {
+        const el = pgcAutocompletado.element;
+        const activo = document.activeElement;
+        if (el && !el.classList.contains('hidden') && el.contains(activo)) return;
+        pgcAutocompletadoOcultar();
+      }, 120);
+    });
+
+    window.addEventListener('resize', () => {
+      if (pgcAutocompletado.input && pgcAutocompletado.element && !pgcAutocompletado.element.classList.contains('hidden')) {
+        pgcAutocompletadoColocar(pgcAutocompletado.input);
+      }
+    });
+
+    // ===== AUTOCOMPLETADO PGC (fin) =====
+
     function renderizarAsientos() {
       const contenedor = document.getElementById('lista-asientos');
       contenedor.innerHTML = '';

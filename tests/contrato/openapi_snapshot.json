@@ -1527,6 +1527,17 @@
         }
       }
     },
+    "/ping": {
+      "get": {
+        "parameters": [],
+        "requestBody": null,
+        "responses": {
+          "200": {
+            "schema": {}
+          }
+        }
+      }
+    },
     "/presupuestos": {
       "get": {
         "parameters": [

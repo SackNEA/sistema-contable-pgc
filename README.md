@@ -300,11 +300,44 @@ Las essentials están en `.env.example`:
 | `SECRET_KEY` | Clave de firma de los tokens JWT. **Nunca** la publiques ni la subas al repositorio. |
 | `TOKEN_MINUTOS` | Duración de la sesión en minutos (60 por defecto). |
 | `PASSWORD_RESET_MODE` | `dev` (devuelve el token para probar) o `email`. En producción se fuerza `email`. |
+| `RESEND_API_KEY` | Clave de la API de Resend para enviar el correo de recuperación. Opcional. |
+| `SMTP_HOST` | Servidor SMTP de salida (`SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`). Opcional. |
+| `EMAIL_FROM` | Remitente del correo de recuperación, por ejemplo `Sistema Contable <contabilidad@mi-centro.es>`. |
+| `APP_BASE_URL` | URL pública de la aplicación. Se usa para construir el enlace del correo de recuperación. |
 | `DEMO_MODE_ENABLED` | `true` (por defecto) habilita el acceso en 1 clic al Modo Demo. Con `false` la ruta `POST /auth/demo` responde 403 y el botón avisa de que el modo no está disponible. |
 | `DEMO_IA_LIMITE_DIA` | Propuestas del asistente de IA permitidas por día y cuenta demo (`3` por defecto; `0` desactiva la IA en el Modo Demo). |
 | `DATABASE_URL` | `sqlite:///./classic_apunte.db` en local o `postgresql+psycopg2://…` en producción. |
 | `ALLOWED_ORIGINS` | Orígenes permitidos, separados por comas. En producción **no** puede ser `*`. |
 | `GROQ_API_KEY` | Clave de Groq para el asistente de IA. Sin ella, el módulo responde que no está disponible. |
+
+### Correo de recuperación de contraseña (opcional)
+
+Con `PASSWORD_RESET_MODE=email` la aplicación entrega el enlace para
+restablecer la contraseña **por correo**. El token se guarda siempre hasheado
+(SHA-256) en la base de datos, **nunca** se escribe en los logs y **nunca** se
+devuelve en la respuesta de la API.
+
+Hay dos proveedores posibles (basta con configurar uno):
+
+| Proveedor | Variables | Notas |
+| --------- | --------- | ----- |
+| **Resend** (API HTTP) | `RESEND_API_KEY` + `EMAIL_FROM` | Es la opción más sencilla. |
+| **SMTP** (correo saliente) | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD` + `EMAIL_FROM` | `SMTP_PORT` por defecto es `587`. |
+
+Además, `APP_BASE_URL` indica la URL pública de la aplicación: se usa para
+construir el enlace que recibe el alumno.
+
+Si **no hay ningún proveedor configurado**, la aplicación sigue funcionando
+con normalidad: la petición responde siempre con el mismo mensaje (para no
+revelar qué correos están registrados) y el enlace no se entrega. Se escribe
+un aviso en el log del servidor para que el aviso sea fácil de ver.
+
+```bash
+# Ejemplo mínimo con Resend
+RESEND_API_KEY=re_...            # en el fichero .env
+EMAIL_FROM=Sistema Contable <contabilidad@mi-centro.es>
+APP_BASE_URL=https://contabilidad.mi-centro.es
+```
 
 ### Desinstalar el entorno
 
@@ -396,9 +429,14 @@ docker compose up -d --build
 Comprueba que responde:
 
 ```bash
-curl http://localhost:8000/health
-# {"status":"ok","timestamp":"..."}
+curl http://localhost:8000/ping
+# {"ok":true}
 ```
+
+> El `HEALTHCHECK` de la imagen usa `/ping`, que **no** consulta la base de
+> datos: así un arranque lento de PostgreSQL no reinicia el contenedor en
+> bucle. La ruta `/health` sigue disponible y además confirma la conexión con
+> la base de datos.
 
 ### 4. Crear el primer usuario administrador
 

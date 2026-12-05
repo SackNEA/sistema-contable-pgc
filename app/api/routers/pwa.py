@@ -29,6 +29,17 @@ async def pagina_principal():
     )
 
 
+@router.get("/ping", summary="Comprobación de vida del servidor (sin tocar la base de datos)")
+def ping():
+    """Responde ``{"ok": true}`` sin consultar la base de datos.
+
+    Sirve para el ``HEALTHCHECK`` de Docker: si la base de datos tardase en
+    responder, el contenedor se reiniciaría en bucle. Este endpoint solo
+    comprueba que el proceso de la aplicación está vivo.
+    """
+    return {"ok": True}
+
+
 @router.get("/health", summary="Chequeo de salud del servidor y estado de conexión a Neon/PostgreSQL")
 def chequeo_salud(session: Session = Depends(get_session)):
     """Responde con el estado del servidor y valida conectividad con la base de datos."""

@@ -51,8 +51,10 @@ ENV ENVIRONMENT=production \
 EXPOSE 8000
 
 # Healthcheck sin instalar curl: usa urllib de la biblioteca estándar.
+# Usa "/ping" (no consulta la base de datos) para que un arranque lento de
+# PostgreSQL no provoque reinicios en bucle del contenedor.
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
-    CMD ["python", "-c", "import os,sys,urllib.request; u='http://127.0.0.1:'+os.environ.get('PORT','8000')+'/health'; sys.exit(0 if urllib.request.urlopen(u,timeout=4).status==200 else 1)"]
+    CMD ["python", "-c", "import os,sys,urllib.request; u='http://127.0.0.1:'+os.environ.get('PORT','8000')+'/ping'; sys.exit(0 if urllib.request.urlopen(u,timeout=4).status==200 else 1)"]
 
 # El puerto se puede sobrescribir con la variable de entorno PORT.
 CMD ["sh", "-c", "exec uvicorn main:app --host 0.0.0.0 --port ${PORT:-8000}"]

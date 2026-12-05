@@ -16,7 +16,6 @@ from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
-from sqlalchemy import text
 from sqlalchemy.exc import SAWarning
 
 from app.api.routers import (
@@ -40,7 +39,7 @@ from app.core.middleware import (
     LimiteCuerpoMiddleware,
     aplicar_cabeceras_seguridad,
 )
-from app.db import Base, SessionLocal, motor
+from app.db import Base, SessionLocal, aplicar_migraciones, motor
 from app.services import cargar_ejercicios, limpiar_demos_antiguos
 
 warnings.filterwarnings(
@@ -76,46 +75,9 @@ async def lifespan(_app: FastAPI):
 
     Base.metadata.create_all(motor)
 
-    # Migración automática de columnas para producción (PostgreSQL en Neon y SQLite local)
-    with motor.begin() as conn:
-        dialecto = conn.dialect.name
-        if dialecto == "postgresql":
-            conn.execute(text("ALTER TABLE ejercicio ADD COLUMN IF NOT EXISTS profesor_id INTEGER REFERENCES usuario(id);"))
-            conn.execute(text("ALTER TABLE ejercicio ADD COLUMN IF NOT EXISTS es_borrador BOOLEAN NOT NULL DEFAULT FALSE;"))
-            conn.execute(text("ALTER TABLE empresa ADD COLUMN IF NOT EXISTS es_premium BOOLEAN NOT NULL DEFAULT FALSE;"))
-            conn.execute(text("ALTER TABLE usuario ADD COLUMN IF NOT EXISTS consentimiento_rgpd_en TIMESTAMP;"))
-            conn.execute(text("ALTER TABLE usuario ADD COLUMN IF NOT EXISTS reset_token VARCHAR(128);"))
-            conn.execute(text("ALTER TABLE usuario ADD COLUMN IF NOT EXISTS reset_token_expira TIMESTAMP;"))
-            conn.execute(text("ALTER TABLE usuario ADD COLUMN IF NOT EXISTS es_demo BOOLEAN NOT NULL DEFAULT FALSE;"))
-            conn.execute(text("ALTER TABLE tarea_grupo ADD COLUMN IF NOT EXISTS fecha_limite TIMESTAMP;"))
-            conn.execute(text("ALTER TABLE factura ADD COLUMN IF NOT EXISTS hash_registro VARCHAR(64);"))
-            conn.execute(text("ALTER TABLE factura ADD COLUMN IF NOT EXISTS hash_anterior VARCHAR(64);"))
-        elif dialecto == "sqlite":
-            cols = [r[1] for r in conn.execute(text("PRAGMA table_info(ejercicio);")).fetchall()]
-            if "profesor_id" not in cols:
-                conn.execute(text("ALTER TABLE ejercicio ADD COLUMN profesor_id INTEGER REFERENCES usuario(id);"))
-            if "es_borrador" not in cols:
-                conn.execute(text("ALTER TABLE ejercicio ADD COLUMN es_borrador BOOLEAN NOT NULL DEFAULT 0;"))
-            cols_emp = [r[1] for r in conn.execute(text("PRAGMA table_info(empresa);")).fetchall()]
-            if "es_premium" not in cols_emp:
-                conn.execute(text("ALTER TABLE empresa ADD COLUMN es_premium BOOLEAN NOT NULL DEFAULT 0;"))
-            cols_usr = [r[1] for r in conn.execute(text("PRAGMA table_info(usuario);")).fetchall()]
-            if "consentimiento_rgpd_en" not in cols_usr:
-                conn.execute(text("ALTER TABLE usuario ADD COLUMN consentimiento_rgpd_en DATETIME;"))
-            if "reset_token" not in cols_usr:
-                conn.execute(text("ALTER TABLE usuario ADD COLUMN reset_token VARCHAR(128);"))
-            if "reset_token_expira" not in cols_usr:
-                conn.execute(text("ALTER TABLE usuario ADD COLUMN reset_token_expira DATETIME;"))
-            if "es_demo" not in cols_usr:
-                conn.execute(text("ALTER TABLE usuario ADD COLUMN es_demo BOOLEAN NOT NULL DEFAULT 0;"))
-            cols_tg = [r[1] for r in conn.execute(text("PRAGMA table_info(tarea_grupo);")).fetchall()]
-            if "fecha_limite" not in cols_tg:
-                conn.execute(text("ALTER TABLE tarea_grupo ADD COLUMN fecha_limite DATETIME;"))
-            cols_fac = [r[1] for r in conn.execute(text("PRAGMA table_info(factura);")).fetchall()]
-            if "hash_registro" not in cols_fac:
-                conn.execute(text("ALTER TABLE factura ADD COLUMN hash_registro VARCHAR(64);"))
-            if "hash_anterior" not in cols_fac:
-                conn.execute(text("ALTER TABLE factura ADD COLUMN hash_anterior VARCHAR(64);"))
+    # Migración automática de columnas para producción (PostgreSQL en Neon y
+    # SQLite local). Es idempotente: se puede ejecutar en cada arranque.
+    aplicar_migraciones(motor)
 
     ruta_ejercicios = os.environ.get(
         "EJERCICIOS_JSON", str(DATA_DIR / "ejercicios.json")

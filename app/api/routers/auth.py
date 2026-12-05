@@ -31,6 +31,7 @@ from app.services import (
     crear_sesion_demo,
     limpiar_demos_antiguos,
 )
+from app.services.email import construir_enlace_recuperacion, enviar_email_recuperacion
 from app.api.deps import get_usuario_actual
 from app.core.security import (
     DUMMY_PASSWORD_HASH,
@@ -447,9 +448,16 @@ def solicitar_recuperacion_password(
 
     modo = modo_recuperacion_password()
     if modo == "email":
-        # El proveedor de correo se conectará en una fase posterior. No se
-        # registra el token ni el email para no filtrar datos sensibles.
-        logger.info("Solicitud de restablecimiento de contraseña registrada.")
+        # El token solo se entrega por correo: nunca se registra en los logs ni
+        # se devuelve en la respuesta (anti-enumeración de correos).
+        enlace = construir_enlace_recuperacion(token)
+        if enviar_email_recuperacion(usuario.email, enlace):
+            logger.info("Correo de recuperación de contraseña enviado.")
+        else:
+            logger.warning(
+                "No se pudo enviar el correo de recuperación: revisa la "
+                "configuración del proveedor de correo."
+            )
         return mensaje_estandar
 
     respuesta = dict(mensaje_estandar)
